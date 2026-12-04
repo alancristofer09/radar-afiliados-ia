@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101827">
   <meta name="description" content="Seu radar pessoal de oportunidades para afiliados.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
   <title>Radar Afiliados IA</title>
 </head>
@@ -17,32 +18,29 @@
       <p class="eyebrow">SEU PAINEL PARTICULAR</p>
       <h1>Radar <span>Afiliados IA</span></h1>
       <p class="muted">Encontre oportunidades, organize seus produtos e prepare campanhas.</p>
-      <div id="configNotice" class="notice hidden"></div>
+      <div id="configNotice" class="notice hidden" role="alert"></div>
       <form id="authForm">
-        <label>E-mail<input id="email" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
-        <label>Senha<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres"></label>
+        <label>E-mail<input id="email" type="email" autocomplete="username" required placeholder="voce@email.com"></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha"></label>
         <div class="auth-actions">
           <button class="primary" type="submit" id="loginBtn">Entrar</button>
-          <button class="secondary" type="button" id="signupBtn">Criar minha conta</button>
+          <button class="secondary hidden" type="button" id="signupBtn">Criar conta</button>
         </div>
       </form>
-      <p class="tiny muted">Apenas sua conta terá acesso aos seus dados. Não compartilhe sua chave secreta do Supabase.</p>
+      <p class="tiny muted">Acesso particular. A chave publishable pode ficar no navegador; nunca compartilhe uma chave secreta ou service_role.</p>
     </section>
   </div>
 
   <div id="appView" class="app hidden">
     <aside class="sidebar">
       <div class="brand"><div class="brand-mark small">R</div><div><b>Radar</b><small>AFILIADOS IA</small></div></div>
-      <nav>
+      <nav aria-label="Navegação principal">
         <button class="nav-item active" data-page="overview">▦ <span>Visão geral</span></button>
         <button class="nav-item" data-page="products">◇ <span>Meus produtos</span></button>
         <button class="nav-item" data-page="campaigns">▤ <span>Campanhas</span></button>
         <button class="nav-item" data-page="radar">⌁ <span>Radar</span></button>
       </nav>
-      <div class="sidebar-bottom">
-        <span class="connection-dot"></span><span id="connectionText">Conectando…</span>
-        <button id="logoutBtn" class="logout">Sair da conta</button>
-      </div>
+      <div class="sidebar-bottom"><span class="connection-dot"></span><span id="connectionText">Conectando…</span><button id="logoutBtn" class="logout">Sair da conta</button></div>
     </aside>
 
     <main class="main">
@@ -54,7 +52,7 @@
       <section id="page-overview" class="page">
         <div class="hero">
           <div><p class="eyebrow light">RADAR PESSOAL</p><h1>Boas oportunidades<br>começam com uma descoberta.</h1><p>Organize produtos, identifique sinais de oportunidade e transforme boas descobertas em campanhas.</p><button class="primary light-button" data-go="radar">Abrir meu Radar</button></div>
-          <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">⌁</div><i></i><i></i><i></i></div>
+          <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">⌁</div><i></i><i></i><i></i></div>
         </div>
         <div class="stats">
           <article class="stat-card"><span>Produtos salvos</span><strong id="statProducts">0</strong><small>No seu catálogo</small></article>
@@ -63,7 +61,7 @@
         </div>
         <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h3>Últimos produtos adicionados</h3></div><button class="text-button" data-go="products">Ver todos →</button></div>
         <div id="recentProducts" class="product-grid empty-state">Seus produtos salvos aparecerão aqui.</div>
-        <div class="callout"><b>Como o Radar funciona nesta primeira versão</b><p>Você cadastra links e dados que consegue consultar. O painel organiza e classifica as oportunidades. A pesquisa automática em fontes externas será conectada numa próxima etapa, usando fontes permitidas e sem raspar a Shopee.</p></div>
+        <div class="callout"><b>Como o Radar funciona nesta versão</b><p>Você cadastra links e informações que pode consultar. O painel organiza seus produtos e campanhas. A busca automática externa ainda não está conectada; não fazemos raspagem da Shopee.</p></div>
       </section>
 
       <section id="page-products" class="page hidden">
@@ -77,13 +75,13 @@
       </section>
 
       <section id="page-radar" class="page hidden">
-        <div class="radar-intro"><div><p class="eyebrow">DESCOBERTA DE OPORTUNIDADES</p><h3>Seu Radar</h3><p class="muted">Uma triagem para encontrar produtos com potencial de chamar atenção.</p></div><div class="radar-symbol">⌁</div></div>
-        <div class="callout warning"><b>Transparência sobre a automação</b><p>Esta versão ainda não faz buscas automáticas na Shopee. O acesso automatizado pode contrariar as regras da plataforma. Vamos alimentar o Radar com dados e fontes permitidas; quando houver uma fonte oficial disponível para sua conta, conectaremos com segurança.</p></div>
+        <div class="radar-intro"><div><p class="eyebrow">DESCOBERTA DE OPORTUNIDADES</p><h3>Seu Radar</h3><p class="muted">Defina os critérios para avaliar produtos.</p></div><div class="radar-symbol">⌁</div></div>
+        <div class="callout warning"><b>Transparência sobre a automação</b><p>Esta versão não faz buscas automáticas na Shopee nem promete descobrir produtos sozinha. A automação será adicionada quando houver uma fonte autorizada e integração validada.</p></div>
         <div class="radar-settings">
-          <div><label>Categoria de interesse<select id="radarCategory"><option value="Todas">Todas as categorias</option><option>Casa e cozinha</option><option>Beleza e cuidados</option><option>Eletrônicos e acessórios</option><option>Organização</option><option>Pets</option><option>Ferramentas</option><option>Moda e acessórios</option><option>Outras</option></select></label></div>
-          <div><label>Preço máximo (R$)<input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 100"></label></div>
-          <div><label>Comissão (%)<input id="commission" type="number" min="0" max="100" step="0.1" placeholder="Se souber"></label></div>
-          <div><label>Frequência desejada<select id="frequency"><option value="daily">Diariamente</option><option value="weekly">Semanalmente</option></select></label></div>
+          <label>Categoria de interesse<select id="radarCategory"><option value="Todas">Todas as categorias</option><option>Casa e cozinha</option><option>Beleza e cuidados</option><option>Eletrônicos e acessórios</option><option>Organização</option><option>Pets</option><option>Ferramentas</option><option>Moda e acessórios</option><option>Outras</option></select></label>
+          <label>Preço máximo (R$)<input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 100"></label>
+          <label>Comissão mínima (%)<input id="commission" type="number" min="0" max="100" step="0.1" placeholder="Se souber"></label>
+          <label>Frequência desejada<select id="frequency"><option value="daily">Diariamente</option><option value="weekly">Semanalmente</option></select></label>
         </div>
         <button id="saveRadarBtn" class="primary">Salvar preferências do Radar</button>
         <div class="section-heading compact"><div><p class="eyebrow">ANÁLISE INICIAL</p><h3>Como avaliar uma oportunidade</h3></div></div>
@@ -100,31 +98,27 @@
     </main>
   </div>
 
-  <dialog id="productDialog">
-    <form method="dialog" id="productForm" class="dialog-form">
-      <div class="dialog-head"><div><p class="eyebrow">CATÁLOGO PESSOAL</p><h3>Adicionar produto</h3></div><button class="icon-button" value="cancel" aria-label="Fechar">×</button></div>
-      <label>Nome do produto<input name="name" required maxlength="140" placeholder="Ex.: Mini triturador portátil"></label>
-      <label>Link do produto<input name="url" type="url" placeholder="https://..."></label>
-      <label>Seu link de afiliado<input name="affiliate_url" type="url" placeholder="Cole seu link de afiliado"></label>
-      <div class="form-row"><label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label><label>Comissão (%)<input name="commission" type="number" min="0" max="100" step="0.1"></label></div>
-      <label>Categoria<input name="category" placeholder="Ex.: Casa e cozinha"></label>
-      <label>Observações<textarea name="notes" rows="3" placeholder="Avaliações, diferencial, ideia de vídeo..."></textarea></label>
-      <button class="primary" type="submit">Salvar produto</button>
-    </form>
-  </dialog>
+  <dialog id="productDialog"><form id="productForm" class="dialog-form">
+    <div class="dialog-head"><div><p class="eyebrow">CATÁLOGO PESSOAL</p><h3>Adicionar produto</h3></div><button class="icon-button" type="button" data-close="productDialog" aria-label="Fechar">×</button></div>
+    <label>Nome do produto<input name="name" required maxlength="140" placeholder="Ex.: Mini triturador portátil"></label>
+    <label>Link do produto<input name="product_url" type="url" placeholder="https://..."></label>
+    <label>Seu link de afiliado<input name="affiliate_url" type="url" placeholder="Cole seu link de afiliado"></label>
+    <div class="form-row"><label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label><label>Comissão (%)<input name="commission_percent" type="number" min="0" max="100" step="0.1"></label></div>
+    <label>Categoria<input name="category" placeholder="Ex.: Casa e cozinha"></label>
+    <label>Observações<textarea name="notes" rows="3" placeholder="Avaliações, diferencial, ideia de vídeo..."></textarea></label>
+    <button class="primary" type="submit">Salvar produto</button>
+  </form></dialog>
 
-  <dialog id="campaignDialog">
-    <form method="dialog" id="campaignForm" class="dialog-form">
-      <div class="dialog-head"><div><p class="eyebrow">ESTÚDIO DE CAMPANHAS</p><h3>Nova campanha</h3></div><button class="icon-button" value="cancel" aria-label="Fechar">×</button></div>
-      <label>Nome da campanha<input name="title" required placeholder="Ex.: Demonstração do organizador"></label>
-      <label>Produto relacionado<select name="product_id" id="campaignProduct"><option value="">Sem produto vinculado</option></select></label>
-      <label>Gancho inicial<textarea name="hook" rows="2" placeholder="Ex.: Olha como isso resolve um problema comum..."></textarea></label>
-      <label>Estilo do vídeo<select name="style"><option>Demonstração com mãos</option><option>Unboxing sem rosto</option><option>Antes e depois</option><option>Detalhes em close</option><option>Comercial premium</option></select></label>
-      <label>Texto / legenda<textarea name="caption" rows="3" placeholder="Escreva ou cole a legenda da publicação"></textarea></label>
-      <button class="primary" type="submit">Salvar campanha</button>
-    </form>
-  </dialog>
-  <div id="toast" class="toast" role="status"></div>
+  <dialog id="campaignDialog"><form id="campaignForm" class="dialog-form">
+    <div class="dialog-head"><div><p class="eyebrow">ESTÚDIO DE CAMPANHAS</p><h3>Nova campanha</h3></div><button class="icon-button" type="button" data-close="campaignDialog" aria-label="Fechar">×</button></div>
+    <label>Nome da campanha<input name="title" required maxlength="160" placeholder="Ex.: Demonstração do organizador"></label>
+    <label>Produto relacionado<select name="product_id" id="campaignProduct"><option value="">Sem produto vinculado</option></select></label>
+    <label>Gancho inicial<textarea name="hook" rows="2" placeholder="Ex.: Olha como isso resolve um problema comum..."></textarea></label>
+    <label>Estilo do vídeo<select name="style"><option>Demonstração com mãos</option><option>Unboxing sem rosto</option><option>Antes e depois</option><option>Detalhes em close</option><option>Comercial premium</option></select></label>
+    <label>Texto / legenda<textarea name="caption" rows="3" placeholder="Escreva ou cole a legenda da publicação"></textarea></label>
+    <button class="primary" type="submit">Salvar campanha</button>
+  </form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script src="./app.js"></script>
