@@ -36,6 +36,22 @@ create table if not exists public.campaigns (
   hook text,
   style text,
   caption text,
+  script text,
+  scenes text,
+  cta text,
+  hashtags text,
+  image_prompt text,
+  video_prompt text,
+  platform text,
+  strategy text,
+  strategy_key text,
+  strategy_reason text,
+  recommended_strategy text,
+  alternative_strategy text,
+  goal text,
+  tone text,
+  intensity integer,
+  image_path text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -44,6 +60,22 @@ alter table public.campaigns add column if not exists product_id uuid references
 alter table public.campaigns add column if not exists hook text;
 alter table public.campaigns add column if not exists style text;
 alter table public.campaigns add column if not exists caption text;
+alter table public.campaigns add column if not exists script text;
+alter table public.campaigns add column if not exists scenes text;
+alter table public.campaigns add column if not exists cta text;
+alter table public.campaigns add column if not exists hashtags text;
+alter table public.campaigns add column if not exists image_prompt text;
+alter table public.campaigns add column if not exists video_prompt text;
+alter table public.campaigns add column if not exists platform text;
+alter table public.campaigns add column if not exists strategy text;
+alter table public.campaigns add column if not exists strategy_key text;
+alter table public.campaigns add column if not exists strategy_reason text;
+alter table public.campaigns add column if not exists recommended_strategy text;
+alter table public.campaigns add column if not exists alternative_strategy text;
+alter table public.campaigns add column if not exists goal text;
+alter table public.campaigns add column if not exists tone text;
+alter table public.campaigns add column if not exists intensity integer;
+alter table public.campaigns add column if not exists image_path text;
 alter table public.campaigns add column if not exists created_at timestamptz not null default now();
 alter table public.campaigns add column if not exists updated_at timestamptz not null default now();
 
