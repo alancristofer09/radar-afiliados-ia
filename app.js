@@ -4,246 +4,63 @@
   const supabaseLib = window.supabase;
   const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && supabaseLib?.createClient);
   const client = configured ? supabaseLib.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
-  let currentUser = null;
-  let products = [];
-  let campaigns = [];
-  let deferredInstall = null;
-  const $ = (selector) => document.querySelector(selector);
-  const money = (value) => value == null || value === '' ? 'Preço não informado' : Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
-  const errorMessage = (error) => {
-    const msg = error?.message || 'Ocorreu um erro inesperado.';
-    console.error(error);
-    return msg;
-  };
-  function toast(message) {
-    const el = $('#toast');
-    el.textContent = message;
-    el.classList.add('show');
-    window.clearTimeout(toast.timer);
-    toast.timer = window.setTimeout(() => el.classList.remove('show'), 3800);
-  }
-  function setConnection(text, offline = false) {
-    $('#connectionText').textContent = text;
-    $('.connection-dot')?.classList.toggle('offline', offline);
-  }
-  function showAuth() {
-    $('#authView').classList.remove('hidden');
-    $('#appView').classList.add('hidden');
-  }
-  function showApp() {
-    $('#authView').classList.add('hidden');
-    $('#appView').classList.remove('hidden');
-    $('#userEmail').textContent = currentUser?.email || '';
-  }
+  let currentUser = null, products = [], campaigns = [], metrics = [], deferredInstall = null, activeCampaign = null;
+  const $ = (s) => document.querySelector(s);
+  const money = (v) => v == null || v === '' ? 'Preço não informado' : Number(v).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+  const safe = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast = (msg) => { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),4000); };
+  const setConnection = (s, off=false) => { $('#connectionText').textContent=s; $('.connection-dot')?.classList.toggle('offline',off); };
+  const showAuth = () => { $('#authView').classList.remove('hidden'); $('#appView').classList.add('hidden'); };
+  const showApp = () => { $('#authView').classList.add('hidden'); $('#appView').classList.remove('hidden'); $('#userEmail').textContent=currentUser?.email||''; };
   function go(page) {
-    document.querySelectorAll('.page').forEach((el) => el.classList.add('hidden'));
+    document.querySelectorAll('.page').forEach(e=>e.classList.add('hidden'));
     $(`#page-${page}`)?.classList.remove('hidden');
-    document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.page === page));
-    $('#pageTitle').textContent = ({ overview:'Visão geral', products:'Meus produtos', campaigns:'Campanhas', radar:'Radar' })[page] || 'Radar';
-    if (page === 'products') renderProducts();
-    if (page === 'campaigns') renderCampaigns();
+    document.querySelectorAll('.nav-item').forEach(e=>e.classList.toggle('active',e.dataset.page===page));
+    $('#pageTitle').textContent=({overview:'Visão geral',products:'Produtos',campaigns:'Estúdio de criação',radar:'Radar',results:'Aprendizado e resultados'})[page]||'Radar';
+    if(page==='products') renderProducts(); if(page==='campaigns') renderCampaigns(); if(page==='results') renderResults();
   }
-  document.querySelectorAll('[data-page]').forEach((button) => button.addEventListener('click', () => go(button.dataset.page)));
-  document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => go(button.dataset.go)));
-  document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => $(`#${button.dataset.close}`).close()));
-
-  function productCard(product) {
-    return `<article class="product-card"><div class="product-top"><span class="tag">${safe(product.category || 'Sem categoria')}</span><span class="score">${safe(product.status || 'observando')}</span></div><h4>${safe(product.name)}</h4><p class="muted">${money(product.price)}</p><div class="card-foot">${product.affiliate_url ? `<a href="${safe(product.affiliate_url)}" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>` : '<span>Sem link afiliado</span>'}<button data-delete-product="${safe(product.id)}" class="delete" type="button">Excluir</button></div></article>`;
-  }
-  function renderProducts() {
-    const el = $('#productsList');
-    el.classList.toggle('empty-state', products.length === 0);
-    el.innerHTML = products.length ? products.map(productCard).join('') : 'Ainda não há produtos cadastrados.';
-    el.querySelectorAll('[data-delete-product]').forEach((button) => button.addEventListener('click', () => deleteProduct(button.dataset.deleteProduct)));
-  }
-  function renderCampaigns() {
-    const el = $('#campaignsList');
-    el.classList.toggle('empty-state', campaigns.length === 0);
-    el.innerHTML = campaigns.length ? campaigns.map((campaign) => `<article class="campaign-card"><div><span class="tag">${safe(campaign.style || 'Campanha')}</span><h4>${safe(campaign.title)}</h4><p>${safe(campaign.hook || 'Sem gancho definido')}</p><p class="muted">${safe(campaign.caption || 'Sem legenda')}</p></div><button class="delete" data-delete-campaign="${safe(campaign.id)}" type="button">Excluir</button></article>`).join('') : 'Nenhuma campanha criada ainda.';
-    el.querySelectorAll('[data-delete-campaign]').forEach((button) => button.addEventListener('click', () => deleteCampaign(button.dataset.deleteCampaign)));
-  }
-  function fillCampaignProducts() {
-    const select = $('#campaignProduct');
-    select.innerHTML = '<option value="">Sem produto vinculado</option>' + products.map((product) => `<option value="${safe(product.id)}">${safe(product.name)}</option>`).join('');
-  }
-  function renderAll() {
-    $('#statProducts').textContent = products.length;
-    $('#statCampaigns').textContent = campaigns.length;
-    $('#statWatch').textContent = products.filter((product) => product.status === 'observando').length;
-    const recent = products.slice(0, 3);
-    $('#recentProducts').classList.toggle('empty-state', recent.length === 0);
-    $('#recentProducts').innerHTML = recent.length ? recent.map(productCard).join('') : 'Seus produtos salvos aparecerão aqui.';
-    $('#recentProducts').querySelectorAll('[data-delete-product]').forEach((button) => button.addEventListener('click', () => deleteProduct(button.dataset.deleteProduct)));
-    renderProducts();
-    renderCampaigns();
-    fillCampaignProducts();
-  }
-  async function loadData() {
-    if (!client || !currentUser) return;
-    setConnection('Carregando dados…');
-    const [productResult, campaignResult] = await Promise.all([
-      client.from('products').select('*').order('created_at', { ascending: false }),
-      client.from('campaigns').select('*').order('created_at', { ascending: false })
-    ]);
-    if (productResult.error || campaignResult.error) {
-      const err = productResult.error || campaignResult.error;
-      setConnection('Erro ao carregar dados', true);
-      toast(`Falha ao carregar: ${err.message}`);
-      console.error('products:', productResult.error, 'campaigns:', campaignResult.error);
-      return false;
-    }
-    products = productResult.data || [];
-    campaigns = campaignResult.data || [];
-    renderAll();
-    setConnection('Conectado');
-    return true;
-  }
-  async function addProduct(data) {
-    const { error } = await client.from('products').insert({ ...data, user_id: currentUser.id });
-    if (error) { toast(`Erro ao salvar produto: ${error.message}`); console.error(error); return false; }
-    toast('Produto salvo!');
-    await loadData();
-    return true;
-  }
-  async function deleteProduct(id) {
-    if (!window.confirm('Excluir este produto?')) return;
-    const { error } = await client.from('products').delete().eq('id', id).eq('user_id', currentUser.id);
-    if (error) { toast(`Não foi possível excluir: ${error.message}`); return; }
-    toast('Produto excluído.');
-    await loadData();
-  }
-  async function addCampaign(data) {
-    const { error } = await client.from('campaigns').insert({ ...data, user_id: currentUser.id });
-    if (error) { toast(`Erro ao salvar campanha: ${error.message}`); console.error(error); return false; }
-    toast('Campanha salva!');
-    await loadData();
-    return true;
-  }
-  async function deleteCampaign(id) {
-    if (!window.confirm('Excluir esta campanha?')) return;
-    const { error } = await client.from('campaigns').delete().eq('id', id).eq('user_id', currentUser.id);
-    if (error) { toast(`Não foi possível excluir: ${error.message}`); return; }
-    toast('Campanha excluída.');
-    await loadData();
-  }
-  $('#productForm').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!client || !currentUser) return toast('Entre na sua conta primeiro.');
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const data = {
-      name: String(values.get('name') || '').trim(),
-      product_url: String(values.get('product_url') || '').trim() || null,
-      affiliate_url: String(values.get('affiliate_url') || '').trim() || null,
-      price: values.get('price') ? Number(values.get('price')) : null,
-      commission_percent: values.get('commission_percent') ? Number(values.get('commission_percent')) : null,
-      category: String(values.get('category') || '').trim() || null,
-      notes: String(values.get('notes') || '').trim() || null,
-      status: 'observando'
-    };
-    const saved = await addProduct(data);
-    if (saved) { form.reset(); $('#productDialog').close(); }
-  });
-  $('#campaignForm').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!client || !currentUser) return toast('Entre na sua conta primeiro.');
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const data = {
-      title: String(values.get('title') || '').trim(),
-      product_id: String(values.get('product_id') || '') || null,
-      hook: String(values.get('hook') || '').trim() || null,
-      style: String(values.get('style') || '').trim(),
-      caption: String(values.get('caption') || '').trim() || null
-    };
-    const saved = await addCampaign(data);
-    if (saved) { form.reset(); $('#campaignDialog').close(); }
-  });
-  $('#addProductBtn').addEventListener('click', () => $('#productDialog').showModal());
-  $('#addCampaignBtn').addEventListener('click', () => { fillCampaignProducts(); $('#campaignDialog').showModal(); });
-
-  async function loadSettings() {
-    if (!client || !currentUser) return;
-    const { data, error } = await client.from('radar_settings').select('*').eq('user_id', currentUser.id).maybeSingle();
-    if (error) { toast(`Erro ao carregar preferências: ${error.message}`); console.error(error); return; }
-    if (!data) return;
-    $('#radarCategory').value = data.category || 'Todas';
-    $('#maxPrice').value = data.max_price ?? '';
-    $('#commission').value = data.commission_percent ?? '';
-    $('#frequency').value = data.frequency || 'daily';
-  }
-  $('#saveRadarBtn').addEventListener('click', async () => {
-    if (!client || !currentUser) return toast('Entre na sua conta primeiro.');
-    const settings = {
-      user_id: currentUser.id,
-      category: $('#radarCategory').value,
-      max_price: $('#maxPrice').value ? Number($('#maxPrice').value) : null,
-      commission_percent: $('#commission').value ? Number($('#commission').value) : null,
-      frequency: $('#frequency').value
-    };
-    const { error } = await client.from('radar_settings').upsert(settings, { onConflict: 'user_id' });
-    if (error) { toast(`Erro ao salvar preferências: ${error.message}`); console.error(error); }
-    else toast('Preferências do Radar salvas!');
-  });
-
-  $('#authForm').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!configured) return toast('Configuração do Supabase ausente. Confira config.js.');
-    const button = $('#loginBtn');
-    button.disabled = true;
-    button.textContent = 'Entrando…';
-    try {
-      const { data, error } = await client.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value });
-      if (error) { toast(error.message); return; }
-      currentUser = data.user;
-      showApp();
-      await loadData();
-      await loadSettings();
-    } catch (error) { toast(errorMessage(error)); }
-    finally { button.disabled = false; button.textContent = 'Entrar'; }
-  });
-  $('#signupBtn').addEventListener('click', async () => {
-    if (!configured) return toast('Configure o Supabase primeiro.');
-    const { data, error } = await client.auth.signUp({ email: $('#email').value.trim(), password: $('#password').value });
-    if (error) toast(error.message);
-    else toast(data.session ? 'Conta criada!' : 'Cadastro enviado. Confira seu e-mail.');
-  });
-  $('#logoutBtn').addEventListener('click', async () => {
-    if (client) await client.auth.signOut();
-    currentUser = null; products = []; campaigns = [];
-    showAuth(); setConnection('Desconectado', true);
-  });
-
-  if (!configured) {
-    $('#configNotice').textContent = 'Não foi possível ler a configuração do Supabase. Confira se config.js declara RADAR_CONFIG com SUPABASE_URL e SUPABASE_ANON_KEY.';
-    $('#configNotice').classList.remove('hidden');
-    setConnection('Configuração ausente', true);
-  } else {
-    if (cfg.ALLOW_SIGNUP === true) $('#signupBtn').classList.remove('hidden');
-    client.auth.getSession().then(async ({ data, error }) => {
-      if (error) { setConnection('Falha na autenticação', true); toast(error.message); return; }
-      if (data.session) {
-        currentUser = data.session.user; showApp(); await loadData(); await loadSettings();
-      } else { showAuth(); setConnection('Aguardando login'); }
-    }).catch((error) => { setConnection('Falha na conexão', true); toast(errorMessage(error)); });
-    client.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT') { currentUser = null; showAuth(); }
-      else if (session && !currentUser) {
-        currentUser = session.user; showApp();
-        window.setTimeout(() => { loadData(); loadSettings(); }, 0);
-      }
-    });
-  }
-
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault(); deferredInstall = event; $('#installBtn').classList.remove('hidden');
-  });
-  $('#installBtn').addEventListener('click', async () => {
-    if (!deferredInstall) return;
-    deferredInstall.prompt();
-    await deferredInstall.userChoice;
-    deferredInstall = null; $('#installBtn').classList.add('hidden');
-  });
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=> $(`#${b.dataset.close}`).close()));
+  function productCard(p){return `<article class="product-card"><div class="product-top"><span class="tag">${safe(p.category||'Sem categoria')}</span><span class="score">${safe(p.status||'observando')}</span></div><h4>${safe(p.name)}</h4><p class="muted">${money(p.price)}</p><div class="card-foot">${p.affiliate_url?`<a href="${safe(p.affiliate_url)}" target="_blank" rel="noopener">Abrir link ↗</a>`:'<span>Sem link afiliado</span>'}<button data-make-campaign="${safe(p.id)}" class="text-button">Criar conteúdo</button><button data-delete-product="${safe(p.id)}" class="delete">Excluir</button></div></article>`;}
+  function bindProductButtons(root){root.querySelectorAll('[data-delete-product]').forEach(b=>b.addEventListener('click',()=>deleteProduct(b.dataset.deleteProduct)));root.querySelectorAll('[data-make-campaign]').forEach(b=>b.addEventListener('click',()=>openStudio(b.dataset.makeCampaign)));}
+  function renderProducts(){const el=$('#productsList');el.classList.toggle('empty-state',!products.length);el.innerHTML=products.length?products.map(productCard).join(''):'Ainda não há produtos cadastrados. Você pode criar uma campanha sem produto vinculado.';bindProductButtons(el);}
+  function renderCampaigns(){const el=$('#campaignsList');el.classList.toggle('empty-state',!campaigns.length);el.innerHTML=campaigns.length?campaigns.map(c=>`<article class="campaign-card"><div class="campaign-main"><span class="tag">${safe(c.style||'Vídeo curto')}</span><h4>${safe(c.title)}</h4><p>${safe(c.hook||'Sem gancho')}</p><p class="muted">${safe(c.platform||'TikTok / Reels / Shorts')} · ${new Date(c.created_at).toLocaleDateString('pt-BR')}</p></div><div class="campaign-actions"><button class="secondary small-btn" data-view-campaign="${safe(c.id)}">Abrir material</button><button class="delete" data-delete-campaign="${safe(c.id)}">Excluir</button></div></article>`).join(''):'Nenhuma campanha salva ainda. Escolha um produto e clique em Criar conteúdo.';el.querySelectorAll('[data-delete-campaign]').forEach(b=>b.addEventListener('click',()=>deleteCampaign(b.dataset.deleteCampaign)));el.querySelectorAll('[data-view-campaign]').forEach(b=>b.addEventListener('click',()=>viewCampaign(b.dataset.viewCampaign)));}
+  function fillProducts(){const opts='<option value="">Sem produto vinculado</option>'+products.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('');$('#studioProduct').innerHTML=opts;$('#metricCampaign').innerHTML='<option value="">Selecione uma campanha</option>'+campaigns.map(c=>`<option value="${safe(c.id)}">${safe(c.title)}</option>`).join('');}
+  function renderAll(){ $('#statProducts').textContent=products.length;$('#statCampaigns').textContent=campaigns.length;$('#statWatch').textContent=products.filter(p=>p.status==='observando').length;const recent=$('#recentProducts');recent.classList.toggle('empty-state',!products.length);recent.innerHTML=products.length?products.slice(0,3).map(productCard).join(''):'Seus produtos salvos aparecerão aqui.';bindProductButtons(recent);renderProducts();renderCampaigns();fillProducts();renderResults(); }
+  async function loadData(){if(!client||!currentUser)return false;setConnection('Carregando…');const [pr,cr,mr]=await Promise.all([client.from('products').select('*').order('created_at',{ascending:false}),client.from('campaigns').select('*').order('created_at',{ascending:false}),client.from('campaign_metrics').select('*').order('recorded_at',{ascending:false})]);const err=pr.error||cr.error||mr.error;if(err){setConnection('Erro ao carregar dados',true);toast(`Falha ao carregar: ${err.message}`);return false;}products=pr.data||[];campaigns=cr.data||[];metrics=mr.data||[];renderAll();setConnection('Conectado');return true;}
+  async function addProduct(data){const {error}=await client.from('products').insert({...data,user_id:currentUser.id});if(error){toast(`Erro ao salvar: ${error.message}`);return false;}await loadData();toast('Produto salvo!');return true;}
+  async function deleteProduct(id){if(!confirm('Excluir este produto?'))return;const {error}=await client.from('products').delete().eq('id',id).eq('user_id',currentUser.id);if(error)return toast(error.message);await loadData();toast('Produto excluído.');}
+  async function saveCampaign(data){const {error}=await client.from('campaigns').insert({...data,user_id:currentUser.id,status:'rascunho'});if(error){toast(`Erro ao salvar campanha: ${error.message}`);return false;}await loadData();toast('Campanha salva na sua biblioteca!');return true;}
+  async function deleteCampaign(id){if(!confirm('Excluir esta campanha e seus resultados?'))return;const {error}=await client.from('campaigns').delete().eq('id',id).eq('user_id',currentUser.id);if(error)return toast(error.message);await loadData();toast('Campanha excluída.');}
+  const selectedProduct=()=>products.find(p=>p.id===$('#studioProduct').value)||null;
+  function makeContent(p, angle){const name=p?.name||$('#freeProductName').value.trim()||'este produto';const category=(p?.category||'produto').toLowerCase();const price=p?.price?` por ${money(p.price)}`:'';const ideas=[
+    {style:'Demonstração com mãos',hook:`Eu não sabia que precisava de ${name} até ver isso.`,script:`Mostre o produto fechado por 1 segundo. Em seguida, use as mãos para demonstrar ${name} em ação. Faça um close no detalhe mais interessante e termine mostrando o resultado real.`,scenes:[['0–2s','Close no produto e texto: “Olha isso…”'],['2–6s','Mãos demonstrando o funcionamento, sem cortes longos'],['6–10s','Close no detalhe e no resultado real'],['10–13s','Produto completo + convite para conferir o link']],cta:'Confira os detalhes e o preço no link indicado.',caption:`Um achado que pode facilitar a rotina! ${name}${price}. Veja os detalhes no link.`,hashtags:'#achadinhos #utilidades #dicas #ofertas #shopee',image_prompt:`Fotografia comercial vertical 9:16 de ${name}, produto fiel à referência, fundo limpo, iluminação de estúdio, close detalhado, sem pessoas ou rostos.`,video_prompt:`Vídeo vertical 9:16 estilo demonstração de produto, apenas mãos adultas sem rosto, mostrando ${name} de forma realista. Não inventar funções, acessórios, resultados ou características; preservar fielmente o produto de referência.`},
+    {style:'Unboxing sem rosto',hook:`O que vem na embalagem desse achado?`,script:`Comece com a embalagem e o produto ainda fechado. Abra lentamente, mostre cada item recebido e finalize com detalhes do produto em uso, somente se forem confirmados.`,scenes:[['0–2s','Embalagem em close com gancho na tela'],['2–5s','Abertura da embalagem com as mãos'],['5–9s','Mostrar o conteúdo e os acabamentos'],['9–13s','Close final no produto e CTA']],cta:'Veja as opções disponíveis no link.',caption:`Unboxing de ${name}. Salve para consultar depois e confira os detalhes no link.`,hashtags:'#unboxing #achadinhosshopee #comprinhas #review #ofertas',image_prompt:`Foto vertical 9:16 de unboxing de ${name}, mãos abrindo embalagem neutra, estética clean, iluminação suave, sem rosto e sem texto.`,video_prompt:`Vídeo vertical de unboxing de ${name}, somente mãos, cortes próximos e movimentos suaves. Não adicionar itens que não estejam na embalagem real nem inventar especificações.`},
+    {style:'Comercial premium',hook:`Pequenos detalhes que chamam a atenção.`,script:`Crie uma sequência visual elegante: visão geral, textura, acabamento, mecanismo e produto em contexto. Use movimentos lentos e iluminação controlada, sem afirmar benefícios não comprovados.`,scenes:[['0–3s','Plano hero do produto com luz lateral'],['3–6s','Macro de textura e acabamento'],['6–10s','Demonstração do detalhe principal'],['10–14s','Plano final e CTA discreto']],cta:'Confira fotos, avaliações e preço no link.',caption:`Um olhar mais de perto em ${name}. Confira as informações e avaliações antes de escolher.`,hashtags:'#produtos #achados #design #achadinhos #shopee',image_prompt:`Fotografia publicitária premium vertical 9:16 de ${name}, produto centralizado, fundo sofisticado minimalista, iluminação de estúdio, realismo fiel.`,video_prompt:`Comercial vertical premium de ${name}, macro detalhes, movimentos de câmera lentos, sem rosto. Reproduzir fielmente o item de referência e não simular funções não verificadas.`}
+  ];return ideas[angle%ideas.length];}
+  function openStudio(productId=''){fillProducts();$('#studioProduct').value=productId;$('#freeProductName').value='';$('#studioAngle').value='0';generateStudio();$('#studioDialog').showModal();}
+  function generateStudio(){const p=selectedProduct();const d=makeContent(p,Number($('#studioAngle').value));activeCampaign={...d,title:`${p?.name||$('#freeProductName').value.trim()||'Produto'} — ${d.style}`,product_id:p?.id||null,platform:'TikTok / Instagram Reels / YouTube Shorts'};$('#studioPreview').innerHTML=`<div class="generated-head"><span class="tag">${safe(d.style)}</span><h3>${safe(d.hook)}</h3><p class="muted">${safe(activeCampaign.title)}</p></div><div class="generated-grid"><section><h4>Roteiro</h4><p>${safe(d.script)}</p><h4>Cenas sugeridas</h4><ol>${d.scenes.map(s=>`<li><b>${safe(s[0])}</b> — ${safe(s[1])}</li>`).join('')}</ol><h4>Chamada para ação</h4><p>${safe(d.cta)}</p></section><section><h4>Legenda</h4><p>${safe(d.caption)}</p><h4>Hashtags</h4><p>${safe(d.hashtags)}</p><h4>Prompt de imagem</h4><p>${safe(d.image_prompt)}</p><h4>Prompt de vídeo</h4><p>${safe(d.video_prompt)}</p></section></div>`;}
+  function campaignText(c){let sceneData=c.scenes||[];if(typeof sceneData==='string'){try{sceneData=JSON.parse(sceneData)}catch{sceneData=[]}}const scenes=Array.isArray(sceneData)?sceneData.map(s=>`${s[0]} — ${s[1]}`).join('\n'):String(sceneData||'');return `${c.title}\n\nGANCHO\n${c.hook||''}\n\nROTEIRO\n${c.script||''}\n\nCENAS\n${scenes}\n\nCTA\n${c.cta||''}\n\nLEGENDA\n${c.caption||''}\n\nHASHTAGS\n${c.hashtags||''}\n\nPROMPT DE IMAGEM\n${c.image_prompt||''}\n\nPROMPT DE VÍDEO\n${c.video_prompt||''}`;}
+  async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copiado!')}catch{const ta=document.createElement('textarea');ta.value=text;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copiado!')}}
+  async function viewCampaign(id){const c=campaigns.find(x=>x.id===id);if(!c)return;activeCampaign=c;$('#savedCampaignContent').innerHTML=`<span class="tag">${safe(c.style||'Campanha')}</span><h3>${safe(c.title)}</h3><pre>${safe(campaignText(c))}</pre><button class="primary" id="copySavedCampaign">Copiar campanha completa</button><button class="secondary" id="downloadSavedCampaign">Baixar .txt</button>`;$('#copySavedCampaign').onclick=()=>copyText(campaignText(c));$('#downloadSavedCampaign').onclick=()=>downloadText(c.title,campaignText(c));$('#savedCampaignDialog').showModal();}
+  function downloadText(name,content){const blob=new Blob([content],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(name||'campanha').replace(/[^a-z0-9-_]+/gi,'-').slice(0,70)+'.txt';a.click();URL.revokeObjectURL(url);}
+  function renderResults(){if(!$('#resultsList'))return;const views=metrics.reduce((a,m)=>a+(m.views||0),0),clicks=metrics.reduce((a,m)=>a+(m.clicks||0),0),sales=metrics.reduce((a,m)=>a+(m.sales||0),0);$('#totalViews').textContent=views.toLocaleString('pt-BR');$('#totalClicks').textContent=clicks.toLocaleString('pt-BR');$('#totalSales').textContent=sales.toLocaleString('pt-BR');const rate=views?((clicks/views)*100).toFixed(1).replace('.',',')+'%':'—';$('#clickRate').textContent=rate;const rows=metrics.map(m=>{const c=campaigns.find(x=>x.id===m.campaign_id);return `<article class="metric-row"><div><b>${safe(c?.title||'Campanha')}</b><small>${new Date(m.recorded_at+'T12:00:00').toLocaleDateString('pt-BR')} · ${m.views??'—'} views · ${m.clicks??'—'} cliques · ${m.sales??'—'} vendas</small></div><button class="delete" data-delete-metric="${safe(m.id)}">Excluir</button></article>`}).join('');$('#resultsList').innerHTML=rows||'<p class="muted">Nenhum resultado registrado. Você pode usar o app normalmente sem preencher esses dados.</p>';$('#resultsList').querySelectorAll('[data-delete-metric]').forEach(b=>b.addEventListener('click',()=>deleteMetric(b.dataset.deleteMetric)));const insight=clicks===0?'Ainda não há dados suficientes para aprender. Registre resultados quando quiser.':sales===0?'Há sinais de interesse, mas ainda não há vendas registradas. Teste outro gancho e observe se os cliques aumentam.':`Já existem ${sales} venda(s) registradas. Compare as campanhas e procure repetir os formatos que trouxeram cliques e vendas.`;$('#learningInsight').textContent=insight;$('#confidenceLabel').textContent=metrics.length<3?'Confiança inicial — poucos registros':metrics.length<10?'Confiança em desenvolvimento':'Mais dados disponíveis — tendência ainda não é garantia';}
+  async function deleteMetric(id){const {error}=await client.from('campaign_metrics').delete().eq('id',id).eq('user_id',currentUser.id);if(error)return toast(error.message);await loadData();toast('Registro removido.');}
+  $('#productForm').addEventListener('submit',async e=>{e.preventDefault();const v=new FormData(e.currentTarget);const ok=await addProduct({name:String(v.get('name')).trim(),product_url:String(v.get('product_url')||'').trim()||null,affiliate_url:String(v.get('affiliate_url')||'').trim()||null,price:v.get('price')?Number(v.get('price')):null,commission_percent:v.get('commission_percent')?Number(v.get('commission_percent')):null,category:String(v.get('category')||'').trim()||null,notes:String(v.get('notes')||'').trim()||null,status:'observando'});if(ok){e.currentTarget.reset();$('#productDialog').close();}});
+  $('#addProductBtn').addEventListener('click',()=>$('#productDialog').showModal());
+  $('#addCampaignBtn').addEventListener('click',()=>openStudio());
+  $('#studioProduct').addEventListener('change',generateStudio);$('#freeProductName').addEventListener('input',generateStudio);$('#studioAngle').addEventListener('change',generateStudio);$('#regenerateStudio').addEventListener('click',generateStudio);
+  $('#saveStudio').addEventListener('click',async()=>{if(!activeCampaign)return;const ok=await saveCampaign({...activeCampaign,scenes:JSON.stringify(activeCampaign.scenes)});if(ok)$('#studioDialog').close();});
+  $('#copyStudio').addEventListener('click',()=>activeCampaign&&copyText(campaignText(activeCampaign)));
+  $('#downloadStudio').addEventListener('click',()=>activeCampaign&&downloadText(activeCampaign.title,campaignText(activeCampaign)));
+  $('#metricForm').addEventListener('submit',async e=>{e.preventDefault();const v=new FormData(e.currentTarget);const data={user_id:currentUser.id,campaign_id:v.get('campaign_id'),views:v.get('views')===''?null:Number(v.get('views')),clicks:v.get('clicks')===''?null:Number(v.get('clicks')),sales:v.get('sales')===''?null:Number(v.get('sales')),notes:String(v.get('notes')||'').trim()||null,recorded_at:v.get('recorded_at')||new Date().toISOString().slice(0,10)};if(!data.campaign_id)return toast('Escolha uma campanha.');const {error}=await client.from('campaign_metrics').insert(data);if(error)return toast(`Não foi possível registrar: ${error.message}`);e.currentTarget.reset();$('#recordedAt').value=new Date().toISOString().slice(0,10);await loadData();toast('Resultado registrado.');});
+  async function loadSettings(){const {data,error}=await client.from('radar_settings').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){toast(error.message);return;}if(data){$('#radarCategory').value=data.category||'Todas';$('#maxPrice').value=data.max_price??'';$('#commission').value=data.commission_percent??'';$('#frequency').value=data.frequency||'daily';}}
+  $('#saveRadarBtn').addEventListener('click',async()=>{const s={user_id:currentUser.id,category:$('#radarCategory').value,max_price:$('#maxPrice').value?Number($('#maxPrice').value):null,commission_percent:$('#commission').value?Number($('#commission').value):null,frequency:$('#frequency').value};const {error}=await client.from('radar_settings').upsert(s,{onConflict:'user_id'});toast(error?`Erro: ${error.message}`:'Preferências salvas!');});
+  $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured)return toast('Configuração do Supabase ausente.');const b=$('#loginBtn');b.disabled=true;b.textContent='Entrando…';try{const {data,error}=await client.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error)throw error;currentUser=data.user;showApp();await loadData();await loadSettings();}catch(err){toast(err.message||'Falha no login.');}finally{b.disabled=false;b.textContent='Entrar';}});
+  $('#logoutBtn').addEventListener('click',async()=>{if(client)await client.auth.signOut();currentUser=null;products=[];campaigns=[];metrics=[];showAuth();setConnection('Desconectado',true);});
+  if(!configured){$('#configNotice').textContent='Configuração do Supabase ausente. Confira config.js.';$('#configNotice').classList.remove('hidden');setConnection('Configuração ausente',true);}else{client.auth.getSession().then(async({data,error})=>{if(error){setConnection('Falha na autenticação',true);return toast(error.message);}if(data.session){currentUser=data.session.user;showApp();await loadData();await loadSettings();}else{showAuth();setConnection('Aguardando login');}}).catch(e=>toast(e.message));client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null;showAuth();}else if(session&&!currentUser){currentUser=session.user;showApp();setTimeout(()=>{loadData();loadSettings();},0);}});}
+  $('#recordedAt').value=new Date().toISOString().slice(0,10);
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBtn').classList.remove('hidden');});$('#installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBtn').classList.add('hidden');});
+  if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
 })();
