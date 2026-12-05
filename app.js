@@ -281,17 +281,15 @@
     $('#copyAllShopee').addEventListener('click',()=>copyText(campaignText(activeCampaign)));
   }
   function campaignPrompt(payload) {
-    return "Você é roteirista de vídeos curtos para Shopee Video, especialista em retenção e cliques.\n"+
-      "Escreva em português brasileiro natural, específico, correto e pronto para ser narrado. Responda somente JSON válido.\n"+
-      "Use apenas os dados do produto fornecidos e o que for claramente visível na foto. Se não souber uma função, não afirme que existe. Nunca invente resultados, velocidade, materiais, acessórios, avaliações, descontos ou promessas.\n"+
-      "PROIBIDO: ganchos genéricos como Descubra como, Aproveite, Conheça ou Transforme sua cozinha; frases vagas; prometer que qualquer vegetal vira prato pronto; repetir o mesmo roteiro nos dois vídeos.\n"+
-      "VÍDEO 1: abra com um detalhe visual curioso ou uma pergunta concreta sobre o produto. VÍDEO 2: use uma situação cotidiana ou outro uso/detalhe confirmado, com gancho e narração diferentes do vídeo 1. Os dois roteiros devem ter 15 a 25 segundos e 5 ou 6 cenas cada.\n"+
-      "Cada cena precisa conter tempo aproximado, ação filmável específica, enquadramento/movimento de câmera e texto curto na tela. Não deixe campos vazios. Narração completa, sem frases repetidas. CTA natural convidando a conferir detalhes e preço no link. Legenda específica. Hashtags com #.\n"+
-      "Estratégia: explique em uma frase qual curiosidade/demonstração visual pode interromper a rolagem e por quê; não use descrições genéricas de público.\n"+
-      "DADOS DO PRODUTO: "+JSON.stringify(payload)+"\n"+
-      "Retorne objeto JSON com: identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, hook, script, scenes (array de objetos com time, visual, on_screen_text), cta, hook_2, script_2, scenes_2 (mesma estrutura), cta_2, caption e hashtags. Não crie image_prompt nem video_prompt: o usuário vai produzir diretamente no Shopee Video. Se uma cena ou característica não puder ser confirmada, proponha uma filmagem neutra sem atribuir função ao produto.";
+    return "Você é diretor criativo de vídeos curtos para Shopee Video. Responda somente JSON válido em português brasileiro.\\n"+
+      "REGRA PRINCIPAL: NÃO faça vídeo de catálogo e NÃO narre o óbvio que já aparece na imagem. Não diga apenas que o produto é um cortador, que tem lâminas ou que é multifuncional. A narração deve despertar curiosidade, identificação ou surpresa e acrescentar uma ideia que a imagem sozinha não conta.\\n"+
+      "Crie argumentos específicos, não frases genéricas, elogios vazios ou promessas exageradas. Não invente funções, materiais, resultados, acessórios, avaliações, descontos, urgência ou benefícios não confirmados. Não invente cenários fantasiosos.\\n"+
+      "Crie DOIS CONCEITOS realmente diferentes. Vídeo 1: curiosidade ou quebra de padrão. Vídeo 2: outra situação cotidiana, dúvida ou objeção real. Cada um com 15–25 segundos e 5–6 cenas.\\n"+
+      "Para cada vídeo gere opening_text (frase curta na tela nos primeiros 1–2 segundos, até 7 palavras), hook (gancho falado diferente do texto na tela), script (narração completa, natural e pronta para voz; não descreva câmera, cenário ou o óbvio), scenes (5–6 objetos com time, visual e on_screen_text curto), cta e video_prompt (prompt visual completo para Create YouTube).\\n"+
+      "O video_prompt deve pedir vídeo vertical 9:16, definir sequência visual, ambiente plausível, ritmo, cortes, enquadramentos e movimentos de câmera. Mostrar o produto em contexto; demonstrar funções apenas se confirmadas. Não incluir narração, diálogos ou texto legível gerado pela IA. Se houver foto, preservar formato, cores, proporções, peças e logotipo. Não inventar acessórios nem alterar o produto.\\n"+
+      "A narração deve vender o motivo para continuar assistindo, não descrever o objeto. A estratégia deve explicar o ângulo criativo e por que chama atenção. Legenda específica e hashtags com #. DADOS DO PRODUTO: "+JSON.stringify(payload)+"\\n"+
+      "Retorne JSON com identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, opening_text, hook, script, scenes, cta, video_prompt, opening_text_2, hook_2, script_2, scenes_2, cta_2, video_prompt_2, caption e hashtags. Não retorne image_prompt. Se não houver informação suficiente, use apresentação visual honesta sem atribuir função."; 
   }
-
   async function requestOllamaJson(url, options, timeoutMs=90000) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),timeoutMs);
@@ -333,9 +331,9 @@
     };
     data.scenes=normalizeScenes(data.scenes);
     data.scenes_2=normalizeScenes(data.scenes_2);
-    for(const key of ['hook','script','cta','hook_2','script_2','cta_2','caption'])data[key]=cleanText(data[key]);
-    if(!data.hook||!data.script||!data.cta||!data.caption||data.scenes.length<5)throw new Error('O pacote veio incompleto: o primeiro vídeo precisa ter gancho, narração, CTA e pelo menos 5 cenas válidas. Tente novamente.');
-    if(!data.hook_2||!data.script_2||!data.cta_2||data.scenes_2.length<5)throw new Error('O segundo vídeo veio incompleto. O Radar não vai aceitar cenas vazias; tente gerar novamente.');
+    for(const key of ['opening_text','hook','script','cta','video_prompt','opening_text_2','hook_2','script_2','cta_2','video_prompt_2','caption'])data[key]=cleanText(data[key]);
+    if(!data.opening_text||!data.hook||!data.script||!data.cta||!data.video_prompt||!data.caption||data.scenes.length<5)throw new Error('Pacote incompleto: o primeiro vídeo precisa de abertura na tela, gancho, narração, prompt Create YouTube, CTA e pelo menos 5 cenas.');
+    if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.cta_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O segundo vídeo precisa de abertura, narração, prompt Create YouTube, CTA e pelo menos 5 cenas.');
     const norm=v=>cleanText(v).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     if(norm(data.hook)===norm(data.hook_2)||norm(data.script)===norm(data.script_2))throw new Error('Os dois vídeos ficaram repetidos. Tente gerar novamente para obter abordagens diferentes.');
     const generic=/^(descubra como|aproveite|conheça|transforme sua cozinha)/i;
