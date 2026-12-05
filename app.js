@@ -259,7 +259,7 @@
     studioVariation=0;
     $('#imageResult').classList.add('hidden');
     $('#generatedCampaignImage').removeAttribute('src');
-    generateStudio();
+    $('#studioPreview').innerHTML='<div class="empty-state">Envie a foto do produto e clique em Criar pacote Shopee Video. A IA vai escolher a estratégia e montar tudo.</div>';
     $('#studioDialog').showModal();
   }
 
@@ -463,7 +463,8 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     let sceneData=c.scenes||[];
     if(typeof sceneData==='string'){try{sceneData=JSON.parse(sceneData)}catch{sceneData=[]}}
     const scenes=Array.isArray(sceneData)?sceneData.map(s=>Array.isArray(s)?`${s[0]} — ${s[1]}`:`${s.time} — ${s.visual}${s.on_screen_text?`\nTexto na tela: ${s.on_screen_text}`:''}`).join('\n'):String(sceneData||'');
-    return `${c.title}\n\nESTRATÉGIA\n${c.strategy||''}\n${c.strategy_reason||''}\n\nGANCHO\n${c.hook||''}\n\nROTEIRO\n${c.script||''}\n\nCENAS\n${scenes}\n\nCTA\n${c.cta||''}\n\nLEGENDA\n${c.caption||''}\n\nHASHTAGS\n${c.hashtags||''}\n\nPROMPT DE IMAGEM\n${c.image_prompt||''}\n\nPROMPT DE VÍDEO\n${c.video_prompt||''}`;
+    const scenes2=Array.isArray(c.scenes_2)?c.scenes_2.map(s=>`${s.time||''} — ${s.visual||''}${s.on_screen_text?`\nTexto na tela: ${s.on_screen_text}`:''}`).join('\n'):'';
+    return `${c.title}\n\nESTRATÉGIA\n${c.strategy||''}\n${c.strategy_reason||''}\n\nGANCHO\n${c.hook||''}\n\nROTEIRO\n${c.script||''}\n\nCENAS\n${scenes}\n\nCTA\n${c.cta||''}\n\nVÍDEO 2 — GANCHO\n${c.hook_2||''}\n\nROTEIRO VÍDEO 2\n${c.script_2||''}\n\nCENAS VÍDEO 2\n${scenes2}\n\nCTA VÍDEO 2\n${c.cta_2||''}\n\nLEGENDA\n${c.caption||''}\n\nHASHTAGS\n${c.hashtags||''}\n\nPROMPT DE IMAGEM\n${c.image_prompt||''}\n\nPROMPT DE VÍDEO\n${c.video_prompt||''}`;
   }
 
   async function copyText(text) {
