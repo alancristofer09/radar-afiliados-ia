@@ -7,7 +7,7 @@
   const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && supabaseLib?.createClient);
   const client = configured ? supabaseLib.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
 
-  let currentUser = null, products = [], campaigns = [], metrics = [], deferredInstall = null, activeCampaign = null, studioVariation = 0, radarRecommendations = [], radarSearchLinks = [], radarSourceCounts = {};
+  let currentUser = null, products = [], campaigns = [], metrics = [], deferredInstall = null, activeCampaign = null, studioVariation = 0, radarRecommendations = [], radarSearchLinks = [], radarSourceCounts = {}, studioPhotoPreviewUrl = null;
 
   const $ = (s) => document.querySelector(s);
   const money = (v) => v == null || v === '' ? 'Preço não informado' : Number(v).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
@@ -569,6 +569,28 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     generateStudio();
   });
 
+  $('#studioReferenceImage').addEventListener('change',()=>{
+    const file=$('#studioReferenceImage').files?.[0];
+    const preview=$('#studioPhotoPreview');
+    if(studioPhotoPreviewUrl){URL.revokeObjectURL(studioPhotoPreviewUrl);studioPhotoPreviewUrl=null;}
+    preview.innerHTML='';
+    preview.classList.add('hidden');
+    if(!file)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+      $('#studioReferenceImage').value='';
+      return toast('Use uma foto JPG, PNG ou WEBP.');
+    }
+    if(file.size>4*1024*1024){
+      $('#studioReferenceImage').value='';
+      return toast('A foto deve ter no máximo 4 MB.');
+    }
+    studioPhotoPreviewUrl=URL.createObjectURL(file);
+    preview.innerHTML='<img alt="Prévia da foto enviada"><p class="tiny muted"></p>';
+    preview.querySelector('img').src=studioPhotoPreviewUrl;
+    preview.querySelector('p').textContent='Foto recebida: '+file.name+' · iniciando análise…';
+    preview.classList.remove('hidden');
+    generateCampaignWithAI();
+  });
   $('#generateContentAI').addEventListener('click',generateCampaignWithAI);
   $('#generateImageBtn').addEventListener('click',generateCampaignImage);
 
