@@ -7,7 +7,7 @@
   const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && supabaseLib?.createClient);
   const client = configured ? supabaseLib.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
 
-  let currentUser = null, products = [], campaigns = [], metrics = [], deferredInstall = null, activeCampaign = null, studioVariation = 0, radarRecommendations = [];
+  let currentUser = null, products = [], campaigns = [], metrics = [], deferredInstall = null, activeCampaign = null, studioVariation = 0, radarRecommendations = [], radarSearchLinks = [], radarSourceCounts = {};
 
   const $ = (s) => document.querySelector(s);
   const money = (v) => v == null || v === '' ? 'Preço não informado' : Number(v).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
@@ -606,7 +606,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
       el.innerHTML='<p class="muted">Nenhum anúncio pôde ser confirmado nesta busca. Tente novamente ou escolha outra categoria.</p>';
       return;
     }
-    el.innerHTML=radarRecommendations.map((r,index)=>{
+    const cards=radarRecommendations.map((r,index)=>{
       const productUrl=validRadarUrl(r.product_url,['shopee.com.br','mercadolivre.com.br']);
       const imageUrl=validRadarUrl(r.image_url,['shopee.com.br','shopee.sg','alicdn.com','mlstatic.com','mercadolivre.com.br']);
       const price=r.price!=null?money(r.price):'Preço não identificado';
@@ -634,6 +634,10 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         </article>
       `;
     }).join('');
+    const shopeeLinks=radarSearchLinks.filter(x=>/shopee/i.test(x.label));
+    const mlLinks=radarSearchLinks.filter(x=>/mercado livre/i.test(x.label));
+    const searchPanel='<section class="radar-search-panel"><h3>Ampliar a busca nas lojas</h3><p class="tiny muted">A Shopee limita a leitura automática de anúncios. Estes links abrem pesquisas reais na loja; confira o anúncio e o preço antes de usar.</p><div class="radar-search-group"><b>Shopee</b><div class="radar-source-links">'+shopeeLinks.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.query||x.label.replace(/^Shopee:\\s*/i,''))+'</a>').join('')+'</div></div><div class="radar-search-group"><b>Mercado Livre</b><div class="radar-source-links">'+mlLinks.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.query||x.label.replace(/^Mercado Livre:\\s*/i,''))+'</a>').join('')+'</div></div></section>';
+    el.innerHTML=cards+searchPanel;
     el.querySelectorAll('[data-radar-create]').forEach(button=>{
       button.addEventListener('click',()=>{
         const item=radarRecommendations[Number(button.dataset.radarCreate)];
@@ -677,7 +681,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         throw new Error(message);
       }
       if(data?.error)throw new Error(data.error);
-      radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];
+      radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];\n      radarSearchLinks=Array.isArray(data?.search_links)?data.search_links:[];\n      radarSourceCounts=data?.source_counts||{};
       renderRadarRecommendations();
       if(!radarRecommendations.length) {
         status.textContent=data?.message||'Nenhum anúncio pôde ser confirmado nesta busca.';
@@ -687,7 +691,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
           : '<p class="muted">Nenhum anúncio foi confirmado. Tente outra categoria ou volte mais tarde.</p>';
         return;
       }
-      status.textContent=`${radarRecommendations.length} anúncios encontrados. Confira preço, avaliação e disponibilidade diretamente na página do produto.`;
+      status.textContent=`${radarRecommendations.length} anúncios identificados (Shopee: ${Number(radarSourceCounts.Shopee)||0} · Mercado Livre: ${Number(radarSourceCounts['Mercado Livre'])||0}). As pesquisas diretas das duas lojas também estão disponíveis abaixo.`;
       toast('Radar atualizado!');
     } catch(err) {
       console.error('Erro no Radar:',err);
