@@ -765,11 +765,11 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     }
     button.disabled=true;
     button.textContent='Analisando oportunidades...';
-    status.textContent='Consultando anúncios públicos. Se as lojas bloquearem a leitura, vou mostrar pesquisas diretas para você conferir.';
+    status.textContent=$('#radarSearchTerm')?.value.trim()?'Buscando anúncios relacionados ao termo informado nas lojas…':'Consultando anúncios públicos da categoria. Se as lojas bloquearem a leitura, vou mostrar pesquisas diretas para você conferir.';
     results.innerHTML='';
     try {
       const {data,error}=await client.functions.invoke('discover-product-opportunities',{
-        body:{category:$('#radarCategory').value}
+        body:{category:$('#radarCategory').value,search_term:$('#radarSearchTerm')?.value.trim()||''}
       });
       if(error) {
         let message=error.message||'Erro ao consultar o Radar.';
@@ -858,6 +858,13 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
   }
 
   $('#analyzeShopeeLinkBtn')?.addEventListener('click',analyzeShopeeProductLink);
+  $('#searchRadarTermBtn')?.addEventListener('click',()=>{
+    const term=$('#radarSearchTerm')?.value.trim();
+    if(!term)return toast('Digite um termo para pesquisar.');
+    discoverOpportunities();
+  });
+  $('#radarSearchTerm')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#searchRadarTermBtn')?.click();}});
+
   $('#shopeeProductUrl')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();analyzeShopeeProductLink();}});
 
   // NOVO: conecta o botão de busca à função do Radar.
