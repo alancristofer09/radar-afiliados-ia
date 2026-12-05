@@ -260,6 +260,7 @@
     $('#imageResult').classList.add('hidden');
     $('#generatedCampaignImage').removeAttribute('src');
     $('#studioPreview').innerHTML='<div class="empty-state">Envie a foto do produto e clique em Criar pacote Shopee Video. A IA vai escolher a estratégia e montar tudo.</div>';
+    ['copyStudio','downloadStudio','saveStudio'].forEach(id=>$('#'+id).disabled=true);
     $('#studioDialog').showModal();
   }
 
@@ -368,6 +369,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
       const finalName=name||d.identified_product_name||'Produto identificado pela foto';
       if(!name&&d.identified_product_name)$('#freeProductName').value=d.identified_product_name;
       activeCampaign={...d,title:`${finalName} — Shopee Video`,style:format,product_id:p?.id||null,platform:'Shopee Video',goal:'clicks',tone:payload.tone,intensity:payload.intensity,id:previous.id,image_path:previous.image_path};
+      ['copyStudio','downloadStudio','saveStudio'].forEach(id=>$('#'+id).disabled=false);
       renderStudioPreview(activeCampaign);
       $('#imageResult').classList.add('hidden');
       toast(`Pacote criado com ${provider}! Gerando a imagem…`);
@@ -376,7 +378,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
       toast(err.message||'Não foi possível criar a campanha com IA.');
     } finally {
       button.disabled=false;
-      button.textContent='✦ Criar campanha com IA';
+      button.textContent='✦ Criar pacote Shopee Video';
     }
   }
 
