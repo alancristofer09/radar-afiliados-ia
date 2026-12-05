@@ -661,7 +661,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
     }
     button.disabled=true;
     button.textContent='Analisando oportunidades...';
-    status.textContent='Cruzando ideias de produtos com sinais públicos e preparando pesquisas nas plataformas...';
+    status.textContent='Consultando anúncios públicos. Se as lojas bloquearem a leitura, vou mostrar pesquisas diretas para você conferir.';
     results.innerHTML='';
     try {
       const {data,error}=await client.functions.invoke('discover-product-opportunities',{
@@ -680,7 +680,11 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
       radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];
       renderRadarRecommendations();
       if(!radarRecommendations.length) {
-        status.textContent=data?.message||'Nenhuma oportunidade encontrada. Tente novamente.';
+        status.textContent=data?.message||'Nenhum anúncio pôde ser confirmado nesta busca.';
+        const links=Array.isArray(data?.search_links)?data.search_links:[];
+        results.innerHTML=links.length
+          ? '<div class="radar-empty-help"><h3>Vamos continuar a busca</h3><p>As lojas limitaram a leitura automática. Estes links abrem pesquisas reais na própria plataforma; nenhum produto foi contado como encontrado.</p><div class="radar-source-links">'+links.map(item=>'<a href="'+safe(item.url)+'" target="_blank" rel="noopener noreferrer">'+safe(item.label)+'</a>').join('')+'</div></div>'
+          : '<p class="muted">Nenhum anúncio foi confirmado. Tente outra categoria ou volte mais tarde.</p>';
         return;
       }
       status.textContent=`${radarRecommendations.length} anúncios encontrados. Confira preço, avaliação e disponibilidade diretamente na página do produto.`;
