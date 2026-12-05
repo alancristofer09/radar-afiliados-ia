@@ -272,17 +272,21 @@
   }
 
   function renderStudioPreview(d) {
-    $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">DIREÇÃO RECOMENDADA</span><span class="muted">Análise do produto</span></div><h3>${safe(d.recommended_strategy)}</h3><p>${safe(d.strategy_reason)}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy)}</div><p class="tiny muted">${safe(d.goal==='clicks'?'Objetivo: gerar cliques.':d.goal==='sales'?'Objetivo: apoiar a decisão de compra.':d.goal==='retention'?'Objetivo: retenção e atenção.':'Objetivo: confiança.')}</p></div><div class="generated-head"><span class="tag">${safe(d.strategy)} · ${safe(d.platform)}</span><h3>${safe(d.hook)}</h3><p class="muted">${safe(activeCampaign.title)}</p></div><div class="generated-grid"><section><h4>Conceito e roteiro</h4><p>${safe(d.script)}</p><h4>Sequência de cenas</h4><ol>${d.scenes.map(s=>`<li><b>${safe(Array.isArray(s)?s[0]:s.time)}</b> — ${safe(Array.isArray(s)?s[1]:s.visual)}${!Array.isArray(s)&&s.on_screen_text?`<br><span class=\"muted\">Texto na tela: ${safe(s.on_screen_text)}</span>`:''}</li>`).join('')}</ol><h4>Chamada para ação</h4><p>${safe(d.cta)}</p></section><section><h4>Legenda</h4><p>${safe(d.caption)}</p><h4>Hashtags</h4><p>${safe(d.hashtags)}</p><h4>Direção de arte / prompt de imagem</h4><p>${safe(d.image_prompt)}</p><h4>Direção de vídeo</h4><p>${safe(d.video_prompt)}</p></section></div>`;
+    const scenes=items=>Array.isArray(items)?items.map(s=>`<li><b>${safe(s.time||'')}</b> — ${safe(s.visual||'')}<br><span class="muted">${safe(s.on_screen_text||'')}</span></li>`).join(''):'';
+    const videoCard=(n,hook,script,items,cta)=>`<section class="video-package"><h4>VÍDEO ${n} · Shopee Video</h4><p class="video-hook">${safe(hook||'')}</p><p>${safe(script||'')}</p><ol>${scenes(items)}</ol><p><b>CTA:</b> ${safe(cta||'')}</p><button class="secondary small-btn copy-inline" type="button" data-copy-content="${n===1?'video1':'video2'}">Copiar vídeo ${n}</button></section>`;
+    $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">ESTRATÉGIA RECOMENDADA</span><span class="muted">Análise da foto</span></div><h3>${safe(d.recommended_strategy||d.strategy||'Estratégia personalizada')}</h3><p>${safe(d.strategy_reason||'Estratégia escolhida a partir do produto enviado.')}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy||'Teste outro gancho mantendo a demonstração real.')}</div></div>${videoCard(1,d.hook,d.script,d.scenes,d.cta)}${videoCard(2,d.hook_2,d.script_2,d.scenes_2,d.cta_2)}<div class="shopee-output"><h4>Legenda para publicar</h4><p>${safe(d.caption||'')}</p><button class="secondary small-btn" type="button" data-copy-content="caption">Copiar legenda</button></div><div class="shopee-output"><h4>Hashtags</h4><p>${safe(d.hashtags||'')}</p><button class="secondary small-btn" type="button" data-copy-content="hashtags">Copiar hashtags</button></div><div class="shopee-output"><h4>Direção da imagem promocional</h4><p>${safe(d.image_prompt||'Imagem baseada na foto enviada.')}</p></div><div class="studio-actions"><button class="primary" type="button" id="copyAllShopee">Copiar pacote completo</button></div>`;
+    const videoText=n=>{const second=n===2,sd=second?d.scenes_2:d.scenes;return [second?d.hook_2:d.hook,second?d.script_2:d.script,(sd||[]).map(s=>`${s.time||''} — ${s.visual||''} ${s.on_screen_text||''}`).join('\n'),second?d.cta_2:d.cta].filter(Boolean).join('\n\n');};
+    $('#studioPreview').querySelectorAll('[data-copy-content]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.copyContent;copyText(k==='video1'?videoText(1):k==='video2'?videoText(2):k==='caption'?d.caption:d.hashtags)}));
+    $('#copyAllShopee').addEventListener('click',()=>copyText(campaignText(activeCampaign)));
   }
-
   function campaignPrompt(payload) {
     return `Crie uma campanha de marketing em português brasileiro para o produto abaixo.
 Responda SOMENTE com JSON válido, sem markdown, sem comentários.
 Não invente características, materiais, avaliações, resultados, descontos, estoque ou certificações.
 Dados: ${JSON.stringify(payload)}
 Retorne exatamente estes campos:
-{"strategy":"nome curto da estratégia","strategy_reason":"motivo","recommended_strategy":"estratégia recomendada","alternative_strategy":"alternativa","hook":"gancho curto","script":"roteiro completo","scenes":[{"time":"0–2s","visual":"descrição visual","on_screen_text":"texto opcional"}],"cta":"chamada para ação","caption":"legenda","hashtags":"hashtags","image_prompt":"direção de arte para imagem","video_prompt":"direção de vídeo"}
-Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, seja transparente e não prometa resultados.`;
+{"identified_product_name":"nome provável identificado na foto","strategy":"nome curto da estratégia","strategy_reason":"motivo","recommended_strategy":"estratégia recomendada","alternative_strategy":"alternativa","hook":"gancho vídeo 1","script":"roteiro vídeo 1","scenes":[{"time":"0–2s","visual":"descrição visual","on_screen_text":"texto na tela"}],"cta":"CTA vídeo 1","hook_2":"gancho vídeo 2","script_2":"roteiro vídeo 2","scenes_2":[{"time":"0–2s","visual":"descrição visual","on_screen_text":"texto na tela"}],"cta_2":"CTA vídeo 2","caption":"legenda pronta para Shopee Video","hashtags":"hashtags específicas","image_prompt":"direção de arte para imagem vertical fiel à foto","video_prompt":"direção de vídeo"}
+Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e gancho forte; o segundo com outro ângulo (demonstração, desejo ou persuasão). Ambos com 4 a 6 cenas. Identifique o produto pela foto, se o nome não foi informado. A imagem anexada é a referência visual obrigatória. Foque em Shopee Video, cliques e retenção. Não invente funcionalidades nem alegações.`;
   }
 
   async function callOllamaCampaign(payload) {
@@ -331,22 +335,26 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
     button.textContent='Diretor Criativo trabalhando…';
     const mode=$('#aiProvider')?.value||'auto';
     const p=selectedProduct();
+    const photoFile=$('#studioReferenceImage').files?.[0];
     const name=p?.name||$('#freeProductName').value.trim();
-    const format=$('#studioAngle').selectedOptions[0].textContent;
+    const format='Shopee Video vertical 9:16';
     const payload={
-      product:{name,category:p?.category||'',price:p?.price??null,notes:p?.notes||''},
+      product:{name:name||'Identifique o produto pela imagem enviada',category:p?.category||'',price:p?.price??null,notes:p?.notes||''},
       details:$('#studioDetail').value.trim(),strategy:$('#studioStrategy').value,
       goal:$('#studioGoal').value,tone:$('#studioTone').value,
       platform:$('#studioPlatform').value,format,
-      intensity:Number($('#studioIntensity').value),variation:studioVariation
+      intensity:Number($('#studioIntensity').value),variation:studioVariation,
+      referenceImage:photoFile?await fileToDataUrl(photoFile):null
     };
 
     try {
-      if(!name)throw new Error('Informe o nome do produto antes de criar a campanha.');
-      let d,provider='Ollama local';
-      if(mode==='online') {
+      if(!photoFile)throw new Error('Envie uma foto ou print do produto para começar.');
+      if(photoFile.size>4*1024*1024)throw new Error('A foto deve ter no máximo 4 MB.');
+      let d,provider='IA online com análise da foto';
+      if(mode==='local')throw new Error('O modelo Ollama atual é de texto e não consegue analisar a foto. Escolha Automático ou IA online para identificar o produto pela imagem.');
+      if(mode==='online'||photoFile) {
         d=await callOnlineCampaign(payload);
-        provider='IA online';
+        provider='IA online com visão';
       } else {
         try { d=await callOllamaCampaign(payload); }
         catch(localError) {
@@ -357,10 +365,13 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         }
       }
       const previous=activeCampaign||{};
-      activeCampaign={...d,title:`${name} — ${d.strategy||'Campanha'} · ${format}`,style:format,product_id:p?.id||null,platform:payload.platform,goal:payload.goal,tone:payload.tone,intensity:payload.intensity,id:previous.id,image_path:previous.image_path};
+      const finalName=name||d.identified_product_name||'Produto identificado pela foto';
+      if(!name&&d.identified_product_name)$('#freeProductName').value=d.identified_product_name;
+      activeCampaign={...d,title:`${finalName} — Shopee Video`,style:format,product_id:p?.id||null,platform:'Shopee Video',goal:'clicks',tone:payload.tone,intensity:payload.intensity,id:previous.id,image_path:previous.image_path};
       renderStudioPreview(activeCampaign);
       $('#imageResult').classList.add('hidden');
-      toast(`Campanha criada com ${provider}!`);
+      toast(`Pacote criado com ${provider}! Gerando a imagem…`);
+      await generateCampaignImage();
     } catch(err) {
       toast(err.message||'Não foi possível criar a campanha com IA.');
     } finally {
