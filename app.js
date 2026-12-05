@@ -677,7 +677,9 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         throw new Error(message);
       }
       if(data?.error)throw new Error(data.error);
-      radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];\n      radarSearchLinks=Array.isArray(data?.search_links)?data.search_links:[];\n      radarSourceCounts=data?.source_counts||{};
+      radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];
+      radarSearchLinks=Array.isArray(data?.search_links)?data.search_links:[];
+      radarSourceCounts=data?.source_counts||{};
       renderRadarRecommendations();
       if(!radarRecommendations.length) {
         status.textContent=data?.message||'Nenhum anúncio pôde ser confirmado nesta busca.';
