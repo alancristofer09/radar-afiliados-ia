@@ -275,20 +275,21 @@
   function renderStudioPreview(d) {
     const scenes=items=>Array.isArray(items)?items.map(s=>`<li><b>${safe(s.time||'')}</b> — ${safe(s.visual||'')}<br><span class="muted">${safe(s.on_screen_text||'')}</span></li>`).join(''):'';
     const videoCard=(n,hook,script,items,cta)=>`<section class="video-package"><h4>VÍDEO ${n} · Shopee Video</h4><p class="video-hook">${safe(hook||'')}</p><p>${safe(script||'')}</p><ol>${scenes(items)}</ol><p><b>CTA:</b> ${safe(cta||'')}</p><button class="secondary small-btn copy-inline" type="button" data-copy-content="${n===1?'video1':'video2'}">Copiar vídeo ${n}</button></section>`;
-    $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">ESTRATÉGIA RECOMENDADA</span><span class="muted">Análise do produto</span></div><h3>${safe(d.recommended_strategy||d.strategy||'Estratégia personalizada')}</h3><p>${safe(d.strategy_reason||'Estratégia escolhida a partir do produto enviado.')}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy||'Teste outro gancho mantendo a demonstração real.')}</div></div>${videoCard(1,d.hook,d.script,d.scenes,d.cta)}${videoCard(2,d.hook_2,d.script_2,d.scenes_2,d.cta_2)}<div class="shopee-output"><h4>Legenda para publicar</h4><p>${safe(d.caption||'')}</p><button class="secondary small-btn" type="button" data-copy-content="caption">Copiar legenda</button></div><div class="shopee-output"><h4>Hashtags</h4><p>${safe(d.hashtags||'')}</p><button class="secondary small-btn" type="button" data-copy-content="hashtags">Copiar hashtags</button></div><div class="shopee-output"><h4>Direção da imagem promocional</h4><p>${safe(d.image_prompt||'Imagem baseada na foto enviada.')}</p></div><div class="studio-actions"><button class="primary" type="button" id="copyAllShopee">Copiar pacote completo</button></div>`;
+    $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">ESTRATÉGIA RECOMENDADA</span><span class="muted">Análise do produto</span></div><h3>${safe(d.recommended_strategy||d.strategy||'Estratégia personalizada')}</h3><p>${safe(d.strategy_reason||'Estratégia escolhida a partir do produto enviado.')}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy||'Teste outro gancho mantendo a demonstração real.')}</div></div>${videoCard(1,d.hook,d.script,d.scenes,d.cta)}${videoCard(2,d.hook_2,d.script_2,d.scenes_2,d.cta_2)}<div class="shopee-output"><h4>Legenda para publicar</h4><p>${safe(d.caption||'')}</p><button class="secondary small-btn" type="button" data-copy-content="caption">Copiar legenda</button></div><div class="shopee-output"><h4>Hashtags</h4><p>${safe(d.hashtags||'')}</p><button class="secondary small-btn" type="button" data-copy-content="hashtags">Copiar hashtags</button></div><div class="studio-actions"><button class="primary" type="button" id="copyAllShopee">Copiar pacote completo</button></div>`;
     const videoText=n=>{const second=n===2,sd=second?d.scenes_2:d.scenes;return [second?d.hook_2:d.hook,second?d.script_2:d.script,(sd||[]).map(s=>`${s.time||''} — ${s.visual||''} ${s.on_screen_text||''}`).join('\n'),second?d.cta_2:d.cta].filter(Boolean).join('\n\n');};
     $('#studioPreview').querySelectorAll('[data-copy-content]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.copyContent;copyText(k==='video1'?videoText(1):k==='video2'?videoText(2):k==='caption'?d.caption:d.hashtags)}));
     $('#copyAllShopee').addEventListener('click',()=>copyText(campaignText(activeCampaign)));
   }
   function campaignPrompt(payload) {
-    return "Você é diretor criativo especializado em vídeos curtos de afiliados para Shopee Video.\n"+
-      "Crie conteúdo em português brasileiro natural, correto e persuasivo, focado em RETENÇÃO e CLIQUES, inclusive de quem ainda não procura esse produto.\n"+
-      "Responda SOMENTE com JSON válido, sem markdown.\n"+
-      "REGRAS: revise ortografia, acentuação, concordância e pontuação; nunca use palavras inventadas ou erros como picare. Não repita textos, cenas ou benefícios. Evite aberturas genéricas como Aproveite, Conheça ou Compre agora. Crie gancho curioso, específico e visual, sem enganar.\n"+
-      "Cada vídeo deve ter 15 a 25 segundos e 5 ou 6 cenas diferentes cobrindo toda a duração. Cada cena descreve ação filmável, enquadramento/movimento e texto curto na tela. Vídeo 1: curiosidade/revelação. Vídeo 2: ângulo realmente diferente, como demonstração ou situação cotidiana. Roteiros devem ser narrações prontas.\n"+
-      "Não invente funções, materiais, acessórios, resultados, avaliações, descontos ou números. Legenda natural e específica. Hashtags com # em cada termo, relevantes e sem espaços internos. CTA curto para conferir detalhes e preço no link, sem pressão falsa.\n"+
-      "Dados do produto: "+JSON.stringify(payload)+"\n"+
-      "Retorne JSON com: identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, hook, script, scenes (objetos time/visual/on_screen_text), cta, hook_2, script_2, scenes_2 (mesma estrutura), cta_2, caption, hashtags, image_prompt e video_prompt. A foto anexada é referência visual obrigatória. Identifique o produto pela foto se o nome não foi informado. Priorize ideias que interrompam a rolagem e despertem curiosidade, sem clickbait enganoso.";
+    return "Você é roteirista de vídeos curtos para Shopee Video, especialista em retenção e cliques.\n"+
+      "Escreva em português brasileiro natural, específico, correto e pronto para ser narrado. Responda somente JSON válido.\n"+
+      "Use apenas os dados do produto fornecidos e o que for claramente visível na foto. Se não souber uma função, não afirme que existe. Nunca invente resultados, velocidade, materiais, acessórios, avaliações, descontos ou promessas.\n"+
+      "PROIBIDO: ganchos genéricos como Descubra como, Aproveite, Conheça ou Transforme sua cozinha; frases vagas; prometer que qualquer vegetal vira prato pronto; repetir o mesmo roteiro nos dois vídeos.\n"+
+      "VÍDEO 1: abra com um detalhe visual curioso ou uma pergunta concreta sobre o produto. VÍDEO 2: use uma situação cotidiana ou outro uso/detalhe confirmado, com gancho e narração diferentes do vídeo 1. Os dois roteiros devem ter 15 a 25 segundos e 5 ou 6 cenas cada.\n"+
+      "Cada cena precisa conter tempo aproximado, ação filmável específica, enquadramento/movimento de câmera e texto curto na tela. Não deixe campos vazios. Narração completa, sem frases repetidas. CTA natural convidando a conferir detalhes e preço no link. Legenda específica. Hashtags com #.\n"+
+      "Estratégia: explique em uma frase qual curiosidade/demonstração visual pode interromper a rolagem e por quê; não use descrições genéricas de público.\n"+
+      "DADOS DO PRODUTO: "+JSON.stringify(payload)+"\n"+
+      "Retorne objeto JSON com: identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, hook, script, scenes (array de objetos com time, visual, on_screen_text), cta, hook_2, script_2, scenes_2 (mesma estrutura), cta_2, caption e hashtags. Não crie image_prompt nem video_prompt: o usuário vai produzir diretamente no Shopee Video. Se uma cena ou característica não puder ser confirmada, proponha uma filmagem neutra sem atribuir função ao produto.";
   }
 
   async function requestOllamaJson(url, options, timeoutMs=90000) {
@@ -314,18 +315,33 @@
     const raw=String(result?.message?.content||'').trim();
     if(!raw)throw new Error('Ollama não retornou texto.');
     let data,parseError=null;
-    const cleaned=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+    const cleaned=raw.replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'');
     const first=cleaned.indexOf('{'),last=cleaned.lastIndexOf('}');
     const candidates=[cleaned];
     if(first>=0&&last>first&&cleaned.slice(first,last+1)!==cleaned)candidates.push(cleaned.slice(first,last+1));
     for(const candidate of candidates){try{data=JSON.parse(candidate);break;}catch(error){parseError=error;}}
     if(!data){const detail=raw.length>600?'A resposta parece ter sido cortada.':(parseError?.message||'JSON inválido.');throw new Error('Ollama não conseguiu completar o JSON. '+detail+' Tente novamente.');}
-    if(!data.hook||!data.script||!Array.isArray(data.scenes)||!data.caption)throw new Error('A resposta do Ollama veio incompleta. Tente novamente.');
+    const cleanText=v=>String(v??'').trim();
+    const normalizeScenes=value=>{
+      if(!Array.isArray(value))return [];
+      return value.map((scene,index)=>{
+        if(typeof scene==='string')return {time:String(index+1),visual:scene.trim(),on_screen_text:''};
+        if(Array.isArray(scene))return {time:cleanText(scene[0]||index+1),visual:cleanText(scene[1]),on_screen_text:cleanText(scene[2])};
+        if(scene&&typeof scene==='object')return {time:cleanText(scene.time||scene.duration||index+1),visual:cleanText(scene.visual||scene.action||scene.description||scene.shot),on_screen_text:cleanText(scene.on_screen_text||scene.text||scene.overlay)};
+        return {time:String(index+1),visual:'',on_screen_text:''};
+      }).filter(scene=>scene.visual);
+    };
+    data.scenes=normalizeScenes(data.scenes);
+    data.scenes_2=normalizeScenes(data.scenes_2);
+    for(const key of ['hook','script','cta','hook_2','script_2','cta_2','caption'])data[key]=cleanText(data[key]);
+    if(!data.hook||!data.script||!data.cta||!data.caption||data.scenes.length<5)throw new Error('O pacote veio incompleto: o primeiro vídeo precisa ter gancho, narração, CTA e pelo menos 5 cenas válidas. Tente novamente.');
+    if(!data.hook_2||!data.script_2||!data.cta_2||data.scenes_2.length<5)throw new Error('O segundo vídeo veio incompleto. O Radar não vai aceitar cenas vazias; tente gerar novamente.');
+    const norm=v=>cleanText(v).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    if(norm(data.hook)===norm(data.hook_2)||norm(data.script)===norm(data.script_2))throw new Error('Os dois vídeos ficaram repetidos. Tente gerar novamente para obter abordagens diferentes.');
+    const generic=/^(descubra como|aproveite|conheça|transforme sua cozinha)/i;
+    if(generic.test(data.hook)||generic.test(data.hook_2))throw new Error('O gancho ficou genérico. Tente gerar novamente com uma abertura mais específica.');
     const parts=(Array.isArray(data.hashtags)?data.hashtags.join(' '):String(data.hashtags||'')).match(/#?[\p{L}\p{N}_]+/gu)||[];
     data.hashtags=[...new Set(parts.map(t=>'#'+t.replace(/^#+/,'')))].join(' ');
-    data.caption=String(data.caption).trim();
-    for(const key of ['hook','script','cta','hook_2','script_2','cta_2']) if(data[key]) data[key]=String(data[key]).trim();
-    for(const key of ['scenes','scenes_2']) if(Array.isArray(data[key])) data[key]=data[key].map(scene=>({...scene,time:String(scene.time||'').trim(),visual:String(scene.visual||'').trim(),on_screen_text:String(scene.on_screen_text||'').trim()}));
     return data;
   }
 
@@ -533,7 +549,7 @@
     if(typeof sceneData==='string'){try{sceneData=JSON.parse(sceneData)}catch{sceneData=[]}}
     const scenes=Array.isArray(sceneData)?sceneData.map(s=>Array.isArray(s)?`${s[0]} — ${s[1]}`:`${s.time} — ${s.visual}${s.on_screen_text?`\nTexto na tela: ${s.on_screen_text}`:''}`).join('\n'):String(sceneData||'');
     const scenes2=Array.isArray(c.scenes_2)?c.scenes_2.map(s=>`${s.time||''} — ${s.visual||''}${s.on_screen_text?`\nTexto na tela: ${s.on_screen_text}`:''}`).join('\n'):'';
-    return `${c.title}\n\nESTRATÉGIA\n${c.strategy||''}\n${c.strategy_reason||''}\n\nGANCHO\n${c.hook||''}\n\nROTEIRO\n${c.script||''}\n\nCENAS\n${scenes}\n\nCTA\n${c.cta||''}\n\nVÍDEO 2 — GANCHO\n${c.hook_2||''}\n\nROTEIRO VÍDEO 2\n${c.script_2||''}\n\nCENAS VÍDEO 2\n${scenes2}\n\nCTA VÍDEO 2\n${c.cta_2||''}\n\nLEGENDA\n${c.caption||''}\n\nHASHTAGS\n${c.hashtags||''}\n\nPROMPT DE IMAGEM\n${c.image_prompt||''}\n\nPROMPT DE VÍDEO\n${c.video_prompt||''}`;
+    return `${c.title}\n\nESTRATÉGIA\n${c.strategy||''}\n${c.strategy_reason||''}\n\nGANCHO\n${c.hook||''}\n\nROTEIRO\n${c.script||''}\n\nCENAS\n${scenes}\n\nCTA\n${c.cta||''}\n\nVÍDEO 2 — GANCHO\n${c.hook_2||''}\n\nROTEIRO VÍDEO 2\n${c.script_2||''}\n\nCENAS VÍDEO 2\n${scenes2}\n\nCTA VÍDEO 2\n${c.cta_2||''}\n\nLEGENDA\n${c.caption||''}\n\nHASHTAGS\n${c.hashtags||''}`;
   }
 
   async function copyText(text) {
