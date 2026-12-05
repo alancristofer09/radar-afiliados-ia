@@ -623,7 +623,13 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
 
   function radarAnalysisPrompt(items) {
     const rules='Você é analista de oportunidades para marketing de afiliados no Brasil. Responda apenas JSON válido no formato {"analyses":[...]} com um item por produto, mantendo o mesmo index. Retorne index, click_score, growth_score, purchase_score, quality_score (inteiros 0-100), trend_status, trend_note, saturation, risk, analyst_summary, video_idea e confidence. Pesos: cliques 35%, potencial de crescimento 25%, intenção de compra 25%, qualidade do anúncio 15%. REGRAS: Não afirme que está em alta, crescendo, viralizando, vendendo muito ou com procura crescente: não recebemos séries históricas nem dados de buscas/redes sociais. trend_status deve ser "sem_dados_historicos". growth_score é potencial hipotético, não tendência medida. Saturação/concorrência não foram medidas; escreva "não medida" ou "hipótese: ..." e confiança baixa. Não invente vendas, buscas, comissão, estoque, desconto, avaliações ou características. Use somente nome, preço, nota e fonte. Dados: ';
-    return rules+JSON.stringify(items);
+    const totalViews=metrics.reduce((n,m)=>n+(Number(m.views)||0),0);
+    const totalClicks=metrics.reduce((n,m)=>n+(Number(m.clicks)||0),0);
+    const totalSales=metrics.reduce((n,m)=>n+(Number(m.sales)||0),0);
+    const learning=totalViews||totalClicks||totalSales
+      ? {views:totalViews,clicks:totalClicks,sales:totalSales,click_rate:totalViews?Number((totalClicks/totalViews*100).toFixed(2)):null,sales_per_click:totalClicks?Number((totalSales/totalClicks*100).toFixed(2)):null}
+      : 'Ainda não há resultados registrados pelo usuário.';
+    return rules+'\nContexto de aprendizagem opcional, agregado e informado manualmente; use apenas como referência geral, sem atribuir desempenho a estes produtos: '+JSON.stringify(learning)+'\nProdutos: '+JSON.stringify(items);
   }
 
   async function analyzeRadarWithOllama(items) {
@@ -662,6 +668,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
           video_idea:String(a.video_idea||base.video_idea).slice(0,220),
           confidence:'baixa',analysis_provider:'Ollama local'};
       }
+      enriched.sort((a,b)=>b.opportunity_score-a.opportunity_score);
       return {items:enriched,provider:'Ollama local + validação de dados'};
     } catch(error) {
       console.warn('Análise IA local indisponível; usando critérios locais:',error);
