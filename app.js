@@ -1,182 +1,55 @@
-(() => {
-  'use strict';
-  const cfg = window.RADAR_CONFIG || window.APP_CONFIG || {};
-  const supabaseLib = window.supabase;
-  const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && supabaseLib?.createClient);
-  const client = configured ? supabaseLib.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
-  let currentUser = null, products = [], campaigns = [], metrics = [], deferredInstall = null, activeCampaign = null, studioVariation = 0;
-  const $ = (s) => document.querySelector(s);
-  const money = (v) => v == null || v === '' ? 'Preço não informado' : Number(v).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
-  const safe = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const toast = (msg) => { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),4000); };
-  const setConnection = (s, off=false) => { $('#connectionText').textContent=s; $('.connection-dot')?.classList.toggle('offline',off); };
-  const showAuth = () => { $('#authView').classList.remove('hidden'); $('#appView').classList.add('hidden'); };
-  const showApp = () => { $('#authView').classList.add('hidden'); $('#appView').classList.remove('hidden'); $('#userEmail').textContent=currentUser?.email||''; };
-  function go(page) {
-    document.querySelectorAll('.page').forEach(e=>e.classList.add('hidden'));
-    $(`#page-${page}`)?.classList.remove('hidden');
-    document.querySelectorAll('.nav-item').forEach(e=>e.classList.toggle('active',e.dataset.page===page));
-    $('#pageTitle').textContent=({overview:'Visão geral',products:'Produtos',campaigns:'Estúdio de criação',radar:'Radar',results:'Aprendizado e resultados'})[page]||'Radar';
-    if(page==='products') renderProducts(); if(page==='campaigns') renderCampaigns(); if(page==='results') renderResults();
-  }
-  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=> $(`#${b.dataset.close}`).close()));
-  function productCard(p){return `<article class="product-card"><div class="product-top"><span class="tag">${safe(p.category||'Sem categoria')}</span><span class="score">${safe(p.status||'observando')}</span></div><h4>${safe(p.name)}</h4><p class="muted">${money(p.price)}</p><div class="card-foot">${p.affiliate_url?`<a href="${safe(p.affiliate_url)}" target="_blank" rel="noopener">Abrir link ↗</a>`:'<span>Sem link afiliado</span>'}<button data-make-campaign="${safe(p.id)}" class="text-button">Criar conteúdo</button><button data-delete-product="${safe(p.id)}" class="delete">Excluir</button></div></article>`;}
-  function bindProductButtons(root){root.querySelectorAll('[data-delete-product]').forEach(b=>b.addEventListener('click',()=>deleteProduct(b.dataset.deleteProduct)));root.querySelectorAll('[data-make-campaign]').forEach(b=>b.addEventListener('click',()=>openStudio(b.dataset.makeCampaign)));}
-  function renderProducts(){const el=$('#productsList');el.classList.toggle('empty-state',!products.length);el.innerHTML=products.length?products.map(productCard).join(''):'Ainda não há produtos cadastrados. Você pode criar uma campanha sem produto vinculado.';bindProductButtons(el);}
-  function renderCampaigns(){const el=$('#campaignsList');el.classList.toggle('empty-state',!campaigns.length);el.innerHTML=campaigns.length?campaigns.map(c=>`<article class="campaign-card"><div class="campaign-main"><span class="tag">${safe(c.strategy||c.style||'Vídeo curto')}</span><h4>${safe(c.title)}</h4><p>${safe(c.hook||'Sem gancho')}</p><p class="muted">${safe(c.platform||'TikTok / Reels / Shorts')} · ${new Date(c.created_at).toLocaleDateString('pt-BR')}</p></div><div class="campaign-actions"><button class="secondary small-btn" data-view-campaign="${safe(c.id)}">Abrir material</button><button class="delete" data-delete-campaign="${safe(c.id)}">Excluir</button></div></article>`).join(''):'Nenhuma campanha salva ainda. Escolha um produto e clique em Criar conteúdo.';el.querySelectorAll('[data-delete-campaign]').forEach(b=>b.addEventListener('click',()=>deleteCampaign(b.dataset.deleteCampaign)));el.querySelectorAll('[data-view-campaign]').forEach(b=>b.addEventListener('click',()=>viewCampaign(b.dataset.viewCampaign)));}
-  function fillProducts(){const opts='<option value="">Sem produto vinculado</option>'+products.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join('');$('#studioProduct').innerHTML=opts;$('#metricCampaign').innerHTML='<option value="">Selecione uma campanha</option>'+campaigns.map(c=>`<option value="${safe(c.id)}">${safe(c.title)}</option>`).join('');}
-  function renderAll(){ $('#statProducts').textContent=products.length;$('#statCampaigns').textContent=campaigns.length;$('#statWatch').textContent=products.filter(p=>p.status==='observando').length;const recent=$('#recentProducts');recent.classList.toggle('empty-state',!products.length);recent.innerHTML=products.length?products.slice(0,3).map(productCard).join(''):'Seus produtos salvos aparecerão aqui.';bindProductButtons(recent);renderProducts();renderCampaigns();fillProducts();renderResults(); }
-  async function loadData(){if(!client||!currentUser)return false;setConnection('Carregando…');const [pr,cr,mr]=await Promise.all([client.from('products').select('*').order('created_at',{ascending:false}),client.from('campaigns').select('*').order('created_at',{ascending:false}),client.from('campaign_metrics').select('*').order('recorded_at',{ascending:false})]);const err=pr.error||cr.error||mr.error;if(err){setConnection('Erro ao carregar dados',true);toast(`Falha ao carregar: ${err.message}`);return false;}products=pr.data||[];campaigns=cr.data||[];metrics=mr.data||[];renderAll();setConnection('Conectado');return true;}
-  async function addProduct(data){const {error}=await client.from('products').insert({...data,user_id:currentUser.id});if(error){toast(`Erro ao salvar: ${error.message}`);return false;}await loadData();toast('Produto salvo!');return true;}
-  async function deleteProduct(id){if(!confirm('Excluir este produto?'))return;const {error}=await client.from('products').delete().eq('id',id).eq('user_id',currentUser.id);if(error)return toast(error.message);await loadData();toast('Produto excluído.');}
-  async function saveCampaign(data){let result;if(data.id){const {error}=await client.from('campaigns').update({...data,updated_at:new Date().toISOString()}).eq('id',data.id).eq('user_id',currentUser.id);result={error};}else{const {data:created,error}=await client.from('campaigns').insert({...data,user_id:currentUser.id,status:'rascunho'}).select('id').single();result={data:created,error};if(created?.id)activeCampaign.id=created.id;}if(result.error){toast(`Erro ao salvar campanha: ${result.error.message}`);return false;}await loadData();toast('Campanha salva na sua biblioteca!');return true;}
-  async function deleteCampaign(id){if(!confirm('Excluir esta campanha e seus resultados?'))return;const item=campaigns.find(c=>c.id===id);const {error}=await client.from('campaigns').delete().eq('id',id).eq('user_id',currentUser.id);if(error)return toast(error.message);if(item?.image_path)await client.storage.from('campaign-assets').remove([item.image_path]);await loadData();toast('Campanha excluída.');}
-  const selectedProduct=()=>products.find(p=>p.id===$('#studioProduct').value)||null;
-  function recommendStrategy(p,name){
-    const text=`${name} ${p?.category||''} ${p?.notes||''}`.toLowerCase();
-    const price=Number(p?.price||0);
-    const beauty=/beleza|perfume|cosm[eé]tic|skincare|maqui|cabelo|moda|roupa|bolsa|joia|acess[oó]rio/.test(text);
-    const utility=/cozinha|organiza|limpeza|casa|ferramenta|utilidade|pet|cozinha|lumin[aá]ria|suporte|carregador|fone|eletr[oô]nic|gadget|seladora|triturador/.test(text);
-    const visual=/decor|lumin[aá]ria|luz|rel[oó]gio|garrafa|cop|tapete|móvel|móveis/.test(text);
-    if(price>180)return {key:'persuasive',label:'Persuasivo + prova de valor',reason:'Como o investimento é maior, a campanha deve reduzir dúvidas: mostrar detalhes reais, explicar o valor percebido e construir confiança antes de convidar para comprar.',alternative:'Demonstração com comparação visual'};
-    if(beauty)return {key:'desire',label:'Desejo + demonstração sensorial',reason:'Esse tipo de produto costuma ganhar força quando a apresentação desperta identificação e desejo. O visual deve ser elegante, com detalhes e uso real, sem prometer resultados não comprovados.',alternative:'Criativo + curiosidade'};
-    if(utility)return {key:'demo',label:'Curiosidade + demonstração',reason:'O valor fica mais claro quando a pessoa vê o produto em ação. Abrir com uma situação reconhecível e revelar a solução tende a criar um motivo concreto para continuar assistindo.',alternative:'Persuasivo + benefício prático'};
-    if(visual)return {key:'creative',label:'Criativo + desejo visual',reason:'O apelo visual é um dos principais argumentos. Uma cena diferente e uma composição marcante podem interromper a rolagem antes de apresentar o produto.',alternative:'Premium + detalhes em close'};
-    if(price>0&&price<=60)return {key:'offer',label:'Oferta + curiosidade',reason:'Um produto de menor preço pode se beneficiar de uma mensagem simples e rápida, desde que preço e disponibilidade estejam confirmados no anúncio.',alternative:'Demonstração + benefício'};
-    return {key:'curiosity',label:'Curiosidade + prova',reason:'Ainda há poucos sinais específicos sobre o produto. Uma abertura intrigante seguida de detalhes verificáveis é uma forma segura de testar interesse sem inventar benefícios.',alternative:'Demonstração objetiva'};
-  }
-  function makeContent(p,variation=0){
-    const name=p?.name||$('#freeProductName').value.trim()||'este produto';
-    const facts=$('#studioDetail').value.trim()||p?.notes||'';
-    const price=p?.price?money(p.price):'';
-    const recommendation=recommendStrategy(p,name);
-    const requested=$('#studioStrategy').value;
-    const key=requested==='auto'?recommendation.key:requested;
-    const strategyLabels={persuasive:'Persuasivo',curiosity:'Curiosidade',demo:'Demonstração',desire:'Desejo / aspiracional',offer:'Oferta / oportunidade',creative:'Criativo / inesperado',premium:'Premium / sofisticado'};
-    const strategyReasons={
-      persuasive:'A narrativa conduz do problema ao valor percebido, responde uma dúvida e termina com um convite claro.',
-      curiosity:'A abertura cria uma lacuna de informação e entrega a resposta visualmente, sem enrolação.',
-      demo:'O produto é o protagonista: a câmera mostra o que ele realmente faz e por que isso importa.',
-      desire:'A direção de arte vende contexto, sensação e identificação, sem prometer resultados pessoais.',
-      offer:'A comunicação destaca a oportunidade e reduz atrito. Preço, desconto e estoque só entram se estiverem confirmados.',
-      creative:'A campanha usa um enquadramento ou situação inesperada para interromper a rolagem e apresentar o produto.',
-      premium:'Ritmo, luz, composição e detalhes elevam a percepção visual sem exagerar atributos.'
-    };
-    const intensity=Number($('#studioIntensity').value||3);
-    const tone=$('#studioTone').value;
-    const goal=$('#studioGoal').value;
-    const platform=$('#studioPlatform').value;
-    const angle=$('#studioAngle').value;
-    const opening={
-      persuasive:`O detalhe de ${name} que pode fazer diferença na sua rotina.`,
-      curiosity:`Por que tanta gente procura algo como ${name}?`,
-      demo:`Olha como ${name} funciona na prática.`,
-      desire:`Um detalhe que muda o jeito de aproveitar ${name}.`,
-      offer:`Se ${name} está na sua lista, vale olhar estes detalhes.`,
-      creative:`A gente olha duas vezes quando vê ${name} desse jeito.`,
-      premium:`Um olhar mais atento para ${name}.`
-    };
-    const hookVariants={
-      persuasive:[`Antes de escolher ${name}, veja o detalhe que merece atenção.`,`Se você procura algo como ${name}, observe isto.`,`Vale olhar ${name} por outro ângulo.`],
-      curiosity:[`O que chama atenção em ${name}?`,`Tem um detalhe em ${name} que vale observar.`,`Olha só o que aparece quando a gente aproxima a câmera.`],
-      demo:[`Olha ${name} em ação.`,`É assim que ${name} se apresenta na prática.`,`Vamos ver ${name} de perto, sem enrolação.`],
-      desire:[`Um detalhe que faz ${name} se destacar visualmente.`,`Uma forma diferente de apresentar ${name}.`,`Repare na presença e nos detalhes de ${name}.`],
-      offer:[`Antes de comprar ${name}, confira estes detalhes.`,`Se ${name} entrou na sua lista, veja isto primeiro.`,`Uma oportunidade para conhecer melhor ${name}.`],
-      creative:[`E se a gente olhasse ${name} por este ângulo?`,`O jeito menos óbvio de mostrar ${name}.`,`Um close, uma surpresa visual e ${name} em destaque.`],
-      premium:[`${name}: forma, detalhe e presença.`,`Um olhar editorial para ${name}.`,`Design e detalhes em primeiro plano: ${name}.`]
-    };
-    let hook=(hookVariants[key]||[opening[key]])[variation%(hookVariants[key]||[opening[key]]).length];
-    if(tone==='direct')hook=key==='curiosity'?`Antes de escolher ${name}, veja isto.`:hook;
-    if(tone==='playful')hook=key==='demo'?`Teste de curiosidade: olha isso em ação!`:`Você também repararia em ${name} assim?`;
-    if(tone==='emotional'&&key==='desire')hook=`Pequenos detalhes que deixam a rotina com mais personalidade.`;
-    if(tone==='premium')hook=`${name}: forma, detalhe e presença.`;
-    const intensityLine=intensity>=4?'Use frases mais incisivas, mas sem pressão artificial, falsas urgências ou promessas.':intensity<=2?'Mantenha a persuasão sutil, com foco em informação e descoberta.':'Equilibre desejo, demonstração e informação confiável.';
-    const factLine=facts?`Diferencial informado: ${facts}. Use esse ponto apenas como foi descrito.`:'Não foram informados diferenciais técnicos. Mostre aparência, acabamento e manuseio; não invente funções, materiais, resultados, avaliações ou acessórios.';
-    const objectiveLine={clicks:'Despertar interesse suficiente para a pessoa abrir o link e conferir os detalhes.',sales:'Ajudar a pessoa a entender o valor do produto e tomar uma decisão informada.',retention:'Criar uma sequência visual com revelação progressiva para manter a atenção.',trust:'Mostrar detalhes verificáveis, transparência e uso real para reduzir dúvidas.'}[goal];
-    const formats={
-      hands:[['0–2s','Plano muito próximo do produto; movimento de entrada rápido e gancho curto na tela.'],['2–5s','Mãos apresentam o item e mostram seu formato sem esconder detalhes.'],['5–9s','Demonstre somente a função ou característica confirmada; use um close limpo.'],['9–13s','Plano final estável, produto inteiro visível e CTA discreto.']],
-      unboxing:[['0–2s','Embalagem e produto parcialmente revelado; gancho de curiosidade.'],['2–5s','Mãos abrem a embalagem em um único movimento contínuo.'],['5–9s','Mostre apenas os itens realmente presentes e os acabamentos.'],['9–13s','Produto organizado em composição final e convite para ver detalhes.']],
-      premium:[['0–3s','Plano hero com luz lateral e fundo minimalista.'],['3–6s','Macro de textura, acabamento e formas reais.'],['6–10s','Movimento lento de câmera para revelar o produto por outro ângulo.'],['10–14s','Composição final elegante com CTA curto.']],
-      macro:[['0–2s','Comece com um detalhe visual intrigante.'],['2–6s','Faça transições entre dois ou três detalhes reais.'],['6–10s','Revele o produto completo e contextualize o detalhe.'],['10–13s','Feche com plano limpo e CTA.']],
-      before:[['0–3s','Mostre a situação inicial real, sem encenar um problema falso.'],['3–7s','Apresente o produto e o uso correto.'],['7–11s','Mostre o resultado que pode ser comprovado na gravação.'],['11–14s','Finalize com o produto e CTA.']]
-    };
-    const scripts={
-      persuasive:`Abra com o gancho. Em seguida, apresente ${name} em um cenário de uso plausível. Mostre um detalhe que ajude a pessoa a avaliar o produto, explique o diferencial confirmado e encerre convidando a conferir preço, avaliações e condições no link.`,
-      curiosity:`Comece com um close ou uma situação que gere pergunta. Segure a revelação por poucos segundos, mostre ${name} por inteiro e responda visualmente à curiosidade. Termine com um convite para descobrir mais.`,
-      demo:`Apresente ${name} sem introdução longa. Mostre o manuseio e a função confirmada em uma sequência contínua, com planos próximos e resultado real. Evite efeitos que alterem o que o produto faz.`,
-      desire:`Crie uma cena de uso aspiracional, mas plausível. Trabalhe luz, textura, composição e ritmo para tornar ${name} visualmente desejável. Mostre o item de forma honesta e finalize com um convite leve.`,
-      offer:`Apresente ${name} e o motivo para conferir a oferta. Se houver preço ou desconto confirmado, mostre-o claramente; caso contrário, direcione para verificar o valor atualizado no link. Não use escassez inventada.`,
-      creative:`Escolha um enquadramento inesperado: macro extremo, revelação por movimento ou composição fora do padrão. Use o gancho para interromper a rolagem e revele ${name} com clareza. O conceito deve destacar o produto, não confundir o público.`,
-      premium:`Construa um filme curto de produto: plano hero, detalhes de acabamento, movimento de câmera suave e composição final. Use poucos elementos, luz controlada e tipografia discreta na edição, mantendo o produto como protagonista.`
-    };
-    const cta=goal==='trust'?'Confira as características, fotos e avaliações antes de decidir.':goal==='retention'?'Salve para rever e confira os detalhes do produto no link.':goal==='sales'?'Veja o preço atualizado, as avaliações e as condições no link.':'Quer ver os detalhes e o preço atualizado? Acesse o link.';
-    const toneNotes={balanced:'Natural, claro e confiante.',direct:'Frases curtas, verbos ativos e benefício evidente.',emotional:'Linguagem sensorial e identificação, sem prometer transformação.',playful:'Leve, espontâneo e visualmente dinâmico.',premium:'Vocabulário enxuto, elegante e sem exageros.'};
-    const script=`${scripts[key]}\n\nDireção de comunicação: ${toneNotes[tone]} ${intensityLine}\nObjetivo: ${objectiveLine}\n${factLine}`;
-    const scenes=formats[angle]||formats.hands;
-    const captionBase=key==='offer'?`Vale conferir ${name}. Veja o preço e as condições atualizadas antes de comprar.`:key==='desire'?`Um olhar especial para ${name}. Repare nos detalhes e veja se combina com o que você procura.`:key==='curiosity'?`O que chama atenção em ${name}? Veja os detalhes e tire suas próprias conclusões.`:`Conheça ${name} de perto. Mostramos os detalhes para você avaliar com calma.`;
-    const caption=`${captionBase}${price?` Preço informado: ${price}.`:''} ${facts?`Destaque: ${facts}.`:''} ${cta}`;
-    const hashtags='#achadinhos #achados #reviewdeproduto #comprasonline #dicas';
-    const imagePrompt=`Crie uma fotografia publicitária vertical 9:16 para uma campanha de e-commerce de ${name}. Direção criativa: ${strategyLabels[key]}; ${angle==='premium'?'estética premium, iluminação de estúdio e composição editorial':angle==='macro'?'macro fotografia com textura e detalhes nítidos':'composição de produto clean, iluminação profissional e foco visual forte'}. Contexto confirmado: ${facts||'nenhum diferencial técnico foi fornecido; não inventar especificações'}. ${p?.price?`Preço de referência informado: ${price}, mas não inserir texto ou preço na imagem.`:''} Se houver foto de referência enviada, preservar rigorosamente formato, cores, proporções, peças, logotipo e detalhes do produto. Não inventar botões, acessórios, embalagem, marca ou funcionalidades. Sem rosto, sem texto, sem marca d’água; mãos somente se forem necessárias para demonstrar escala ou uso.`;
-    const videoPrompt=`Vídeo vertical 9:16 para ${platform}, estilo ${strategyLabels[key]}, formato ${$('#studioAngle').selectedOptions[0].textContent}. Produto: ${name}. Gancho: ${hook} ${script} Mostrar apenas mãos e produto, sem rostos. ${factLine} Não inventar especificações, resultados, avaliações, acessórios ou descontos. Ritmo com cortes intencionais, close-ups nítidos e CTA final.`;
-    return {style:$('#studioAngle').selectedOptions[0].textContent,hook,script,scenes,cta,caption,hashtags,image_prompt:imagePrompt,video_prompt:videoPrompt,strategy:strategyLabels[key],strategy_key:key,strategy_reason:requested==='auto'?recommendation.reason:strategyReasons[key],recommended_strategy:recommendation.label,alternative_strategy:recommendation.alternative,goal,tone,intensity,platform};
-  }
-  function openStudio(productId=''){fillProducts();$('#studioProduct').value=productId;$('#freeProductName').value='';$('#studioDetail').value='';$('#studioStrategy').value='auto';$('#studioGoal').value='clicks';$('#studioTone').value='balanced';$('#studioPlatform').value='TikTok';$('#studioAngle').value='hands';$('#studioIntensity').value='3';$('#persuasionValue').textContent='3/5';$('#studioReferenceImage').value='';studioVariation=0;$('#imageResult').classList.add('hidden');$('#generatedCampaignImage').removeAttribute('src');generateStudio();$('#studioDialog').showModal();}
-  function generateStudio(){const p=selectedProduct();const d=makeContent(p,studioVariation);const name=p?.name||$('#freeProductName').value.trim()||'Produto';activeCampaign={...d,title:`${name} — ${d.strategy} · ${d.style}`,product_id:p?.id||null};renderStudioPreview(d);}
-  function renderStudioPreview(d){$('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">DIREÇÃO RECOMENDADA</span><span class="muted">Análise do produto</span></div><h3>${safe(d.recommended_strategy)}</h3><p>${safe(d.strategy_reason)}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy)}</div><p class="tiny muted">${safe(d.goal==='clicks'?'Objetivo: gerar cliques.':d.goal==='sales'?'Objetivo: apoiar a decisão de compra.':d.goal==='retention'?'Objetivo: retenção e atenção.':'Objetivo: confiança.')}</p></div><div class="generated-head"><span class="tag">${safe(d.strategy)} · ${safe(d.platform)}</span><h3>${safe(d.hook)}</h3><p class="muted">${safe(activeCampaign.title)}</p></div><div class="generated-grid"><section><h4>Conceito e roteiro</h4><p>${safe(d.script)}</p><h4>Sequência de cenas</h4><ol>${d.scenes.map(s=>`<li><b>${safe(Array.isArray(s)?s[0]:s.time)}</b> — ${safe(Array.isArray(s)?s[1]:s.visual)}${!Array.isArray(s)&&s.on_screen_text?`<br><span class=\"muted\">Texto na tela: ${safe(s.on_screen_text)}</span>`:''}</li>`).join('')}</ol><h4>Chamada para ação</h4><p>${safe(d.cta)}</p></section><section><h4>Legenda</h4><p>${safe(d.caption)}</p><h4>Hashtags</h4><p>${safe(d.hashtags)}</p><h4>Direção de arte / prompt de imagem</h4><p>${safe(d.image_prompt)}</p><h4>Direção de vídeo</h4><p>${safe(d.video_prompt)}</p></section></div>`;}
-  async function generateCampaignWithAI(){
-    const button=$('#generateContentAI');button.disabled=true;button.textContent='Diretor Criativo trabalhando…';
-    try{
-      const {data:{session}}=await client.auth.getSession();if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente.');
-      const p=selectedProduct();const name=p?.name||$('#freeProductName').value.trim();if(!name)throw new Error('Informe o nome do produto antes de criar a campanha.');
-      const response=await fetch(`${cfg.SUPABASE_URL}/functions/v1/generate-campaign-content`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({product:{name,category:p?.category||'',price:p?.price??null,notes:p?.notes||''},details:$('#studioDetail').value.trim(),strategy:$('#studioStrategy').value,goal:$('#studioGoal').value,tone:$('#studioTone').value,platform:$('#studioPlatform').value,format:$('#studioAngle').selectedOptions[0].textContent,intensity:Number($('#studioIntensity').value),variation:studioVariation})});
-      const result=await response.json();if(!response.ok)throw new Error(result.error||`Falha na criação (${response.status}).`);
-      const d=result.campaign;if(!d)throw new Error('O Diretor Criativo não retornou a campanha completa.');
-      const nameTitle=p?.name||name;const previous=activeCampaign||{};
-      activeCampaign={...d,title:`${nameTitle} — ${d.strategy} · ${$('#studioAngle').selectedOptions[0].textContent}`,style:$('#studioAngle').selectedOptions[0].textContent,product_id:p?.id||null,platform:$('#studioPlatform').value,goal:$('#studioGoal').value,tone:$('#studioTone').value,intensity:Number($('#studioIntensity').value),id:previous.id,image_path:previous.image_path};
-      renderStudioPreview(activeCampaign);$('#imageResult').classList.add('hidden');toast('Campanha criada pelo Diretor Criativo com IA!');
-    }catch(err){toast(err.message||'Não foi possível criar a campanha com IA.');}
-    finally{button.disabled=false;button.textContent='✦ Criar campanha com IA';}
-  }
-  function fileToDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a foto de referência.'));reader.readAsDataURL(file);});}
-  async function generateCampaignImage(){
-    if(!activeCampaign)return;
-    const button=$('#generateImageBtn');button.disabled=true;button.textContent='Gerando imagem…';$('#imageResult').classList.remove('hidden');$('#imageStatus').textContent='Preparando direção de arte…';
-    try{
-      const {data:{session}}=await client.auth.getSession();if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente.');
-      const file=$('#studioReferenceImage').files?.[0];if(file&&file.size>4*1024*1024)throw new Error('A foto de referência deve ter no máximo 4 MB.');
-      const referenceImage=file?await fileToDataUrl(file):null;
-      const response=await fetch(`${cfg.SUPABASE_URL}/functions/v1/generate-campaign-image`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({prompt:activeCampaign.image_prompt,referenceImage})});
-      const result=await response.json();if(!response.ok)throw new Error(result.error||`Falha na geração (${response.status}).`);
-      const binary=atob(result.imageBase64);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const blob=new Blob([bytes],{type:result.mimeType||'image/png'});const objectUrl=URL.createObjectURL(blob);
-      $('#generatedCampaignImage').src=objectUrl;$('#imageStatus').textContent='Imagem gerada';
-      const path=`${currentUser.id}/${crypto.randomUUID()}.png`;const {error:uploadError}=await client.storage.from('campaign-assets').upload(path,blob,{contentType:'image/png',upsert:false});
-      if(uploadError){toast(`Imagem gerada, mas não foi arquivada: ${uploadError.message}`);}else{if(activeCampaign.image_path)await client.storage.from('campaign-assets').remove([activeCampaign.image_path]);activeCampaign.image_path=path;if(activeCampaign.id){const {error}=await client.from('campaigns').update({image_path:path}).eq('id',activeCampaign.id).eq('user_id',currentUser.id);if(error)toast(`Imagem gerada, mas não vinculada à campanha: ${error.message}`);}toast('Imagem gerada e salva no armazenamento privado!');}
-      $('#downloadGeneratedImage').onclick=()=>{const a=document.createElement('a');a.href=objectUrl;a.download='radar-campanha.png';a.click();};
-    }catch(err){$('#imageStatus').textContent='Não foi possível gerar';toast(err.message||'Erro ao gerar imagem.');}
-    finally{button.disabled=false;button.textContent='✦ Gerar imagem publicitária';}
-  }
-  function campaignText(c){let sceneData=c.scenes||[];if(typeof sceneData==='string'){try{sceneData=JSON.parse(sceneData)}catch{sceneData=[]}}const scenes=Array.isArray(sceneData)?sceneData.map(s=>Array.isArray(s)?`${s[0]} — ${s[1]}`:`${s.time} — ${s.visual}${s.on_screen_text?`\nTexto na tela: ${s.on_screen_text}`:''}`).join('\n'):String(sceneData||'');return `${c.title}\n\nESTRATÉGIA\n${c.strategy||''}\n${c.strategy_reason||''}\n\nGANCHO\n${c.hook||''}\n\nROTEIRO\n${c.script||''}\n\nCENAS\n${scenes}\n\nCTA\n${c.cta||''}\n\nLEGENDA\n${c.caption||''}\n\nHASHTAGS\n${c.hashtags||''}\n\nPROMPT DE IMAGEM\n${c.image_prompt||''}\n\nPROMPT DE VÍDEO\n${c.video_prompt||''}`;}
-  async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copiado!')}catch{const ta=document.createElement('textarea');ta.value=text;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copiado!')}}
-  async function viewCampaign(id){const c=campaigns.find(x=>x.id===id);if(!c)return;activeCampaign=c;let imageHtml='';if(c.image_path){const {data,error}=await client.storage.from('campaign-assets').createSignedUrl(c.image_path,3600);if(!error&&data?.signedUrl)imageHtml=`<img class="saved-campaign-image" src="${safe(data.signedUrl)}" alt="Imagem da campanha">`;}$('#savedCampaignContent').innerHTML=`<span class="tag">${safe(c.strategy||c.style||'Campanha')}</span><h3>${safe(c.title)}</h3>${imageHtml}<pre>${safe(campaignText(c))}</pre><button class="primary" id="copySavedCampaign">Copiar campanha completa</button><button class="secondary" id="downloadSavedCampaign">Baixar .txt</button>`;$('#copySavedCampaign').onclick=()=>copyText(campaignText(c));$('#downloadSavedCampaign').onclick=()=>downloadText(c.title,campaignText(c));$('#savedCampaignDialog').showModal();}
-  function downloadText(name,content){const blob=new Blob([content],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(name||'campanha').replace(/[^a-z0-9-_]+/gi,'-').slice(0,70)+'.txt';a.click();URL.revokeObjectURL(url);}
-  function renderResults(){if(!$('#resultsList'))return;const views=metrics.reduce((a,m)=>a+(m.views||0),0),clicks=metrics.reduce((a,m)=>a+(m.clicks||0),0),sales=metrics.reduce((a,m)=>a+(m.sales||0),0);$('#totalViews').textContent=views.toLocaleString('pt-BR');$('#totalClicks').textContent=clicks.toLocaleString('pt-BR');$('#totalSales').textContent=sales.toLocaleString('pt-BR');const rate=views?((clicks/views)*100).toFixed(1).replace('.',',')+'%':'—';$('#clickRate').textContent=rate;const rows=metrics.map(m=>{const c=campaigns.find(x=>x.id===m.campaign_id);return `<article class="metric-row"><div><b>${safe(c?.title||'Campanha')}</b><small>${new Date(m.recorded_at+'T12:00:00').toLocaleDateString('pt-BR')} · ${m.views??'—'} views · ${m.clicks??'—'} cliques · ${m.sales??'—'} vendas</small></div><button class="delete" data-delete-metric="${safe(m.id)}">Excluir</button></article>`}).join('');$('#resultsList').innerHTML=rows||'<p class="muted">Nenhum resultado registrado. Você pode usar o app normalmente sem preencher esses dados.</p>';$('#resultsList').querySelectorAll('[data-delete-metric]').forEach(b=>b.addEventListener('click',()=>deleteMetric(b.dataset.deleteMetric)));const insight=clicks===0?'Ainda não há dados suficientes para aprender. Registre resultados quando quiser.':sales===0?'Há sinais de interesse, mas ainda não há vendas registradas. Teste outro gancho e observe se os cliques aumentam.':`Já existem ${sales} venda(s) registradas. Compare as campanhas e procure repetir os formatos que trouxeram cliques e vendas.`;$('#learningInsight').textContent=insight;$('#confidenceLabel').textContent=metrics.length<3?'Confiança inicial — poucos registros':metrics.length<10?'Confiança em desenvolvimento':'Mais dados disponíveis — tendência ainda não é garantia';}
-  async function deleteMetric(id){const {error}=await client.from('campaign_metrics').delete().eq('id',id).eq('user_id',currentUser.id);if(error)return toast(error.message);await loadData();toast('Registro removido.');}
-  $('#productForm').addEventListener('submit',async e=>{e.preventDefault();const v=new FormData(e.currentTarget);const ok=await addProduct({name:String(v.get('name')).trim(),product_url:String(v.get('product_url')||'').trim()||null,affiliate_url:String(v.get('affiliate_url')||'').trim()||null,price:v.get('price')?Number(v.get('price')):null,commission_percent:v.get('commission_percent')?Number(v.get('commission_percent')):null,category:String(v.get('category')||'').trim()||null,notes:String(v.get('notes')||'').trim()||null,status:'observando'});if(ok){e.currentTarget.reset();$('#productDialog').close();}});
-  $('#addProductBtn').addEventListener('click',()=>$('#productDialog').showModal());
-  $('#addCampaignBtn').addEventListener('click',()=>openStudio());
-  ['studioProduct','freeProductName','studioDetail','studioStrategy','studioGoal','studioTone','studioPlatform','studioAngle'].forEach(id=>$('#'+id).addEventListener(id==='freeProductName'||id==='studioDetail'?'input':'change',generateStudio));$('#studioIntensity').addEventListener('input',()=>{$('#persuasionValue').textContent=$('#studioIntensity').value+'/5';generateStudio();});$('#regenerateStudio').addEventListener('click',()=>{studioVariation+=1;generateStudio();});$('#generateContentAI').addEventListener('click',generateCampaignWithAI);$('#generateImageBtn').addEventListener('click',generateCampaignImage);
-  $('#saveStudio').addEventListener('click',async()=>{if(!activeCampaign)return;const ok=await saveCampaign({...activeCampaign,scenes:JSON.stringify(activeCampaign.scenes)});if(ok)$('#studioDialog').close();});
-  $('#copyStudio').addEventListener('click',()=>activeCampaign&&copyText(campaignText(activeCampaign)));
-  $('#downloadStudio').addEventListener('click',()=>activeCampaign&&downloadText(activeCampaign.title,campaignText(activeCampaign)));
-  $('#metricForm').addEventListener('submit',async e=>{e.preventDefault();const v=new FormData(e.currentTarget);const data={user_id:currentUser.id,campaign_id:v.get('campaign_id'),views:v.get('views')===''?null:Number(v.get('views')),clicks:v.get('clicks')===''?null:Number(v.get('clicks')),sales:v.get('sales')===''?null:Number(v.get('sales')),notes:String(v.get('notes')||'').trim()||null,recorded_at:v.get('recorded_at')||new Date().toISOString().slice(0,10)};if(!data.campaign_id)return toast('Escolha uma campanha.');const {error}=await client.from('campaign_metrics').insert(data);if(error)return toast(`Não foi possível registrar: ${error.message}`);e.currentTarget.reset();$('#recordedAt').value=new Date().toISOString().slice(0,10);await loadData();toast('Resultado registrado.');});
-  async function loadSettings(){const {data,error}=await client.from('radar_settings').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){toast(error.message);return;}if(data){$('#radarCategory').value=data.category||'Todas';$('#maxPrice').value=data.max_price??'';$('#commission').value=data.commission_percent??'';$('#frequency').value=data.frequency||'daily';}}
-  $('#saveRadarBtn').addEventListener('click',async()=>{const s={user_id:currentUser.id,category:$('#radarCategory').value,max_price:$('#maxPrice').value?Number($('#maxPrice').value):null,commission_percent:$('#commission').value?Number($('#commission').value):null,frequency:$('#frequency').value};const {error}=await client.from('radar_settings').upsert(s,{onConflict:'user_id'});toast(error?`Erro: ${error.message}`:'Preferências salvas!');});
-  $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured)return toast('Configuração do Supabase ausente.');const b=$('#loginBtn');b.disabled=true;b.textContent='Entrando…';try{const {data,error}=await client.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error)throw error;currentUser=data.user;showApp();await loadData();await loadSettings();}catch(err){toast(err.message||'Falha no login.');}finally{b.disabled=false;b.textContent='Entrar';}});
-  $('#logoutBtn').addEventListener('click',async()=>{if(client)await client.auth.signOut();currentUser=null;products=[];campaigns=[];metrics=[];showAuth();setConnection('Desconectado',true);});
-  if(!configured){$('#configNotice').textContent='Configuração do Supabase ausente. Confira config.js.';$('#configNotice').classList.remove('hidden');setConnection('Configuração ausente',true);}else{client.auth.getSession().then(async({data,error})=>{if(error){setConnection('Falha na autenticação',true);return toast(error.message);}if(data.session){currentUser=data.session.user;showApp();await loadData();await loadSettings();}else{showAuth();setConnection('Aguardando login');}}).catch(e=>toast(e.message));client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null;showAuth();}else if(session&&!currentUser){currentUser=session.user;showApp();setTimeout(()=>{loadData();loadSettings();},0);}});}
-  $('#recordedAt').value=new Date().toISOString().slice(0,10);
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBtn').classList.remove('hidden');});$('#installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBtn').classList.add('hidden');});
-  if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
-})();
+
+.radar-discovery {
+  margin-top: 24px;
+}
+
+.radar-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.radar-result-card {
+  padding: 20px;
+  border: 1px solid var(--border, #263449);
+  border-radius: 14px;
+  background: var(--card, #172337);
+}
+
+.radar-result-top,
+.radar-result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.radar-result-card h3 {
+  margin: 16px 0 10px;
+}
+
+.radar-result-card p {
+  line-height: 1.55;
+}
+
+.radar-detail {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #263449);
+}
+
+.radar-result-actions {
+  margin-top: 18px;
+}
+
+.radar-result-actions a {
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.radar-result-actions button {
+  flex: 1;
+}
