@@ -857,6 +857,22 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     } finally { button.disabled=false; button.textContent='Analisar anúncio'; }
   }
 
+  $('#radarProductPhoto')?.addEventListener('change',()=>{
+    const file=$('#radarProductPhoto').files?.[0];
+    $('#radarPhotoName').textContent=file?file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB':'Nenhuma foto selecionada · máximo 4 MB';
+  });
+  $('#useRadarPhotoBtn')?.addEventListener('click',()=>{
+    const file=$('#radarProductPhoto').files?.[0];
+    if(!file)return toast('Escolha uma foto do produto primeiro.');
+    if(file.size>4*1024*1024)return toast('A foto deve ter no máximo 4 MB.');
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('Use uma imagem JPG, PNG ou WEBP.');
+    openStudio();
+    const transfer=new DataTransfer();
+    transfer.items.add(file);
+    $('#studioReferenceImage').files=transfer.files;
+    $('#studioPreview').innerHTML='<div class="empty-state">Foto carregada. Clique em Criar pacote Shopee Video para a IA analisar o produto e montar o conteúdo.</div>';
+    toast('Foto enviada ao Estúdio. Agora clique em Criar pacote Shopee Video.');
+  });
   $('#analyzeShopeeLinkBtn')?.addEventListener('click',analyzeShopeeProductLink);
   $('#searchRadarTermBtn')?.addEventListener('click',()=>{
     const term=$('#radarSearchTerm')?.value.trim();
