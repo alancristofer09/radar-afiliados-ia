@@ -275,38 +275,92 @@
     $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">DIREÇÃO RECOMENDADA</span><span class="muted">Análise do produto</span></div><h3>${safe(d.recommended_strategy)}</h3><p>${safe(d.strategy_reason)}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy)}</div><p class="tiny muted">${safe(d.goal==='clicks'?'Objetivo: gerar cliques.':d.goal==='sales'?'Objetivo: apoiar a decisão de compra.':d.goal==='retention'?'Objetivo: retenção e atenção.':'Objetivo: confiança.')}</p></div><div class="generated-head"><span class="tag">${safe(d.strategy)} · ${safe(d.platform)}</span><h3>${safe(d.hook)}</h3><p class="muted">${safe(activeCampaign.title)}</p></div><div class="generated-grid"><section><h4>Conceito e roteiro</h4><p>${safe(d.script)}</p><h4>Sequência de cenas</h4><ol>${d.scenes.map(s=>`<li><b>${safe(Array.isArray(s)?s[0]:s.time)}</b> — ${safe(Array.isArray(s)?s[1]:s.visual)}${!Array.isArray(s)&&s.on_screen_text?`<br><span class=\"muted\">Texto na tela: ${safe(s.on_screen_text)}</span>`:''}</li>`).join('')}</ol><h4>Chamada para ação</h4><p>${safe(d.cta)}</p></section><section><h4>Legenda</h4><p>${safe(d.caption)}</p><h4>Hashtags</h4><p>${safe(d.hashtags)}</p><h4>Direção de arte / prompt de imagem</h4><p>${safe(d.image_prompt)}</p><h4>Direção de vídeo</h4><p>${safe(d.video_prompt)}</p></section></div>`;
   }
 
+  function campaignPrompt(payload) {
+    return `Crie uma campanha de marketing em português brasileiro para o produto abaixo.
+Responda SOMENTE com JSON válido, sem markdown, sem comentários.
+Não invente características, materiais, avaliações, resultados, descontos, estoque ou certificações.
+Dados: ${JSON.stringify(payload)}
+Retorne exatamente estes campos:
+{"strategy":"nome curto da estratégia","strategy_reason":"motivo","recommended_strategy":"estratégia recomendada","alternative_strategy":"alternativa","hook":"gancho curto","script":"roteiro completo","scenes":[{"time":"0–2s","visual":"descrição visual","on_screen_text":"texto opcional"}],"cta":"chamada para ação","caption":"legenda","hashtags":"hashtags","image_prompt":"direção de arte para imagem","video_prompt":"direção de vídeo"}
+Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, seja transparente e não prometa resultados.`;
+  }
+
+  async function callOllamaCampaign(payload) {
+    const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
+    const model=cfg.OLLAMA_MODEL||'meu-assistente';
+    const response=await fetch(`${endpoint}/api/chat`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model,
+        messages:[{role:'user',content:campaignPrompt(payload)}],
+        format:'json',
+        stream:false,
+        keep_alive:'5m',
+        options:{temperature:0.65,num_ctx:4096}
+      })
+    });
+    if(!response.ok)throw new Error(`Ollama respondeu com erro HTTP ${response.status}. Verifique se ele está aberto no computador.`);
+    const result=await response.json();
+    const raw=result?.message?.content;
+    if(!raw)throw new Error('Ollama não retornou texto.');
+    let data;
+    try { data=JSON.parse(raw); }
+    catch { throw new Error('Ollama retornou um formato inválido. Tente novamente.'); }
+    if(!data.hook||!data.script||!Array.isArray(data.scenes)||!data.caption)throw new Error('A resposta do Ollama veio incompleta. Tente novamente.');
+    return data;
+  }
+
+  async function callOnlineCampaign(payload) {
+    const {data:{session}}=await client.auth.getSession();
+    if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente para usar a IA online.');
+    const response=await fetch(`${cfg.SUPABASE_URL}/functions/v1/generate-campaign-content`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':cfg.SUPABASE_ANON_KEY},
+      body:JSON.stringify(payload)
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||`Falha na IA online (${response.status}).`);
+    if(!result.campaign)throw new Error('A IA online não retornou uma campanha completa.');
+    return result.campaign;
+  }
+
   async function generateCampaignWithAI() {
     const button=$('#generateContentAI');
     button.disabled=true;
     button.textContent='Diretor Criativo trabalhando…';
+    const mode=$('#aiProvider')?.value||'auto';
+    const p=selectedProduct();
+    const name=p?.name||$('#freeProductName').value.trim();
+    const format=$('#studioAngle').selectedOptions[0].textContent;
+    const payload={
+      product:{name,category:p?.category||'',price:p?.price??null,notes:p?.notes||''},
+      details:$('#studioDetail').value.trim(),strategy:$('#studioStrategy').value,
+      goal:$('#studioGoal').value,tone:$('#studioTone').value,
+      platform:$('#studioPlatform').value,format,
+      intensity:Number($('#studioIntensity').value),variation:studioVariation
+    };
 
     try {
-      const {data:{session}}=await client.auth.getSession();
-      if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente.');
-
-      const p=selectedProduct();
-      const name=p?.name||$('#freeProductName').value.trim();
       if(!name)throw new Error('Informe o nome do produto antes de criar a campanha.');
-
-      const response=await fetch(`${cfg.SUPABASE_URL}/functions/v1/generate-campaign-content`,{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':cfg.SUPABASE_ANON_KEY},
-        body:JSON.stringify({product:{name,category:p?.category||'',price:p?.price??null,notes:p?.notes||''},details:$('#studioDetail').value.trim(),strategy:$('#studioStrategy').value,goal:$('#studioGoal').value,tone:$('#studioTone').value,platform:$('#studioPlatform').value,format:$('#studioAngle').selectedOptions[0].textContent,intensity:Number($('#studioIntensity').value),variation:studioVariation})
-      });
-
-      const result=await response.json();
-      if(!response.ok)throw new Error(result.error||`Falha na criação (${response.status}).`);
-      const d=result.campaign;
-      if(!d)throw new Error('O Diretor Criativo não retornou a campanha completa.');
-
-      const nameTitle=p?.name||name;
+      let d,provider='Ollama local';
+      if(mode==='online') {
+        d=await callOnlineCampaign(payload);
+        provider='IA online';
+      } else {
+        try { d=await callOllamaCampaign(payload); }
+        catch(localError) {
+          if(mode==='local')throw new Error(`Não consegui acessar o Ollama: ${localError.message}`);
+          toast('Ollama indisponível. Tentando a IA online…');
+          d=await callOnlineCampaign(payload);
+          provider='IA online (reserva)';
+        }
+      }
       const previous=activeCampaign||{};
-      activeCampaign={...d,title:`${nameTitle} — ${d.strategy} · ${$('#studioAngle').selectedOptions[0].textContent}`,style:$('#studioAngle').selectedOptions[0].textContent,product_id:p?.id||null,platform:$('#studioPlatform').value,goal:$('#studioGoal').value,tone:$('#studioTone').value,intensity:Number($('#studioIntensity').value),id:previous.id,image_path:previous.image_path};
-
+      activeCampaign={...d,title:`${name} — ${d.strategy||'Campanha'} · ${format}`,style:format,product_id:p?.id||null,platform:payload.platform,goal:payload.goal,tone:payload.tone,intensity:payload.intensity,id:previous.id,image_path:previous.image_path};
       renderStudioPreview(activeCampaign);
       $('#imageResult').classList.add('hidden');
-      toast('Campanha criada pelo Diretor Criativo com IA!');
-
+      toast(`Campanha criada com ${provider}!`);
     } catch(err) {
       toast(err.message||'Não foi possível criar a campanha com IA.');
     } finally {
