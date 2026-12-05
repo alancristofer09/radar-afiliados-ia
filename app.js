@@ -339,12 +339,12 @@
       if(typeof value==='string'){
         const text=value.trim();
         try { const parsed=JSON.parse(text); if(parsed!==value)return normalizeScenes(parsed); } catch {}
-        value=text.split(/\\n+|(?=\\b(?:cena|scene)\\s*\\d+\\s*[:.-])/i).map(part=>part.replace(/^\\s*(?:cena|scene)\\s*\\d+\\s*[:.-]?\\s*/i,'').trim()).filter(Boolean);
+        value=text.split(/\n+|(?=\b(?:cena|scene)\s*\d+\s*[:.-])/i).map(part=>part.replace(/^\s*(?:cena|scene)\s*\d+\s*[:.-]?\s*/i,'').trim()).filter(Boolean);
       }
       if(value&&typeof value==='object'&&!Array.isArray(value)){
         const keys=Object.keys(value);
-        const sceneKeys=keys.filter(key=>/^(?:cena|scene)?[_ -]?\\d+$/i.test(key)||/^(?:cena|scene)[_ -]?\\d+$/i.test(key));
-        value=(sceneKeys.length?sceneKeys.sort((a,b)=>(Number(a.match(/\\d+/)?.[0]||0)-Number(b.match(/\\d+/)?.[0]||0)):keys).map(key=>value[key]);
+        const sceneKeys=keys.filter(key=>/^(?:cena|scene)?[_ -]?\d+$/i.test(key)||/^(?:cena|scene)[_ -]?\d+$/i.test(key));
+        value=(sceneKeys.length?sceneKeys.sort((a,b)=>Number(a.match(/\d+/)?.[0]||0)-Number(b.match(/\d+/)?.[0]||0)):keys).map(key=>value[key]);
       }
       if(!Array.isArray(value))return [];
       return value.map((scene,index)=>{
