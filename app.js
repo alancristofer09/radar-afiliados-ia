@@ -275,7 +275,7 @@
   function renderStudioPreview(d) {
     const scenes=items=>Array.isArray(items)?items.map(s=>`<li><b>${safe(s.time||'')}</b> — ${safe(s.visual||'')}<br><span class="muted">${safe(s.on_screen_text||'')}</span></li>`).join(''):'';
     const videoCard=(n,hook,script,items,cta)=>`<section class="video-package"><h4>VÍDEO ${n} · Shopee Video</h4><p class="video-hook">${safe(hook||'')}</p><p>${safe(script||'')}</p><ol>${scenes(items)}</ol><p><b>CTA:</b> ${safe(cta||'')}</p><button class="secondary small-btn copy-inline" type="button" data-copy-content="${n===1?'video1':'video2'}">Copiar vídeo ${n}</button></section>`;
-    $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">ESTRATÉGIA RECOMENDADA</span><span class="muted">Análise da foto</span></div><h3>${safe(d.recommended_strategy||d.strategy||'Estratégia personalizada')}</h3><p>${safe(d.strategy_reason||'Estratégia escolhida a partir do produto enviado.')}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy||'Teste outro gancho mantendo a demonstração real.')}</div></div>${videoCard(1,d.hook,d.script,d.scenes,d.cta)}${videoCard(2,d.hook_2,d.script_2,d.scenes_2,d.cta_2)}<div class="shopee-output"><h4>Legenda para publicar</h4><p>${safe(d.caption||'')}</p><button class="secondary small-btn" type="button" data-copy-content="caption">Copiar legenda</button></div><div class="shopee-output"><h4>Hashtags</h4><p>${safe(d.hashtags||'')}</p><button class="secondary small-btn" type="button" data-copy-content="hashtags">Copiar hashtags</button></div><div class="shopee-output"><h4>Direção da imagem promocional</h4><p>${safe(d.image_prompt||'Imagem baseada na foto enviada.')}</p></div><div class="studio-actions"><button class="primary" type="button" id="copyAllShopee">Copiar pacote completo</button></div>`;
+    $('#studioPreview').innerHTML=`<div class="director-card"><div class="director-top"><span class="tag">ESTRATÉGIA RECOMENDADA</span><span class="muted">Análise do produto</span></div><h3>${safe(d.recommended_strategy||d.strategy||'Estratégia personalizada')}</h3><p>${safe(d.strategy_reason||'Estratégia escolhida a partir do produto enviado.')}</p><div class="director-alternative"><b>Outra abordagem para testar:</b> ${safe(d.alternative_strategy||'Teste outro gancho mantendo a demonstração real.')}</div></div>${videoCard(1,d.hook,d.script,d.scenes,d.cta)}${videoCard(2,d.hook_2,d.script_2,d.scenes_2,d.cta_2)}<div class="shopee-output"><h4>Legenda para publicar</h4><p>${safe(d.caption||'')}</p><button class="secondary small-btn" type="button" data-copy-content="caption">Copiar legenda</button></div><div class="shopee-output"><h4>Hashtags</h4><p>${safe(d.hashtags||'')}</p><button class="secondary small-btn" type="button" data-copy-content="hashtags">Copiar hashtags</button></div><div class="shopee-output"><h4>Direção da imagem promocional</h4><p>${safe(d.image_prompt||'Imagem baseada na foto enviada.')}</p></div><div class="studio-actions"><button class="primary" type="button" id="copyAllShopee">Copiar pacote completo</button></div>`;
     const videoText=n=>{const second=n===2,sd=second?d.scenes_2:d.scenes;return [second?d.hook_2:d.hook,second?d.script_2:d.script,(sd||[]).map(s=>`${s.time||''} — ${s.visual||''} ${s.on_screen_text||''}`).join('\n'),second?d.cta_2:d.cta].filter(Boolean).join('\n\n');};
     $('#studioPreview').querySelectorAll('[data-copy-content]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.copyContent;copyText(k==='video1'?videoText(1):k==='video2'?videoText(2):k==='caption'?d.caption:d.hashtags)}));
     $('#copyAllShopee').addEventListener('click',()=>copyText(campaignText(activeCampaign)));
@@ -349,8 +349,8 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     };
 
     try {
-      if(!photoFile)throw new Error('Envie uma foto ou print do produto para começar.');
-      if(photoFile.size>4*1024*1024)throw new Error('A foto deve ter no máximo 4 MB.');
+      if(!photoFile&&!name)throw new Error('Envie uma foto ou informe o nome do produto a partir de um link.');
+      if(photoFile&&photoFile.size>4*1024*1024)throw new Error('A foto deve ter no máximo 4 MB.');
       let d,provider='IA online com análise da foto';
       if(mode==='local')throw new Error('O modelo Ollama atual é de texto e não consegue analisar a foto. Escolha Automático ou IA online para identificar o produto pela imagem.');
       if(mode==='online'||photoFile) {
@@ -807,6 +807,58 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
       button.textContent='⌁ Encontrar oportunidades';
     }
   }
+
+  async function analyzeShopeeProductLink() {
+    const input=$('#shopeeProductUrl'), button=$('#analyzeShopeeLinkBtn'), output=$('#shopeeLinkResult');
+    const url=String(input?.value||'').trim();
+    if(!url)return toast('Cole o link de um anúncio da Shopee.');
+    if(!client||!currentUser)return toast('Entre na sua conta para analisar o anúncio.');
+    button.disabled=true; button.textContent='Lendo anúncio…';
+    output.innerHTML='<p class="muted">Tentando identificar o anúncio e os dados públicos disponíveis…</p>';
+    try {
+      const {data,error}=await client.functions.invoke('analyze-shopee-product',{body:{url}});
+      if(error) {
+        let message=error.message||'Não foi possível analisar o link.';
+        try { const details=await error.context?.json(); if(details?.error)message=details.error; } catch (_) {}
+        throw new Error(message);
+      }
+      if(data?.error)throw new Error(data.error);
+      const p=data?.product||{};
+      if(!p.product_name)throw new Error(data?.message||'Não foi possível confirmar os dados desse anúncio.');
+      const price=p.price!=null?money(p.price):'Preço não identificado';
+      const themes=Array.isArray(p.review_themes)?p.review_themes:[];
+      output.innerHTML=`<article class="shopee-analyzed-card">
+        ${p.image_url?`<img src="${safe(p.image_url)}" alt="" referrerpolicy="no-referrer">`:''}
+        <div><span class="tag">Shopee · ${safe(p.confidence||'baixa confiança')}</span>
+        <h4>${safe(p.product_name)}</h4><p class="radar-price">${safe(price)} ${p.rating!=null?'· Nota '+Number(p.rating).toFixed(1)+'/5':''} ${p.review_count!=null?'· '+Number(p.review_count)+' avaliações':''}</p>
+        ${p.seller?'<p><b>Vendedor:</b> '+safe(p.seller)+'</p>':''}
+        ${p.description?'<p>'+safe(p.description)+'</p>':''}
+        ${themes.length?'<p><b>Temas encontrados nas avaliações:</b> '+themes.map(safe).join(' · ')+'</p>':'<p class="tiny muted">Não foi possível confirmar avaliações públicas suficientes.</p>'}
+        ${p.warnings?.length?'<p class="tiny muted">'+p.warnings.map(safe).join(' ')+'</p>':''}
+        <p class="tiny muted">Dados públicos observados; podem estar incompletos ou mudar no anúncio.</p>
+        <div class="radar-result-actions"><a href="${safe(p.product_url)}" target="_blank" rel="noopener noreferrer">Abrir anúncio ↗</a>
+        <button class="primary" id="useAnalyzedShopeeProduct" type="button">Criar conteúdo com este produto</button></div></div></article>`;
+      $('#useAnalyzedShopeeProduct')?.addEventListener('click',()=>{
+        openStudio();
+        $('#freeProductName').value=p.product_name;
+        $('#studioDetail').value=[
+          p.price!=null?'Preço observado: '+money(p.price)+' (confirmar no anúncio).':'',
+          p.description||'',
+          themes.length?'Temas de avaliações públicas: '+themes.join('; '):'',
+          'Link do anúncio: '+p.product_url,
+          'Não inventar características ou depoimentos além dos dados verificados.'
+        ].filter(Boolean).join('\n');
+        toast('Produto e informações públicas enviados ao Estúdio.');
+      });
+      if(!p.warnings?.length)toast('Anúncio analisado!');
+    } catch(err) {
+      output.innerHTML='<p class="muted">'+safe(err.message||'Não foi possível ler o anúncio.')+'</p><p class="tiny muted">A Shopee pode exigir sessão ou limitar a leitura. Se isso acontecer, tente o link direto do produto ou envie uma única foto/print no Estúdio.</p>';
+      toast(err.message||'Falha ao analisar anúncio.');
+    } finally { button.disabled=false; button.textContent='Analisar anúncio'; }
+  }
+
+  $('#analyzeShopeeLinkBtn')?.addEventListener('click',analyzeShopeeProductLink);
+  $('#shopeeProductUrl')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();analyzeShopeeProductLink();}});
 
   // NOVO: conecta o botão de busca à função do Radar.
   $('#runRadarBtn')?.addEventListener('click',discoverOpportunities);
