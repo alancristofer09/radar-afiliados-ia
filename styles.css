@@ -179,3 +179,16 @@
 .radar-analysis-grid b{color:var(--text);white-space:nowrap}
 .radar-analysis p{margin:7px 0;color:var(--muted)}
 .radar-analysis p b{color:var(--text)}
+
+/* Fluxo rápido Shopee Video */
+.shopee-studio-grid{grid-template-columns:minmax(0,1fr);max-width:720px}
+.shopee-studio-grid .upload-product-photo{padding:18px;border:1px dashed #718c62;border-radius:14px;background:#172a2c;font-size:14px}
+.shopee-studio-grid input[type=file]{padding:15px;background:#0d1927}
+.video-package{padding:17px;margin:15px 0;background:#142337;border:1px solid #344a63;border-radius:13px}
+.video-package h4{margin:0 0 10px;color:var(--lime);font-size:16px}
+.video-package p,.video-package li{font-size:12px;line-height:1.65;color:#c5d2df}
+.video-package .copy-inline{margin-top:10px}
+.video-package .video-hook{font-size:17px;font-weight:800;color:#f2f6fb}
+.shopee-output{padding:15px;margin:14px 0;background:#0d1927;border-radius:12px}
+.shopee-output h4{margin:0 0 8px;color:var(--lime)}
+@media(max-width:700px){.shopee-studio-grid{grid-template-columns:1fr}}
