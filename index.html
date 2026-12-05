@@ -128,20 +128,22 @@
       <section id="page-radar" class="page hidden">
         <div class="radar-intro">
           <div>
-            <p class="eyebrow">DESCOBERTA DE OPORTUNIDADES</p>
-            <h3>Seu Radar</h3>
-            <p class="muted">Encontre tendências, avalie oportunidades e transforme ideias em vídeos.</p>
+            <p class="eyebrow">OPORTUNIDADES COM POTENCIAL</p>
+            <h3>Radar de produtos</h3>
+            <p class="muted">Ideias com potencial de chamar atenção e gerar cliques — antes de todo mundo.</p>
           </div>
           <div class="radar-symbol">⌁</div>
         </div>
 
-        <div class="callout">
-          <b>Radar de oportunidades com IA</b>
-          <p>A análise utiliza tendências públicas do Brasil para sugerir produtos e ideias de conteúdo. Os resultados são sugestões, não confirmação de vendas, estoque, comissão ou disponibilidade na Shopee.</p>
+        <div class="radar-sources">
+          <span><b>Instagram</b> Reels e hashtags públicas</span>
+          <span><b>Shopee</b> busca de produtos</span>
+          <span><b>Mercado Livre</b> busca de produtos</span>
+          <span><b>Google Trends</b> sinais de interesse</span>
         </div>
 
         <div class="radar-settings">
-          <label>Categoria de interesse
+          <label>Categoria
             <select id="radarCategory">
               <option value="Todas">Todas as categorias</option>
               <option>Casa e cozinha</option>
@@ -154,49 +156,23 @@
               <option>Outras</option>
             </select>
           </label>
-
-          <label>Preço máximo (R$)
-            <input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 100">
-          </label>
-
-          <label>Comissão mínima (%)
-            <input id="commission" type="number" min="0" max="100" step="0.1" placeholder="Se souber">
-          </label>
-
-          <label>Frequência desejada
-            <select id="frequency">
-              <option value="daily">Diariamente</option>
-              <option value="weekly">Semanalmente</option>
-            </select>
-          </label>
         </div>
 
         <div class="radar-controls">
           <button id="runRadarBtn" class="primary" type="button">⌁ Encontrar oportunidades</button>
-          <button id="saveRadarBtn" class="secondary" type="button">Salvar preferências</button>
+          <button id="saveRadarBtn" class="secondary" type="button">Salvar categoria</button>
+        </div>
+
+        <div class="radar-note">
+          O Radar prioriza curiosidade, utilidade e potencial de demonstração em vídeo. A pontuação é uma avaliação editorial inicial, não previsão de vendas. Instagram será validado por pesquisas públicas; nesta etapa não acessamos métricas privadas nem fazemos scraping de Reels.
         </div>
 
         <div id="radarStatus" class="radar-status" role="status" aria-live="polite">
-          Configure seus critérios e clique em Encontrar oportunidades para iniciar a análise.
+          Escolha uma categoria ou deixe em Todas e clique em Encontrar oportunidades.
         </div>
 
         <div id="radarResults" class="radar-results">
-          <div class="empty-state">
-            <p>Suas oportunidades encontradas aparecerão aqui.</p>
-          </div>
-        </div>
-
-        <div class="section-heading compact">
-          <div><p class="eyebrow">CRITÉRIOS DE AVALIAÇÃO</p><h3>Como avaliar uma oportunidade</h3></div>
-        </div>
-
-        <div class="criteria-grid">
-          <article><b>25 pontos</b><span>Potencial visual</span><small>Dá para demonstrar sem mostrar rostos?</small></article>
-          <article><b>20 pontos</b><span>Concorrência aparente</span><small>Há espaço para uma abordagem diferente?</small></article>
-          <article><b>20 pontos</b><span>Confiança</span><small>Avaliações, reputação e informações consistentes.</small></article>
-          <article><b>15 pontos</b><span>Preço e benefício</span><small>É fácil entender por que vale a pena?</small></article>
-          <article><b>10 pontos</b><span>Comissão</span><small>Retorno estimado com dados confirmados.</small></article>
-          <article><b>10 pontos</b><span>Sinal de procura</span><small>Indícios de interesse e crescimento.</small></article>
+          <div class="empty-state"><p>As oportunidades vão aparecer aqui.</p></div>
         </div>
       </section>
 
