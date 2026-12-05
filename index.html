@@ -282,8 +282,9 @@
       <div class="studio-input-grid shopee-studio-grid">
         <label class="wide upload-product-photo">📸 Envie uma foto ou print do produto
           <input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp">
-          <span class="tiny muted">Só isso já basta. A IA analisa a imagem, identifica o produto e prepara o conteúdo. Até 4 MB.</span>
+          <span class="tiny muted">Selecione a foto. A análise e a criação começam automaticamente. Até 4 MB.</span>
         </label>
+        <div id="studioPhotoPreview" class="studio-photo-preview hidden" aria-live="polite"></div>
         <label class="wide">Estilo (opcional)
           <select id="studioStrategy"><option value="auto">✨ A IA escolhe a melhor estratégia</option><option value="persuasive">Persuasivo</option><option value="curiosity">Curiosidade</option><option value="demo">Demonstração</option><option value="desire">Desejo / aspiracional</option><option value="offer">Oferta / oportunidade</option><option value="creative">Criativo / inesperado</option><option value="premium">Premium / sofisticado</option></select>
         </label>
