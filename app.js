@@ -648,8 +648,10 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
 
   async function enrichRadarRecommendations(items) {
     const enriched=items.map(p=>({...p,...radarFallbackAnalysis(p)}));
-    if(($('#aiProvider')?.value||'auto')==='online'||!items.length)
+    if(($('#aiProvider')?.value||'auto')==='online'||!items.length){
+      enriched.sort((a,b)=>b.opportunity_score-a.opportunity_score);
       return {items:enriched,provider:'critérios locais (IA local não selecionada)'};
+    }
     const batch=items.slice(0,8).map((p,index)=>({index,product_name:p.product_name||'',
       price:p.price??null,rating:p.rating??null,source:p.source||'',listing_url_confirmed:!!p.product_url}));
     try {
@@ -672,6 +674,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
       return {items:enriched,provider:'Ollama local + validação de dados'};
     } catch(error) {
       console.warn('Análise IA local indisponível; usando critérios locais:',error);
+      enriched.sort((a,b)=>b.opportunity_score-a.opportunity_score);
       return {items:enriched,provider:'critérios locais (Ollama indisponível)'};
     }
   }
