@@ -281,13 +281,14 @@
     $('#copyAllShopee').addEventListener('click',()=>copyText(campaignText(activeCampaign)));
   }
   function campaignPrompt(payload) {
-    return `Crie uma campanha de marketing em português brasileiro para o produto abaixo.
-Responda SOMENTE com JSON válido, sem markdown, sem comentários.
-Não invente características, materiais, avaliações, resultados, descontos, estoque ou certificações.
-Dados: ${JSON.stringify(payload)}
-Retorne exatamente estes campos:
-{"identified_product_name":"nome provável identificado na foto","strategy":"nome curto da estratégia","strategy_reason":"motivo","recommended_strategy":"estratégia recomendada","alternative_strategy":"alternativa","hook":"gancho vídeo 1","script":"roteiro vídeo 1","scenes":[{"time":"0–2s","visual":"descrição visual","on_screen_text":"texto na tela"}],"cta":"CTA vídeo 1","hook_2":"gancho vídeo 2","script_2":"roteiro vídeo 2","scenes_2":[{"time":"0–2s","visual":"descrição visual","on_screen_text":"texto na tela"}],"cta_2":"CTA vídeo 2","caption":"legenda pronta para Shopee Video","hashtags":"hashtags específicas","image_prompt":"direção de arte para imagem vertical fiel à foto","video_prompt":"direção de vídeo"}
-Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e gancho forte; o segundo com outro ângulo (demonstração, desejo ou persuasão). Ambos com 4 a 6 cenas. Identifique o produto pela foto, se o nome não foi informado. A imagem anexada é a referência visual obrigatória. Foque em Shopee Video, cliques e retenção. Não invente funcionalidades nem alegações.`;
+    return "Você é diretor criativo especializado em vídeos curtos de afiliados para Shopee Video.\n"+
+      "Crie conteúdo em português brasileiro natural, correto e persuasivo, focado em RETENÇÃO e CLIQUES, inclusive de quem ainda não procura esse produto.\n"+
+      "Responda SOMENTE com JSON válido, sem markdown.\n"+
+      "REGRAS: revise ortografia, acentuação, concordância e pontuação; nunca use palavras inventadas ou erros como picare. Não repita textos, cenas ou benefícios. Evite aberturas genéricas como Aproveite, Conheça ou Compre agora. Crie gancho curioso, específico e visual, sem enganar.\n"+
+      "Cada vídeo deve ter 15 a 25 segundos e 5 ou 6 cenas diferentes cobrindo toda a duração. Cada cena descreve ação filmável, enquadramento/movimento e texto curto na tela. Vídeo 1: curiosidade/revelação. Vídeo 2: ângulo realmente diferente, como demonstração ou situação cotidiana. Roteiros devem ser narrações prontas.\n"+
+      "Não invente funções, materiais, acessórios, resultados, avaliações, descontos ou números. Legenda natural e específica. Hashtags com # em cada termo, relevantes e sem espaços internos. CTA curto para conferir detalhes e preço no link, sem pressão falsa.\n"+
+      "Dados do produto: "+JSON.stringify(payload)+"\n"+
+      "Retorne JSON com: identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, hook, script, scenes (objetos time/visual/on_screen_text), cta, hook_2, script_2, scenes_2 (mesma estrutura), cta_2, caption, hashtags, image_prompt e video_prompt. A foto anexada é referência visual obrigatória. Identifique o produto pela foto se o nome não foi informado. Priorize ideias que interrompam a rolagem e despertem curiosidade, sem clickbait enganoso.";
   }
 
   async function requestOllamaJson(url, options, timeoutMs=90000) {
@@ -316,6 +317,11 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     try { data=JSON.parse(raw); }
     catch { throw new Error('Ollama retornou um formato inválido. Tente novamente.'); }
     if(!data.hook||!data.script||!Array.isArray(data.scenes)||!data.caption)throw new Error('A resposta do Ollama veio incompleta. Tente novamente.');
+    const parts=(Array.isArray(data.hashtags)?data.hashtags.join(' '):String(data.hashtags||'')).match(/#?[\p{L}\p{N}_]+/gu)||[];
+    data.hashtags=[...new Set(parts.map(t=>'#'+t.replace(/^#+/,'')))].join(' ');
+    data.caption=String(data.caption).trim();
+    for(const key of ['hook','script','cta','hook_2','script_2','cta_2']) if(data[key]) data[key]=String(data[key]).trim();
+    for(const key of ['scenes','scenes_2']) if(Array.isArray(data[key])) data[key]=data[key].map(scene=>({...scene,time:String(scene.time||'').trim(),visual:String(scene.visual||'').trim(),on_screen_text:String(scene.on_screen_text||'').trim()}));
     return data;
   }
 
