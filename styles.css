@@ -195,3 +195,14 @@
 
 /* Modo Shopee: manter a tela enxuta e automatizar a imagem */
 .ai-provider-row,.studio-toolbar #regenerateStudio,.studio-toolbar #generateImageBtn{display:none!important}
+
+.radar-link-analyzer{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.radar-link-analyzer>label{display:block;font-weight:700;margin-bottom:9px}
+.radar-link-row{display:flex;gap:10px}
+.radar-link-row input{flex:1;min-width:0}
+.shopee-link-result{margin-top:12px}
+.shopee-analyzed-card{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:16px;padding:14px;border:1px solid var(--line);border-radius:14px}
+.shopee-analyzed-card>img{width:100%;max-height:190px;object-fit:contain;border-radius:10px;background:#0d1927}
+.shopee-analyzed-card h4{margin:8px 0}
+.shopee-analyzed-card .radar-result-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:640px){.radar-link-row{flex-direction:column}.shopee-analyzed-card{grid-template-columns:1fr}.shopee-analyzed-card>img{max-height:220px}}
