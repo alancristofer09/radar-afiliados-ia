@@ -392,7 +392,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     button.textContent='Diretor Criativo trabalhando…';
     const photoStatus=()=>$('#studioPhotoPreview p');
     if(photoStatus())photoStatus().textContent='Preparando a foto para análise…';
-    const mode=$('#aiProvider')?.value||'auto';
+    const mode=$('#aiProvider')?.value||'local';
     const p=selectedProduct();
     const photoFile=$('#studioReferenceImage').files?.[0];
     const name=p?.name||$('#freeProductName').value.trim();
@@ -418,10 +418,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
           d=photoFile?await callOllamaVisionCampaign(payload):await callOllamaCampaign(payload);
           provider=photoFile?'Qwen 2.5-VL local':'Ollama local';
         } catch(localError) {
-          if(mode==='local')throw new Error(`Não consegui usar o Ollama local: ${localError.message}`);
-          toast('Ollama local indisponível. Tentando a IA online como reserva…');
-          d=await callOnlineCampaign(payload);
-          provider=photoFile?'IA online com visão (reserva)':'IA online (reserva)';
+          throw new Error(`O Ollama local não respondeu: ${localError.message} Nenhum serviço online foi chamado. Verifique o Ollama e tente novamente.`);
         }
       }
       const previous=activeCampaign||{};
