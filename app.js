@@ -1,6 +1,10 @@
-
 .radar-discovery {
   margin-top: 24px;
+}
+
+.radar-discovery > button {
+  min-width: 230px;
+  max-width: 100%;
 }
 
 .radar-results {
@@ -11,10 +15,13 @@
 }
 
 .radar-result-card {
+  min-width: 0;
+  box-sizing: border-box;
   padding: 20px;
   border: 1px solid var(--border, #263449);
   border-radius: 14px;
   background: var(--card, #172337);
+  overflow-wrap: anywhere;
 }
 
 .radar-result-top,
@@ -45,6 +52,7 @@
 }
 
 .radar-result-actions a {
+  display: inline-block;
   text-decoration: none;
   padding: 10px 14px;
   border-radius: 8px;
@@ -52,4 +60,32 @@
 
 .radar-result-actions button {
   flex: 1;
+  min-width: 140px;
+}
+
+@media (max-width: 600px) {
+  .radar-results {
+    grid-template-columns: 1fr;
+  }
+
+  .radar-result-card {
+    padding: 16px;
+  }
+
+  .radar-result-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .radar-result-actions a,
+  .radar-result-actions button {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .radar-discovery > button {
+    width: 100%;
+  }
 }
