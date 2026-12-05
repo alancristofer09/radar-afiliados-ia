@@ -555,7 +555,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
   $('#addProductBtn').addEventListener('click',()=>$('#productDialog').showModal());
   $('#addCampaignBtn').addEventListener('click',()=>openStudio());
 
-  ['studioProduct','freeProductName','studioDetail','studioStrategy','studioGoal','studioTone','studioPlatform','studioAngle'].forEach(id=>$('#'+id).addEventListener(id==='freeProductName'||id==='studioDetail'?'input':'change',generateStudio));
+  ['studioProduct','freeProductName','studioDetail','studioGoal','studioTone','studioPlatform','studioAngle'].forEach(id=>$('#'+id).addEventListener(id==='freeProductName'||id==='studioDetail'?'input':'change',generateStudio));
 
   $('#studioIntensity').addEventListener('input',()=>{
     $('#persuasionValue').textContent=$('#studioIntensity').value+'/5';
