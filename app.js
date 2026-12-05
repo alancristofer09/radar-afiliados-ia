@@ -311,11 +311,15 @@
   }
 
   function parseOllamaCampaignResponse(result) {
-    const raw=result?.message?.content;
+    const raw=String(result?.message?.content||'').trim();
     if(!raw)throw new Error('Ollama não retornou texto.');
-    let data;
-    try { data=JSON.parse(raw); }
-    catch { throw new Error('Ollama retornou um formato inválido. Tente novamente.'); }
+    let data,parseError=null;
+    const cleaned=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+    const first=cleaned.indexOf('{'),last=cleaned.lastIndexOf('}');
+    const candidates=[cleaned];
+    if(first>=0&&last>first&&cleaned.slice(first,last+1)!==cleaned)candidates.push(cleaned.slice(first,last+1));
+    for(const candidate of candidates){try{data=JSON.parse(candidate);break;}catch(error){parseError=error;}}
+    if(!data){const detail=raw.length>600?'A resposta parece ter sido cortada.':(parseError?.message||'JSON inválido.');throw new Error('Ollama não conseguiu completar o JSON. '+detail+' Tente novamente.');}
     if(!data.hook||!data.script||!Array.isArray(data.scenes)||!data.caption)throw new Error('A resposta do Ollama veio incompleta. Tente novamente.');
     const parts=(Array.isArray(data.hashtags)?data.hashtags.join(' '):String(data.hashtags||'')).match(/#?[\p{L}\p{N}_]+/gu)||[];
     data.hashtags=[...new Set(parts.map(t=>'#'+t.replace(/^#+/,'')))].join(' ');
@@ -359,7 +363,7 @@
         format:'json',
         stream:false,
         keep_alive:'2m',
-        options:{temperature:0.35,num_ctx:4096,num_predict:1600}
+        options:{temperature:0.35,num_ctx:4096,num_predict:2100}
       })
     });
     return parseOllamaCampaignResponse(result);
