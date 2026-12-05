@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -41,53 +42,154 @@
         <button class="nav-item" data-page="radar">⌁ <span>Radar</span></button>
         <button class="nav-item" data-page="results">▥ <span>Resultados</span></button>
       </nav>
-      <div class="sidebar-bottom"><span class="connection-dot"></span><span id="connectionText">Conectando…</span><button id="logoutBtn" class="logout">Sair da conta</button></div>
+      <div class="sidebar-bottom">
+        <span class="connection-dot"></span>
+        <span id="connectionText">Conectando…</span>
+        <button id="logoutBtn" class="logout">Sair da conta</button>
+      </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div><p class="eyebrow">SEU NEGÓCIO, SEU RADAR</p><h2 id="pageTitle">Visão geral</h2></div>
-        <div class="top-actions"><span id="userEmail" class="muted"></span><button id="installBtn" class="secondary hidden">Instalar aplicativo</button></div>
+        <div>
+          <p class="eyebrow">SEU NEGÓCIO, SEU RADAR</p>
+          <h2 id="pageTitle">Visão geral</h2>
+        </div>
+        <div class="top-actions">
+          <span id="userEmail" class="muted"></span>
+          <button id="installBtn" class="secondary hidden">Instalar aplicativo</button>
+        </div>
       </header>
 
       <section id="page-overview" class="page">
         <div class="hero">
-          <div><p class="eyebrow light">RADAR PESSOAL</p><h1>Boas oportunidades<br>começam com uma descoberta.</h1><p>Descubra oportunidades, transforme produtos em vídeos sem rosto e organize campanhas prontas para publicar.</p><button class="primary light-button" data-go="campaigns">Abrir Estúdio de criação</button></div>
-          <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">⌁</div><i></i><i></i><i></i></div>
+          <div>
+            <p class="eyebrow light">RADAR PESSOAL</p>
+            <h1>Boas oportunidades<br>começam com uma descoberta.</h1>
+            <p>Descubra oportunidades, transforme produtos em vídeos sem rosto e organize campanhas prontas para publicar.</p>
+            <button class="primary light-button" data-go="campaigns">Abrir Estúdio de criação</button>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit-ring"></div>
+            <div class="orbit-core">⌁</div>
+            <i></i><i></i><i></i>
+          </div>
         </div>
+
         <div class="stats">
           <article class="stat-card"><span>Produtos salvos</span><strong id="statProducts">0</strong><small>No seu catálogo</small></article>
           <article class="stat-card"><span>Campanhas</span><strong id="statCampaigns">0</strong><small>Materiais organizados</small></article>
           <article class="stat-card"><span>Em observação</span><strong id="statWatch">0</strong><small>Oportunidades para avaliar</small></article>
         </div>
-        <div class="section-heading"><div><p class="eyebrow">PRODUÇÃO</p><h3>Últimos produtos adicionados</h3></div><button class="text-button" data-go="products">Ver todos →</button></div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">PRODUÇÃO</p><h3>Últimos produtos adicionados</h3></div>
+          <button class="text-button" data-go="products">Ver todos →</button>
+        </div>
         <div id="recentProducts" class="product-grid empty-state">Seus produtos salvos aparecerão aqui.</div>
-        <div class="callout"><b>Como o Radar funciona nesta versão</b><p>Você cadastra links e informações que pode consultar. O painel organiza seus produtos e campanhas. A busca automática externa ainda não está conectada; não fazemos raspagem da Shopee.</p></div>
+
+        <div class="callout">
+          <b>Como o Radar funciona</b>
+          <p>O Radar consulta sinais públicos de tendências e utiliza inteligência artificial para sugerir oportunidades. Os produtos e suas condições comerciais devem ser conferidos antes da divulgação.</p>
+        </div>
       </section>
 
       <section id="page-products" class="page hidden">
-        <div class="section-heading"><div><p class="eyebrow">SEU CATÁLOGO</p><h3>Produtos acompanhados</h3><p class="muted">Guarde produtos que merecem sua atenção.</p></div><button class="primary" id="addProductBtn">+ Adicionar produto</button></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SEU CATÁLOGO</p>
+            <h3>Produtos acompanhados</h3>
+            <p class="muted">Guarde produtos que merecem sua atenção.</p>
+          </div>
+          <button class="primary" id="addProductBtn">+ Adicionar produto</button>
+        </div>
         <div id="productsList" class="product-grid empty-state">Ainda não há produtos cadastrados.</div>
       </section>
 
       <section id="page-campaigns" class="page hidden">
-        <div class="section-heading"><div><p class="eyebrow">CONTEÚDO E DIVULGAÇÃO</p><h3>Estúdio de criação</h3><p class="muted">Roteiros sem rosto, cenas, legendas e prompts prontos para copiar ou salvar.</p></div><button class="primary" id="addCampaignBtn">+ Criar campanha</button></div>
-        <div class="callout"><b>Fluxo simples</b><p>Escolha um produto ou digite o nome, selecione uma abordagem e gere um pacote de conteúdo. Você pode copiar tudo, baixar em TXT ou salvar na biblioteca.</p></div>
-        <div class="section-heading compact"><div><p class="eyebrow">SUA BIBLIOTECA</p><h3>Campanhas salvas</h3></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CONTEÚDO E DIVULGAÇÃO</p>
+            <h3>Estúdio de criação</h3>
+            <p class="muted">Roteiros sem rosto, cenas, legendas e prompts prontos para copiar ou salvar.</p>
+          </div>
+          <button class="primary" id="addCampaignBtn">+ Criar campanha</button>
+        </div>
+        <div class="callout">
+          <b>Fluxo simples</b>
+          <p>Escolha um produto ou digite o nome, selecione uma abordagem e gere um pacote de conteúdo. Você pode copiar tudo, baixar em TXT ou salvar na biblioteca.</p>
+        </div>
+        <div class="section-heading compact">
+          <div><p class="eyebrow">SUA BIBLIOTECA</p><h3>Campanhas salvas</h3></div>
+        </div>
         <div id="campaignsList" class="campaign-list empty-state">Nenhuma campanha criada ainda.</div>
       </section>
 
       <section id="page-radar" class="page hidden">
-        <div class="radar-intro"><div><p class="eyebrow">DESCOBERTA DE OPORTUNIDADES</p><h3>Seu Radar</h3><p class="muted">Defina os critérios para avaliar produtos.</p></div><div class="radar-symbol">⌁</div></div>
-        <div class="callout warning"><b>Transparência sobre a automação</b><p>Esta versão não faz buscas automáticas na Shopee nem promete descobrir produtos sozinha. A automação será adicionada quando houver uma fonte autorizada e integração validada.</p></div>
-        <div class="radar-settings">
-          <label>Categoria de interesse<select id="radarCategory"><option value="Todas">Todas as categorias</option><option>Casa e cozinha</option><option>Beleza e cuidados</option><option>Eletrônicos e acessórios</option><option>Organização</option><option>Pets</option><option>Ferramentas</option><option>Moda e acessórios</option><option>Outras</option></select></label>
-          <label>Preço máximo (R$)<input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 100"></label>
-          <label>Comissão mínima (%)<input id="commission" type="number" min="0" max="100" step="0.1" placeholder="Se souber"></label>
-          <label>Frequência desejada<select id="frequency"><option value="daily">Diariamente</option><option value="weekly">Semanalmente</option></select></label>
+        <div class="radar-intro">
+          <div>
+            <p class="eyebrow">DESCOBERTA DE OPORTUNIDADES</p>
+            <h3>Seu Radar</h3>
+            <p class="muted">Encontre tendências, avalie oportunidades e transforme ideias em vídeos.</p>
+          </div>
+          <div class="radar-symbol">⌁</div>
         </div>
-        <button id="saveRadarBtn" class="primary">Salvar preferências do Radar</button>
-        <div class="section-heading compact"><div><p class="eyebrow">ANÁLISE INICIAL</p><h3>Como avaliar uma oportunidade</h3></div></div>
+
+        <div class="callout">
+          <b>Radar de oportunidades com IA</b>
+          <p>A análise utiliza tendências públicas do Brasil para sugerir produtos e ideias de conteúdo. Os resultados são sugestões, não confirmação de vendas, estoque, comissão ou disponibilidade na Shopee.</p>
+        </div>
+
+        <div class="radar-settings">
+          <label>Categoria de interesse
+            <select id="radarCategory">
+              <option value="Todas">Todas as categorias</option>
+              <option>Casa e cozinha</option>
+              <option>Beleza e cuidados</option>
+              <option>Eletrônicos e acessórios</option>
+              <option>Organização</option>
+              <option>Pets</option>
+              <option>Ferramentas</option>
+              <option>Moda e acessórios</option>
+              <option>Outras</option>
+            </select>
+          </label>
+
+          <label>Preço máximo (R$)
+            <input id="maxPrice" type="number" min="0" step="0.01" placeholder="Ex.: 100">
+          </label>
+
+          <label>Comissão mínima (%)
+            <input id="commission" type="number" min="0" max="100" step="0.1" placeholder="Se souber">
+          </label>
+
+          <label>Frequência desejada
+            <select id="frequency">
+              <option value="daily">Diariamente</option>
+              <option value="weekly">Semanalmente</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="radar-controls">
+          <button id="runRadarBtn" class="primary" type="button">⌁ Encontrar oportunidades</button>
+          <button id="saveRadarBtn" class="secondary" type="button">Salvar preferências</button>
+        </div>
+
+        <div id="radarStatus" class="radar-status" role="status" aria-live="polite">
+          Configure seus critérios e clique em Encontrar oportunidades para iniciar a análise.
+        </div>
+
+        <div id="radarResults" class="radar-results">
+          <div class="empty-state">
+            <p>Suas oportunidades encontradas aparecerão aqui.</p>
+          </div>
+        </div>
+
+        <div class="section-heading compact">
+          <div><p class="eyebrow">CRITÉRIOS DE AVALIAÇÃO</p><h3>Como avaliar uma oportunidade</h3></div>
+        </div>
+
         <div class="criteria-grid">
           <article><b>25 pontos</b><span>Potencial visual</span><small>Dá para demonstrar sem mostrar rostos?</small></article>
           <article><b>20 pontos</b><span>Concorrência aparente</span><small>Há espaço para uma abordagem diferente?</small></article>
@@ -97,57 +199,144 @@
           <article><b>10 pontos</b><span>Sinal de procura</span><small>Indícios de interesse e crescimento.</small></article>
         </div>
       </section>
+
       <section id="page-results" class="page hidden">
-        <div class="section-heading"><div><p class="eyebrow">APRENDIZADO OPCIONAL</p><h3>Resultados das campanhas</h3><p class="muted">Registre números quando tiver. Não é obrigatório para usar o Radar.</p></div></div>
-        <div class="stats results-stats"><article class="stat-card"><span>Visualizações</span><strong id="totalViews">0</strong><small>Somatório informado</small></article><article class="stat-card"><span>Cliques</span><strong id="totalClicks">0</strong><small>Interesse no link</small></article><article class="stat-card"><span>Vendas</span><strong id="totalSales">0</strong><small>Conversões registradas</small></article><article class="stat-card"><span>Taxa de clique</span><strong id="clickRate">—</strong><small>Cliques ÷ visualizações</small></article></div>
-        <div class="results-layout"><form id="metricForm" class="metric-form"><h3>Registrar resultado</h3><label>Campanha<select name="campaign_id" id="metricCampaign" required><option value="">Selecione uma campanha</option></select></label><label>Data<input id="recordedAt" name="recorded_at" type="date" required></label><div class="form-row"><label>Visualizações<input name="views" type="number" min="0" placeholder="Opcional"></label><label>Cliques<input name="clicks" type="number" min="0" placeholder="Opcional"></label></div><label>Vendas<input name="sales" type="number" min="0" placeholder="Opcional"></label><label>Observações<textarea name="notes" rows="2" placeholder="Ex.: vídeo publicado no Reels"></textarea></label><button class="primary" type="submit">Salvar resultado</button></form><div class="learning-card"><p class="eyebrow">LEITURA DO RADAR</p><h3>O que estamos aprendendo</h3><p id="learningInsight">Ainda não há dados suficientes para aprender. Registre resultados quando quiser.</p><span class="confidence" id="confidenceLabel">Confiança inicial — poucos registros</span></div></div>
-        <div class="section-heading compact"><div><p class="eyebrow">HISTÓRICO</p><h3>Registros recentes</h3></div></div><div id="resultsList" class="metric-list"><p class="muted">Nenhum resultado registrado.</p></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">APRENDIZADO OPCIONAL</p>
+            <h3>Resultados das campanhas</h3>
+            <p class="muted">Registre números quando tiver. Não é obrigatório para usar o Radar.</p>
+          </div>
+        </div>
+
+        <div class="stats results-stats">
+          <article class="stat-card"><span>Visualizações</span><strong id="totalViews">0</strong><small>Somatório informado</small></article>
+          <article class="stat-card"><span>Cliques</span><strong id="totalClicks">0</strong><small>Interesse no link</small></article>
+          <article class="stat-card"><span>Vendas</span><strong id="totalSales">0</strong><small>Conversões registradas</small></article>
+          <article class="stat-card"><span>Taxa de clique</span><strong id="clickRate">—</strong><small>Cliques ÷ visualizações</small></article>
+        </div>
+
+        <div class="results-layout">
+          <form id="metricForm" class="metric-form">
+            <h3>Registrar resultado</h3>
+            <label>Campanha<select name="campaign_id" id="metricCampaign" required><option value="">Selecione uma campanha</option></select></label>
+            <label>Data<input id="recordedAt" name="recorded_at" type="date" required></label>
+            <div class="form-row">
+              <label>Visualizações<input name="views" type="number" min="0" placeholder="Opcional"></label>
+              <label>Cliques<input name="clicks" type="number" min="0" placeholder="Opcional"></label>
+            </div>
+            <label>Vendas<input name="sales" type="number" min="0" placeholder="Opcional"></label>
+            <label>Observações<textarea name="notes" rows="2" placeholder="Ex.: vídeo publicado no Reels"></textarea></label>
+            <button class="primary" type="submit">Salvar resultado</button>
+          </form>
+
+          <div class="learning-card">
+            <p class="eyebrow">LEITURA DO RADAR</p>
+            <h3>O que estamos aprendendo</h3>
+            <p id="learningInsight">Ainda não há dados suficientes para aprender. Registre resultados quando quiser.</p>
+            <span class="confidence" id="confidenceLabel">Confiança inicial — poucos registros</span>
+          </div>
+        </div>
+
+        <div class="section-heading compact">
+          <div><p class="eyebrow">HISTÓRICO</p><h3>Registros recentes</h3></div>
+        </div>
+        <div id="resultsList" class="metric-list"><p class="muted">Nenhum resultado registrado.</p></div>
       </section>
+
       <footer>Radar Afiliados IA <span>•</span> Ferramenta pessoal de organização e análise</footer>
     </main>
   </div>
 
-  <dialog id="productDialog"><form id="productForm" class="dialog-form">
-    <div class="dialog-head"><div><p class="eyebrow">CATÁLOGO PESSOAL</p><h3>Adicionar produto</h3></div><button class="icon-button" type="button" data-close="productDialog" aria-label="Fechar">×</button></div>
-    <label>Nome do produto<input name="name" required maxlength="140" placeholder="Ex.: Mini triturador portátil"></label>
-    <label>Link do produto<input name="product_url" type="url" placeholder="https://..."></label>
-    <label>Seu link de afiliado<input name="affiliate_url" type="url" placeholder="Cole seu link de afiliado"></label>
-    <div class="form-row"><label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label><label>Comissão (%)<input name="commission_percent" type="number" min="0" max="100" step="0.1"></label></div>
-    <label>Categoria<input name="category" placeholder="Ex.: Casa e cozinha"></label>
-    <label>Observações<textarea name="notes" rows="3" placeholder="Avaliações, diferencial, ideia de vídeo..."></textarea></label>
-    <button class="primary" type="submit">Salvar produto</button>
-  </form></dialog>
+  <dialog id="productDialog">
+    <form id="productForm" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">CATÁLOGO PESSOAL</p><h3>Adicionar produto</h3></div>
+        <button class="icon-button" type="button" data-close="productDialog" aria-label="Fechar">×</button>
+      </div>
+      <label>Nome do produto<input name="name" required maxlength="140" placeholder="Ex.: Mini triturador portátil"></label>
+      <label>Link do produto<input name="product_url" type="url" placeholder="https://..."></label>
+      <label>Seu link de afiliado<input name="affiliate_url" type="url" placeholder="Cole seu link de afiliado"></label>
+      <div class="form-row">
+        <label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label>
+        <label>Comissão (%)<input name="commission_percent" type="number" min="0" max="100" step="0.1"></label>
+      </div>
+      <label>Categoria<input name="category" placeholder="Ex.: Casa e cozinha"></label>
+      <label>Observações<textarea name="notes" rows="3" placeholder="Avaliações, diferencial, ideia de vídeo..."></textarea></label>
+      <button class="primary" type="submit">Salvar produto</button>
+    </form>
+  </dialog>
 
-  <dialog id="campaignDialog"><form id="campaignForm" class="dialog-form">
-    <div class="dialog-head"><div><p class="eyebrow">ESTÚDIO DE CAMPANHAS</p><h3>Nova campanha</h3></div><button class="icon-button" type="button" data-close="campaignDialog" aria-label="Fechar">×</button></div>
-    <label>Nome da campanha<input name="title" required maxlength="160" placeholder="Ex.: Demonstração do organizador"></label>
-    <label>Produto relacionado<select name="product_id" id="campaignProduct"><option value="">Sem produto vinculado</option></select></label>
-    <label>Gancho inicial<textarea name="hook" rows="2" placeholder="Ex.: Olha como isso resolve um problema comum..."></textarea></label>
-    <label>Estilo do vídeo<select name="style"><option>Demonstração com mãos</option><option>Unboxing sem rosto</option><option>Antes e depois</option><option>Detalhes em close</option><option>Comercial premium</option></select></label>
-    <label>Texto / legenda<textarea name="caption" rows="3" placeholder="Escreva ou cole a legenda da publicação"></textarea></label>
-    <button class="primary" type="submit">Salvar campanha</button>
-  </form></dialog>
-  <dialog id="studioDialog"><div class="dialog-form studio-form"><div class="dialog-head"><div><p class="eyebrow">DIRETOR CRIATIVO · ESTÚDIO DE CRIAÇÃO</p><h3>Uma campanha pensada para este produto</h3></div><button class="icon-button" type="button" data-close="studioDialog" aria-label="Fechar">×</button></div>
-    <div class="studio-input-grid">
-      <label>Produto salvo<select id="studioProduct"><option value="">Sem produto vinculado</option></select></label>
-      <label>Ou digite o nome do produto<input id="freeProductName" maxlength="140" placeholder="Ex.: Mini seladora portátil"></label>
-      <label class="wide">O que ele tem de especial? <span class="muted">(opcional, ajuda a evitar afirmações inventadas)</span><textarea id="studioDetail" rows="2" maxlength="500" placeholder="Ex.: fecha embalagens abertas; funciona com pilhas; acompanha suporte..."></textarea></label>
-      <label>Estratégia de marketing<select id="studioStrategy"><option value="auto">Recomendação do Diretor Criativo</option><option value="persuasive">Persuasivo</option><option value="curiosity">Curiosidade</option><option value="demo">Demonstração</option><option value="desire">Desejo / aspiracional</option><option value="offer">Oferta / oportunidade</option><option value="creative">Criativo / inesperado</option><option value="premium">Premium / sofisticado</option></select></label>
-      <label>Objetivo principal<select id="studioGoal"><option value="clicks">Gerar cliques</option><option value="sales">Gerar vendas</option><option value="retention">Prender atenção</option><option value="trust">Construir confiança</option></select></label>
-      <label>Tom da comunicação<select id="studioTone"><option value="balanced">Equilibrado e natural</option><option value="direct">Direto e persuasivo</option><option value="emotional">Emocional e aspiracional</option><option value="playful">Leve e divertido</option><option value="premium">Elegante e sofisticado</option></select></label>
-      <label>Plataforma<select id="studioPlatform"><option value="TikTok">TikTok</option><option value="Instagram Reels">Instagram Reels</option><option value="YouTube Shorts">YouTube Shorts</option><option value="TikTok + Reels + Shorts">Todas (vertical)</option></select></label>
-      <label>Formato visual<select id="studioAngle"><option value="hands">Demonstração com mãos</option><option value="unboxing">Unboxing sem rosto</option><option value="premium">Comercial premium</option><option value="macro">Detalhes em close</option><option value="before">Antes e depois (se comprovável)</option></select></label>
-      <label>Intensidade persuasiva <output id="persuasionValue">3/5</output><input id="studioIntensity" type="range" min="1" max="5" value="3"></label>
-      <label class="wide">Foto real do produto <span class="muted">(recomendado para preservar a aparência)</span><input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp"><span class="tiny muted">Até 4 MB. Se enviar uma foto, a IA usará como referência visual. Sem foto, criará uma peça conceitual, não uma reprodução fiel.</span></label>
+  <dialog id="campaignDialog">
+    <form id="campaignForm" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">ESTÚDIO DE CAMPANHAS</p><h3>Nova campanha</h3></div>
+        <button class="icon-button" type="button" data-close="campaignDialog" aria-label="Fechar">×</button>
+      </div>
+      <label>Nome da campanha<input name="title" required maxlength="160" placeholder="Ex.: Demonstração do organizador"></label>
+      <label>Produto relacionado<select name="product_id" id="campaignProduct"><option value="">Sem produto vinculado</option></select></label>
+      <label>Gancho inicial<textarea name="hook" rows="2" placeholder="Ex.: Olha como isso resolve um problema comum..."></textarea></label>
+      <label>Estilo do vídeo<select name="style"><option>Demonstração com mãos</option><option>Unboxing sem rosto</option><option>Antes e depois</option><option>Detalhes em close</option><option>Comercial premium</option></select></label>
+      <label>Texto / legenda<textarea name="caption" rows="3" placeholder="Escreva ou cole a legenda da publicação"></textarea></label>
+      <button class="primary" type="submit">Salvar campanha</button>
+    </form>
+  </dialog>
+
+  <dialog id="studioDialog">
+    <div class="dialog-form studio-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">DIRETOR CRIATIVO · ESTÚDIO DE CRIAÇÃO</p><h3>Uma campanha pensada para este produto</h3></div>
+        <button class="icon-button" type="button" data-close="studioDialog" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="studio-input-grid">
+        <label>Produto salvo<select id="studioProduct"><option value="">Sem produto vinculado</option></select></label>
+        <label>Ou digite o nome do produto<input id="freeProductName" maxlength="140" placeholder="Ex.: Mini seladora portátil"></label>
+        <label class="wide">O que ele tem de especial? <span class="muted">(opcional, ajuda a evitar afirmações inventadas)</span><textarea id="studioDetail" rows="2" maxlength="500" placeholder="Ex.: fecha embalagens abertas; funciona com pilhas; acompanha suporte..."></textarea></label>
+        <label>Estratégia de marketing<select id="studioStrategy"><option value="auto">Recomendação do Diretor Criativo</option><option value="persuasive">Persuasivo</option><option value="curiosity">Curiosidade</option><option value="demo">Demonstração</option><option value="desire">Desejo / aspiracional</option><option value="offer">Oferta / oportunidade</option><option value="creative">Criativo / inesperado</option><option value="premium">Premium / sofisticado</option></select></label>
+        <label>Objetivo principal<select id="studioGoal"><option value="clicks">Gerar cliques</option><option value="sales">Gerar vendas</option><option value="retention">Prender atenção</option><option value="trust">Construir confiança</option></select></label>
+        <label>Tom da comunicação<select id="studioTone"><option value="balanced">Equilibrado e natural</option><option value="direct">Direto e persuasivo</option><option value="emotional">Emocional e aspiracional</option><option value="playful">Leve e divertido</option><option value="premium">Elegante e sofisticado</option></select></label>
+        <label>Plataforma<select id="studioPlatform"><option value="TikTok">TikTok</option><option value="Instagram Reels">Instagram Reels</option><option value="YouTube Shorts">YouTube Shorts</option><option value="TikTok + Reels + Shorts">Todas (vertical)</option></select></label>
+        <label>Formato visual<select id="studioAngle"><option value="hands">Demonstração com mãos</option><option value="unboxing">Unboxing sem rosto</option><option value="premium">Comercial premium</option><option value="macro">Detalhes em close</option><option value="before">Antes e depois (se comprovável)</option></select></label>
+        <label>Intensidade persuasiva <output id="persuasionValue">3/5</output><input id="studioIntensity" type="range" min="1" max="5" value="3"></label>
+        <label class="wide">Foto real do produto <span class="muted">(recomendado para preservar a aparência)</span><input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp"><span class="tiny muted">Até 4 MB. Se enviar uma foto, a IA usará como referência visual. Sem foto, criará uma peça conceitual, não uma reprodução fiel.</span></label>
+      </div>
+
+      <div class="studio-toolbar">
+        <button id="regenerateStudio" class="secondary" type="button">Nova ideia rápida</button>
+        <button id="generateContentAI" class="primary" type="button">✦ Criar campanha com IA</button>
+        <button id="generateImageBtn" class="primary" type="button">Gerar imagem publicitária</button>
+      </div>
+
+      <div id="studioPreview" class="studio-preview"></div>
+
+      <div id="imageResult" class="image-result hidden">
+        <div class="image-result-head"><b>Imagem da campanha</b><span id="imageStatus" class="muted">Pronta para gerar</span></div>
+        <img id="generatedCampaignImage" alt="Imagem publicitária gerada para a campanha">
+        <div class="studio-actions"><button id="downloadGeneratedImage" class="secondary" type="button">Baixar imagem</button></div>
+      </div>
+
+      <div class="studio-actions">
+        <button id="copyStudio" class="secondary" type="button">Copiar campanha</button>
+        <button id="downloadStudio" class="secondary" type="button">Baixar roteiro TXT</button>
+        <button id="saveStudio" class="primary" type="button">Salvar campanha</button>
+      </div>
+      <p class="tiny muted">O Diretor Criativo recomenda estratégias com base nas informações disponíveis. A imagem gerada deve ser conferida antes da publicação; envie uma foto real do produto para aumentar a fidelidade.</p>
     </div>
-    <div class="studio-toolbar"><button id="regenerateStudio" class="secondary" type="button">Nova ideia rápida</button><button id="generateContentAI" class="primary" type="button">✦ Criar campanha com IA</button><button id="generateImageBtn" class="primary" type="button">Gerar imagem publicitária</button></div>
-    <div id="studioPreview" class="studio-preview"></div>
-    <div id="imageResult" class="image-result hidden"><div class="image-result-head"><b>Imagem da campanha</b><span id="imageStatus" class="muted">Pronta para gerar</span></div><img id="generatedCampaignImage" alt="Imagem publicitária gerada para a campanha"><div class="studio-actions"><button id="downloadGeneratedImage" class="secondary" type="button">Baixar imagem</button></div></div>
-    <div class="studio-actions"><button id="copyStudio" class="secondary" type="button">Copiar campanha</button><button id="downloadStudio" class="secondary" type="button">Baixar roteiro TXT</button><button id="saveStudio" class="primary" type="button">Salvar campanha</button></div>
-    <p class="tiny muted">O Diretor Criativo recomenda estratégias com base nas informações disponíveis. A imagem gerada deve ser conferida antes da publicação; envie uma foto real do produto para aumentar a fidelidade.</p>
-  </div></dialog>
-  <dialog id="savedCampaignDialog"><div class="dialog-form"><div class="dialog-head"><h3>Material da campanha</h3><button class="icon-button" type="button" data-close="savedCampaignDialog">×</button></div><div id="savedCampaignContent"></div></div></dialog>
+  </dialog>
+
+  <dialog id="savedCampaignDialog">
+    <div class="dialog-form">
+      <div class="dialog-head">
+        <h3>Material da campanha</h3>
+        <button class="icon-button" type="button" data-close="savedCampaignDialog">×</button>
+      </div>
+      <div id="savedCampaignContent"></div>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script src="./app.js"></script>
