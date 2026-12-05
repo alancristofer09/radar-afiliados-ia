@@ -2,11 +2,6 @@
   margin-top: 24px;
 }
 
-.radar-discovery > button {
-  min-width: 230px;
-  max-width: 100%;
-}
-
 .radar-results {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -15,13 +10,12 @@
 }
 
 .radar-result-card {
-  min-width: 0;
   box-sizing: border-box;
+  min-width: 0;
   padding: 20px;
   border: 1px solid var(--border, #263449);
   border-radius: 14px;
   background: var(--card, #172337);
-  overflow-wrap: anywhere;
 }
 
 .radar-result-top,
@@ -39,6 +33,7 @@
 
 .radar-result-card p {
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .radar-detail {
@@ -80,12 +75,7 @@
   .radar-result-actions a,
   .radar-result-actions button {
     width: 100%;
-    min-width: 0;
     box-sizing: border-box;
     text-align: center;
-  }
-
-  .radar-discovery > button {
-    width: 100%;
   }
 }
