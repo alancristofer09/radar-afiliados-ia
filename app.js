@@ -585,110 +585,91 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
     if(error){toast(error.message);return;}
     if(data){
       $('#radarCategory').value=data.category||'Todas';
-      $('#maxPrice').value=data.max_price??'';
-      $('#commission').value=data.commission_percent??'';
-      $('#frequency').value=data.frequency||'daily';
+      
+      
+      
     }
   }
 
-  // NOVO: validação do endereço de pesquisa da Shopee.
-  function validShopeeUrl(value) {
+  function validRadarUrl(value, allowedHosts) {
     try {
       const url=new URL(value);
-      if(url.protocol==='https:'&&(url.hostname==='shopee.com.br'||url.hostname.endsWith('.shopee.com.br')))return url.href;
+      if(url.protocol==='https:'&&allowedHosts.some(host=>url.hostname===host||url.hostname.endsWith('.'+host)))return url.href;
     } catch (_) {}
     return '';
   }
 
-  // NOVO: exibe as oportunidades encontradas pelo Radar.
   function renderRadarRecommendations() {
     const el=$('#radarResults');
     if(!el)return;
-
     if(!radarRecommendations.length) {
-      el.innerHTML='<p class="muted">Nenhuma oportunidade encontrada ainda.</p>';
+      el.innerHTML='<p class="muted">Nenhuma oportunidade encontrada. Tente outra categoria.</p>';
       return;
     }
-
     el.innerHTML=radarRecommendations.map((r,index)=>{
-      const searchUrl=validShopeeUrl(r.search_url);
-
+      const shopee=validRadarUrl(r.shopee_url,['shopee.com.br']);
+      const mercadoLivre=validRadarUrl(r.mercadolivre_url,['mercadolivre.com.br']);
+      const instagram=validRadarUrl(r.instagram_url,['instagram.com']);
+      const trends=validRadarUrl(r.trend_url,['trends.google.com']);
       return `
         <article class="radar-result-card">
           <div class="radar-result-top">
             <span class="tag">${safe(r.category||'Geral')}</span>
-            <span class="confidence">${safe(r.confidence||'Inicial')} confiança</span>
+            <span class="potential-score">${Number(r.content_score)||'—'} <small>/ 100 · potencial de conteúdo</small></span>
           </div>
-
           <h3>${safe(r.product_name)}</h3>
-          <p><b>Tendência:</b> ${safe(r.trend_query||'Não informada')}</p>
-          <p>${safe(r.rationale||'Oportunidade identificada para avaliação.')}</p>
-
+          <p>${safe(r.rationale||'Ideia para investigar antes de escolher o anúncio.')}</p>
           <div class="radar-detail">
-            <p><b>Sinal de procura:</b> ${safe(r.demand_signal||'Sinal não informado')}</p>
-            <p><b>Ideia de vídeo:</b> ${safe(r.visual_angle||'Demonstração visual do produto')}</p>
-            <p><b>Pesquisar por:</b> ${safe(r.search_phrase||r.product_name)}</p>
-            <p class="tiny muted">Fonte: ${safe(r.source||'Google Trends Brasil')}</p>
+            <p><b>Por que pode chamar atenção:</b> ${safe(r.click_angle||'Demonstração visual e curiosidade.')}</p>
+            <p><b>Ideia de vídeo:</b> ${safe(r.visual_angle||'Demonstração prática sem mostrar o rosto.')}</p>
+            <p><b>Sinal observado:</b> ${safe(r.demand_signal||'Hipótese editorial; precisa ser validada nas fontes.')}</p>
+            <p class="tiny muted">Confiança: ${safe(r.confidence||'baixa')} · ${safe(r.source||'Radar editorial')}</p>
           </div>
-
+          <div class="radar-source-links">
+            ${instagram?`<a href="${safe(instagram)}" target="_blank" rel="noopener noreferrer">Ver no Instagram ↗</a>`:''}
+            ${shopee?`<a href="${safe(shopee)}" target="_blank" rel="noopener noreferrer">Buscar na Shopee ↗</a>`:''}
+            ${mercadoLivre?`<a href="${safe(mercadoLivre)}" target="_blank" rel="noopener noreferrer">Buscar no Mercado Livre ↗</a>`:''}
+            ${trends?`<a href="${safe(trends)}" target="_blank" rel="noopener noreferrer">Ver interesse no Trends ↗</a>`:''}
+          </div>
           <div class="radar-result-actions">
-            ${searchUrl?`<a class="secondary" href="${safe(searchUrl)}" target="_blank" rel="noopener noreferrer">Pesquisar na Shopee ↗</a>`:''}
-            <button class="primary" type="button" data-radar-create="${index}">
-              Criar vídeo com IA
-            </button>
+            <button class="primary" type="button" data-radar-create="${index}">Criar vídeo com IA</button>
           </div>
         </article>
       `;
     }).join('');
-
     el.querySelectorAll('[data-radar-create]').forEach(button=>{
       button.addEventListener('click',()=>{
         const item=radarRecommendations[Number(button.dataset.radarCreate)];
         if(!item)return;
-
         openStudio();
         $('#freeProductName').value=item.product_name||'';
         $('#studioDetail').value='';
         generateStudio();
-
         toast('Produto enviado ao Estúdio de criação!');
       });
     });
   }
 
-  // NOVO: consulta a Edge Function de descoberta de oportunidades.
   async function discoverOpportunities() {
     const button=$('#runRadarBtn');
     const status=$('#radarStatus');
     const results=$('#radarResults');
-
     if(!client||!currentUser) {
       toast('Entre na sua conta para usar o Radar.');
       return;
     }
-
     if(!button||!status||!results) {
       toast('A área do Radar não foi encontrada no HTML.');
       return;
     }
-
     button.disabled=true;
-    button.textContent='Analisando tendências...';
-    status.textContent='Consultando tendências do Brasil e analisando oportunidades...';
+    button.textContent='Analisando oportunidades...';
+    status.textContent='Cruzando ideias de produtos com sinais públicos e preparando pesquisas nas plataformas...';
     results.innerHTML='';
-
     try {
-      const {data,error}=await client.functions.invoke(
-        'discover-product-opportunities',
-        {
-          body:{
-            category:$('#radarCategory').value,
-            max_price:$('#maxPrice').value?Number($('#maxPrice').value):null,
-            commission_percent:$('#commission').value?Number($('#commission').value):null
-          }
-        }
-      );
-
+      const {data,error}=await client.functions.invoke('discover-product-opportunities',{
+        body:{category:$('#radarCategory').value}
+      });
       if(error) {
         let message=error.message||'Erro ao consultar o Radar.';
         try {
@@ -698,31 +679,19 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         } catch (_) {}
         throw new Error(message);
       }
-
       if(data?.error)throw new Error(data.error);
-
       radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];
-
+      renderRadarRecommendations();
       if(!radarRecommendations.length) {
-        status.textContent=data?.message||'Nenhuma oportunidade encontrada. Tente novamente mais tarde.';
-        renderRadarRecommendations();
+        status.textContent=data?.message||'Nenhuma oportunidade encontrada. Tente novamente.';
         return;
       }
-
-      renderRadarRecommendations();
-
-      status.textContent=
-        `${radarRecommendations.length} oportunidades encontradas. `+
-        `${data.trends_checked||0} tendências analisadas. `+
-        `Fonte: ${data.source||'Google Trends Brasil'}.`;
-
+      status.textContent=`${radarRecommendations.length} ideias organizadas. Pontuação editorial de conteúdo; valide interesse, anúncio, preço e comissão nas fontes antes de publicar.`;
       toast('Radar atualizado!');
-
     } catch(err) {
       console.error('Erro no Radar:',err);
       status.textContent='Não foi possível concluir a análise.';
       toast(err.message||'Erro ao consultar oportunidades.');
-
     } finally {
       button.disabled=false;
       button.textContent='⌁ Encontrar oportunidades';
@@ -732,10 +701,12 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
   // NOVO: conecta o botão de busca à função do Radar.
   $('#runRadarBtn')?.addEventListener('click',discoverOpportunities);
 
-  $('#saveRadarBtn').addEventListener('click',async()=>{
-    const s={user_id:currentUser.id,category:$('#radarCategory').value,max_price:$('#maxPrice').value?Number($('#maxPrice').value):null,commission_percent:$('#commission').value?Number($('#commission').value):null,frequency:$('#frequency').value};
-    const {error}=await client.from('radar_settings').upsert(s,{onConflict:'user_id'});
-    toast(error?`Erro: ${error.message}`:'Preferências salvas!');
+  $('#saveRadarBtn')?.addEventListener('click',async()=>{
+    const {error}=await client.from('radar_settings').upsert(
+      {user_id:currentUser.id,category:$('#radarCategory').value},
+      {onConflict:'user_id'}
+    );
+    toast(error?`Erro: ${error.message}`:'Categoria salva!');
   });
 
   $('#authForm').addEventListener('submit',async e=>{
