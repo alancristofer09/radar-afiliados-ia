@@ -603,33 +603,30 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
     const el=$('#radarResults');
     if(!el)return;
     if(!radarRecommendations.length) {
-      el.innerHTML='<p class="muted">Nenhuma oportunidade encontrada. Tente outra categoria.</p>';
+      el.innerHTML='<p class="muted">Nenhum anúncio pôde ser confirmado nesta busca. Tente novamente ou escolha outra categoria.</p>';
       return;
     }
     el.innerHTML=radarRecommendations.map((r,index)=>{
-      const shopee=validRadarUrl(r.shopee_url,['shopee.com.br']);
-      const mercadoLivre=validRadarUrl(r.mercadolivre_url,['mercadolivre.com.br']);
-      const instagram=validRadarUrl(r.instagram_url,['instagram.com']);
-      const trends=validRadarUrl(r.trend_url,['trends.google.com']);
+      const productUrl=validRadarUrl(r.product_url,['shopee.com.br','mercadolivre.com.br']);
+      const imageUrl=validRadarUrl(r.image_url,['shopee.com.br','shopee.sg','alicdn.com','mlstatic.com','mercadolivre.com.br']);
+      const price=r.price!=null?money(r.price):'Preço não identificado';
+      const rating=r.rating!=null?' · Nota '+Number(r.rating).toFixed(1)+'/5':'';
       return `
         <article class="radar-result-card">
+          ${imageUrl?`<img class="radar-product-image" src="${safe(imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
           <div class="radar-result-top">
-            <span class="tag">${safe(r.category||'Geral')}</span>
-            <span class="potential-score">${Number(r.content_score)||'—'} <small>/ 100 · potencial de conteúdo</small></span>
+            <span class="tag">${safe(r.source||'Anúncio público')}</span>
+            <span class="potential-score">${Number(r.click_score)||'—'} <small>/ 100 · potencial de clique</small></span>
           </div>
-          <h3>${safe(r.product_name)}</h3>
-          <p>${safe(r.rationale||'Ideia para investigar antes de escolher o anúncio.')}</p>
+          <h3>${safe(r.product_name||'Produto sem título')}</h3>
+          <p class="radar-price">${safe(price)}<span>${safe(rating)}</span></p>
           <div class="radar-detail">
-            <p><b>Por que pode chamar atenção:</b> ${safe(r.click_angle||'Demonstração visual e curiosidade.')}</p>
-            <p><b>Ideia de vídeo:</b> ${safe(r.visual_angle||'Demonstração prática sem mostrar o rosto.')}</p>
-            <p><b>Sinal observado:</b> ${safe(r.demand_signal||'Hipótese editorial; precisa ser validada nas fontes.')}</p>
-            <p class="tiny muted">Confiança: ${safe(r.confidence||'baixa')} · ${safe(r.source||'Radar editorial')}</p>
+            <p><b>Por que pode chamar atenção:</b> ${safe(r.click_angle||'Potencial visual a validar.')}</p>
+            <p><b>Ideia de vídeo:</b> ${safe(r.video_idea||'Mostrar o produto em uso e destacar um benefício verificável.')}</p>
+            <p class="tiny muted">Confiança dos dados: ${safe(r.confidence||'baixa')} · Pontuação editorial, não previsão de cliques ou vendas.</p>
           </div>
           <div class="radar-source-links">
-            ${instagram?`<a href="${safe(instagram)}" target="_blank" rel="noopener noreferrer">Ver no Instagram ↗</a>`:''}
-            ${shopee?`<a href="${safe(shopee)}" target="_blank" rel="noopener noreferrer">Buscar na Shopee ↗</a>`:''}
-            ${mercadoLivre?`<a href="${safe(mercadoLivre)}" target="_blank" rel="noopener noreferrer">Buscar no Mercado Livre ↗</a>`:''}
-            ${trends?`<a href="${safe(trends)}" target="_blank" rel="noopener noreferrer">Ver interesse no Trends ↗</a>`:''}
+            ${productUrl?`<a href="${safe(productUrl)}" target="_blank" rel="noopener noreferrer">Abrir anúncio ↗</a>`:'<span class="muted">Link direto não confirmado</span>'}
           </div>
           <div class="radar-result-actions">
             <button class="primary" type="button" data-radar-create="${index}">Criar vídeo com IA</button>
@@ -643,7 +640,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         if(!item)return;
         openStudio();
         $('#freeProductName').value=item.product_name||'';
-        $('#studioDetail').value='';
+        $('#studioDetail').value=item.price!=null?'Preço observado: '+money(item.price)+'. Confira o valor atual no anúncio.':'';
         generateStudio();
         toast('Produto enviado ao Estúdio de criação!');
       });
@@ -686,7 +683,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
         status.textContent=data?.message||'Nenhuma oportunidade encontrada. Tente novamente.';
         return;
       }
-      status.textContent=`${radarRecommendations.length} ideias organizadas. Pontuação editorial de conteúdo; valide interesse, anúncio, preço e comissão nas fontes antes de publicar.`;
+      status.textContent=`${radarRecommendations.length} anúncios encontrados. Confira preço, avaliação e disponibilidade diretamente na página do produto.`;
       toast('Radar atualizado!');
     } catch(err) {
       console.error('Erro no Radar:',err);
