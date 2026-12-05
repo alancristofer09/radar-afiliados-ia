@@ -111,7 +111,7 @@
           <div>
             <p class="eyebrow">CONTEÚDO E DIVULGAÇÃO</p>
             <h3>Estúdio de criação</h3>
-            <p class="muted">Envie uma foto e receba imagem, dois vídeos e textos prontos para publicar.</p>
+            <p class="muted">Envie uma foto ou informe um produto pelo link para receber dois roteiros e textos prontos para publicar.</p>
           </div>
           <button class="primary" id="addCampaignBtn">+ Criar campanha</button>
         </div>
@@ -156,6 +156,16 @@
               <option>Outras</option>
             </select>
           </label>
+        </div>
+
+        <div class="radar-link-analyzer">
+          <label for="shopeeProductUrl">Ou cole o link de um produto da Shopee</label>
+          <div class="radar-link-row">
+            <input id="shopeeProductUrl" type="url" placeholder="https://shopee.com.br/...">
+            <button id="analyzeShopeeLinkBtn" class="secondary" type="button">Analisar anúncio</button>
+          </div>
+          <p class="tiny muted">Tentamos ler os dados públicos do anúncio e os sinais disponíveis nas avaliações. Não precisa enviar vários prints.</p>
+          <div id="shopeeLinkResult" class="shopee-link-result" aria-live="polite"></div>
         </div>
 
         <div class="radar-controls">
@@ -267,7 +277,7 @@
 
       <div class="studio-input-grid shopee-studio-grid">
         <label class="wide upload-product-photo">📸 Envie uma foto ou print do produto
-          <input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp" required>
+          <input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp">
           <span class="tiny muted">Só isso já basta. A IA analisa a imagem, identifica o produto e prepara o conteúdo. Até 4 MB.</span>
         </label>
         <label class="wide">Estilo (opcional)
