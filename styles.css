@@ -192,3 +192,6 @@
 .shopee-output{padding:15px;margin:14px 0;background:#0d1927;border-radius:12px}
 .shopee-output h4{margin:0 0 8px;color:var(--lime)}
 @media(max-width:700px){.shopee-studio-grid{grid-template-columns:1fr}}
+
+/* Modo Shopee: manter a tela enxuta e automatizar a imagem */
+.ai-provider-row,.studio-toolbar #regenerateStudio,.studio-toolbar #generateImageBtn{display:none!important}
