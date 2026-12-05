@@ -318,22 +318,43 @@
     const candidates=[cleaned];
     if(first>=0&&last>first&&cleaned.slice(first,last+1)!==cleaned)candidates.push(cleaned.slice(first,last+1));
     for(const candidate of candidates){try{data=JSON.parse(candidate);break;}catch(error){parseError=error;}}
-    if(!data){const detail=raw.length>600?'A resposta parece ter sido cortada.':(parseError?.message||'JSON inválido.');throw new Error('Ollama não conseguiu completar o JSON. '+detail+' Tente novamente.');}
+    if(!data){const detail=raw.length>600?'A resposta parece ter sido cortada.':(parseError?.message||'JSON inválido.');throw new Error('O modelo respondeu, mas o JSON veio incompleto. '+detail+' Tente novamente.');}
     const cleanText=v=>String(v??'').trim();
+    const pick=(...values)=>values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
+    const firstVideo=data.video1||data.video_1||data.video||{};
+    const secondVideo=data.video2||data.video_2||data.video_2_content||{};
+    data.opening_text=pick(data.opening_text,data.opening_text_1,data.texto_abertura,data.abertura,firstVideo.opening_text,firstVideo.abertura);
+    data.hook=pick(data.hook,data.gancho,firstVideo.hook,firstVideo.gancho);
+    data.script=pick(data.script,data.narration,data.narracao,data.roteiro,firstVideo.script,firstVideo.narracao);
+    data.scenes=pick(data.scenes,data.cenas,data.scene_list,firstVideo.scenes,firstVideo.cenas)||[];
+    data.cta=pick(data.cta,data.chamada_acao,firstVideo.cta);
+    data.video_prompt=pick(data.video_prompt,data.prompt_video,data.prompt_create_youtube,firstVideo.video_prompt,firstVideo.prompt);
+    data.opening_text_2=pick(data.opening_text_2,data.opening_text2,data.texto_abertura_2,data.abertura_2,secondVideo.opening_text,secondVideo.abertura);
+    data.hook_2=pick(data.hook_2,data.hook2,data.gancho_2,secondVideo.hook,secondVideo.gancho);
+    data.script_2=pick(data.script_2,data.script2,data.narration_2,data.narracao_2,data.roteiro_2,secondVideo.script,secondVideo.narracao);
+    data.scenes_2=pick(data.scenes_2,data.cenas_2,data.scene_list_2,secondVideo.scenes,secondVideo.cenas)||[];
+    data.cta_2=pick(data.cta_2,data.cta2,data.chamada_acao_2,secondVideo.cta);
+    data.video_prompt_2=pick(data.video_prompt_2,data.prompt_video_2,data.prompt_create_youtube_2,secondVideo.video_prompt,secondVideo.prompt);
     const normalizeScenes=value=>{
       if(!Array.isArray(value))return [];
       return value.map((scene,index)=>{
         if(typeof scene==='string')return {time:String(index+1),visual:scene.trim(),on_screen_text:''};
         if(Array.isArray(scene))return {time:cleanText(scene[0]||index+1),visual:cleanText(scene[1]),on_screen_text:cleanText(scene[2])};
-        if(scene&&typeof scene==='object')return {time:cleanText(scene.time||scene.duration||index+1),visual:cleanText(scene.visual||scene.action||scene.description||scene.shot),on_screen_text:cleanText(scene.on_screen_text||scene.text||scene.overlay)};
+        if(scene&&typeof scene==='object')return {time:cleanText(scene.time||scene.duration||scene.tempo||index+1),visual:cleanText(scene.visual||scene.action||scene.description||scene.shot||scene.visualizacao),on_screen_text:cleanText(scene.on_screen_text||scene.text||scene.overlay||scene.texto)};
         return {time:String(index+1),visual:'',on_screen_text:''};
       }).filter(scene=>scene.visual);
     };
-    data.scenes=normalizeScenes(data.scenes);
-    data.scenes_2=normalizeScenes(data.scenes_2);
+    data.scenes=normalizeScenes(data.scenes);data.scenes_2=normalizeScenes(data.scenes_2);
     for(const key of ['opening_text','hook','script','cta','video_prompt','opening_text_2','hook_2','script_2','cta_2','video_prompt_2','caption'])data[key]=cleanText(data[key]);
-    if(!data.opening_text||!data.hook||!data.script||!data.cta||!data.video_prompt||!data.caption||data.scenes.length<5)throw new Error('Pacote incompleto: o primeiro vídeo precisa de abertura na tela, gancho, narração, prompt Create YouTube, CTA e pelo menos 5 cenas.');
-    if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.cta_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O segundo vídeo precisa de abertura, narração, prompt Create YouTube, CTA e pelo menos 5 cenas.');
+    if(!data.opening_text&&data.hook)data.opening_text=data.hook;
+    if(!data.opening_text_2&&data.hook_2)data.opening_text_2=data.hook_2;
+    if(!data.cta)data.cta='Confira os detalhes e o preço no link.';
+    if(!data.cta_2)data.cta_2='Veja os detalhes e confira o preço no link.';
+    if(!data.video_prompt&&data.scenes.length)data.video_prompt='Crie um vídeo vertical 9:16, com cortes dinâmicos e aparência realista. Siga esta sequência visual sem inventar características do produto: '+data.scenes.map(x=>x.visual).join('; ')+'. Use a narração separadamente: '+data.script;
+    if(!data.video_prompt_2&&data.scenes_2.length)data.video_prompt_2='Crie um vídeo vertical 9:16, com cortes dinâmicos e aparência realista. Siga esta sequência visual sem inventar características do produto: '+data.scenes_2.map(x=>x.visual).join('; ')+'. Use a narração separadamente: '+data.script_2;
+    if(!data.caption)data.caption=data.script;
+    if(!data.opening_text||!data.hook||!data.script||!data.video_prompt||data.scenes.length<5)throw new Error('O modelo respondeu, mas faltaram campos no primeiro vídeo (cenas: '+data.scenes.length+'/5). Gere novamente.');
+    if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O modelo respondeu, mas faltaram campos no segundo vídeo (cenas: '+data.scenes_2.length+'/5). Gere novamente.');
     const norm=v=>cleanText(v).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     if(norm(data.hook)===norm(data.hook_2)||norm(data.script)===norm(data.script_2))throw new Error('Os dois vídeos ficaram repetidos. Tente gerar novamente para obter abordagens diferentes.');
     const generic=/^(descubra como|aproveite|conheça|transforme sua cozinha)/i;
@@ -342,7 +363,6 @@
     data.hashtags=[...new Set(parts.map(t=>'#'+t.replace(/^#+/,'')))].join(' ');
     return data;
   }
-
   async function callOllamaCampaign(payload) {
     const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
     const model=cfg.OLLAMA_MODEL||'meu-assistente';
@@ -355,7 +375,7 @@
         format:'json',
         stream:false,
         keep_alive:'2m',
-        options:{temperature:0.45,num_ctx:4096,num_predict:1400}
+        options:{temperature:0.4,num_ctx:4096,num_predict:2200}
       })
     });
     return parseOllamaCampaignResponse(result);
@@ -377,7 +397,7 @@
         format:'json',
         stream:false,
         keep_alive:'2m',
-        options:{temperature:0.35,num_ctx:4096,num_predict:2100}
+        options:{temperature:0.3,num_ctx:4096,num_predict:2600}
       })
     });
     return parseOllamaCampaignResponse(result);
