@@ -362,12 +362,24 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
   async function callOnlineCampaign(payload) {
     const {data:{session}}=await client.auth.getSession();
     if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente para usar a IA online.');
-    const response=await fetch(`${cfg.SUPABASE_URL}/functions/v1/generate-campaign-content`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':cfg.SUPABASE_ANON_KEY},
-      body:JSON.stringify(payload)
-    });
-    const result=await response.json();
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),60000);
+    let response,result;
+    try {
+      response=await fetch(`${cfg.SUPABASE_URL}/functions/v1/generate-campaign-content`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`,'apikey':cfg.SUPABASE_ANON_KEY},
+        body:JSON.stringify(payload),
+        signal:controller.signal
+      });
+      result=await response.json();
+    } catch(error) {
+      if(error.name==='AbortError')throw new Error('A IA online de reserva demorou mais de 60 segundos. Tente novamente ou selecione o modo local.');
+      if(error instanceof TypeError)throw new Error('Não foi possível conectar à IA online. Confira sua internet e tente novamente.');
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
     if(!response.ok)throw new Error(result.error||`Falha na IA online (${response.status}).`);
     if(!result.campaign)throw new Error('A IA online não retornou uma campanha completa.');
     return result.campaign;
@@ -378,6 +390,8 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     if(button.disabled)return;
     button.disabled=true;
     button.textContent='Diretor Criativo trabalhando…';
+    const photoStatus=()=>$('#studioPhotoPreview p');
+    if(photoStatus())photoStatus().textContent='Preparando a foto para análise…';
     const mode=$('#aiProvider')?.value||'auto';
     const p=selectedProduct();
     const photoFile=$('#studioReferenceImage').files?.[0];
@@ -416,9 +430,11 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
       activeCampaign={...d,title:`${finalName} — Shopee Video`,style:format,product_id:p?.id||null,platform:'Shopee Video',goal:'clicks',tone:payload.tone,intensity:payload.intensity,id:previous.id,image_path:previous.image_path};
       ['copyStudio','downloadStudio','saveStudio'].forEach(id=>$('#'+id).disabled=false);
       renderStudioPreview(activeCampaign);
+      if(photoStatus())photoStatus().textContent='Análise concluída. Foto pronta.';
       $('#imageResult').classList.add('hidden');
       toast(`Pacote criado com ${provider}! A imagem promocional é opcional e pode ser gerada separadamente.`);
     } catch(err) {
+      if(photoStatus())photoStatus().textContent='A análise não foi concluída: '+(err.message||'erro desconhecido')+' Você pode tentar novamente pelo botão.';
       toast(err.message||'Não foi possível criar a campanha com IA.');
     } finally {
       button.disabled=false;
