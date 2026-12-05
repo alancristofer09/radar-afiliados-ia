@@ -599,6 +599,76 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
     return '';
   }
 
+  function radarFallbackAnalysis(p) {
+    const name=String(p.product_name||'').toLowerCase();
+    const price=Number(p.price)||0, rating=Number(p.rating)||0;
+    let click=48,growth=42,purchase=45,quality=35;
+    if(/mini|portatil|compact|dobrav|automatic|recarreg|magnet|2 em 1|sem fio/.test(name))click+=12;
+    if(/limpeza|organizador|cozinha|pet|led|aspirador|seladora|suporte|massageador/.test(name))click+=10;
+    if(/kit|3 em 1|multifunc|dobrav/.test(name))click+=7;
+    if(price>0&&price<=60){click+=7;purchase+=12;} else if(price>60&&price<=150)purchase+=7; else if(price>400)purchase-=8;
+    if(rating>=4.7){quality+=28;purchase+=10;} else if(rating>=4.4){quality+=19;purchase+=6;} else if(rating>0&&rating<4){quality-=12;purchase-=10;}
+    if(!price)quality-=8;if(!rating)quality-=8;
+    click=Math.max(20,Math.min(88,click));growth=Math.max(25,Math.min(65,growth));
+    purchase=Math.max(20,Math.min(85,purchase));quality=Math.max(10,Math.min(85,quality));
+    return {click_score:click,growth_score:growth,purchase_score:purchase,quality_score:quality,
+      opportunity_score:Math.round(click*.35+growth*.25+purchase*.25+quality*.15),
+      trend_status:'sem_dados_historicos',
+      trend_note:'Ainda não há histórico temporal para confirmar crescimento da procura.',
+      saturation:'não medida',risk:(!price||!rating)?'Dados incompletos no anúncio':'Confira avaliações recentes, reputação e condições do anúncio.',
+      analyst_summary:'Estimativa inicial baseada apenas no nome, preço e avaliação disponíveis. Não representa vendas ou tendência observada.',
+      video_idea:'Mostre o produto em uso, destaque um benefício verificável e abra com uma situação cotidiana.',
+      confidence:'baixa',analysis_provider:'regras locais'};
+  }
+
+  function radarAnalysisPrompt(items) {
+    const rules='Você é analista de oportunidades para marketing de afiliados no Brasil. Responda apenas JSON válido no formato {"analyses":[...]} com um item por produto, mantendo o mesmo index. Retorne index, click_score, growth_score, purchase_score, quality_score (inteiros 0-100), trend_status, trend_note, saturation, risk, analyst_summary, video_idea e confidence. Pesos: cliques 35%, potencial de crescimento 25%, intenção de compra 25%, qualidade do anúncio 15%. REGRAS: Não afirme que está em alta, crescendo, viralizando, vendendo muito ou com procura crescente: não recebemos séries históricas nem dados de buscas/redes sociais. trend_status deve ser "sem_dados_historicos". growth_score é potencial hipotético, não tendência medida. Saturação/concorrência não foram medidas; escreva "não medida" ou "hipótese: ..." e confiança baixa. Não invente vendas, buscas, comissão, estoque, desconto, avaliações ou características. Use somente nome, preço, nota e fonte. Dados: ';
+    return rules+JSON.stringify(items);
+  }
+
+  async function analyzeRadarWithOllama(items) {
+    const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
+    const response=await fetch(endpoint+'/api/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:cfg.OLLAMA_MODEL||'meu-assistente',
+        messages:[{role:'user',content:radarAnalysisPrompt(items)}],format:'json',stream:false,
+        keep_alive:'5m',options:{temperature:0.2,num_ctx:4096}})
+    });
+    if(!response.ok)throw new Error('Ollama indisponível para análise.');
+    const result=await response.json(),parsed=JSON.parse(result?.message?.content||'{}');
+    if(!Array.isArray(parsed.analyses))throw new Error('A IA local retornou análise incompleta.');
+    return parsed.analyses;
+  }
+
+  async function enrichRadarRecommendations(items) {
+    const enriched=items.map(p=>({...p,...radarFallbackAnalysis(p)}));
+    if(($('#aiProvider')?.value||'auto')==='online'||!items.length)
+      return {items:enriched,provider:'critérios locais (IA local não selecionada)'};
+    const batch=items.slice(0,8).map((p,index)=>({index,product_name:p.product_name||'',
+      price:p.price??null,rating:p.rating??null,source:p.source||'',listing_url_confirmed:!!p.product_url}));
+    try {
+      const analyses=await analyzeRadarWithOllama(batch);
+      for(const a of analyses){
+        const index=Number(a.index);
+        if(!Number.isInteger(index)||index<0||index>=Math.min(items.length,8))continue;
+        const base=enriched[index],num=(v,f)=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):f;
+        const click=num(a.click_score,base.click_score),growth=num(a.growth_score,base.growth_score);
+        const purchase=num(a.purchase_score,base.purchase_score),quality=num(a.quality_score,base.quality_score);
+        enriched[index]={...base,click_score:click,growth_score:growth,purchase_score:purchase,quality_score:quality,
+          opportunity_score:Math.round(click*.35+growth*.25+purchase*.25+quality*.15),
+          trend_status:'sem_dados_historicos',trend_note:String(a.trend_note||base.trend_note).slice(0,220),
+          saturation:String(a.saturation||'não medida').slice(0,100),risk:String(a.risk||base.risk).slice(0,220),
+          analyst_summary:String(a.analyst_summary||base.analyst_summary).slice(0,320),
+          video_idea:String(a.video_idea||base.video_idea).slice(0,220),
+          confidence:'baixa',analysis_provider:'Ollama local'};
+      }
+      return {items:enriched,provider:'Ollama local + validação de dados'};
+    } catch(error) {
+      console.warn('Análise IA local indisponível; usando critérios locais:',error);
+      return {items:enriched,provider:'critérios locais (Ollama indisponível)'};
+    }
+  }
+
   function renderRadarRecommendations() {
     const el=$('#radarResults');
     if(!el)return;
@@ -616,10 +686,20 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
           </div>
           <h3>${safe(r.product_name||'Produto sem título')}</h3>
           <p class="radar-price">${safe(price)}<span>${safe(rating)}</span></p>
-          <div class="radar-detail">
-            <p><b>Por que pode chamar atenção:</b> ${safe(r.click_angle||'Potencial visual a validar.')}</p>
-            <p><b>Ideia de vídeo:</b> ${safe(r.video_idea||'Mostrar o produto em uso e destacar um benefício verificável.')}</p>
-            <p class="tiny muted">Confiança dos dados: ${safe(r.confidence||'baixa')} · Pontuação editorial, não previsão de cliques ou vendas.</p>
+          <div class="radar-analysis">
+            <div class="radar-analysis-score"><strong>${Number(r.opportunity_score??r.click_score)||'—'}/100</strong><span>oportunidade estimada</span></div>
+            <div class="radar-analysis-grid">
+              <span>Cliques <b>${Number(r.click_score)||0}/100</b></span>
+              <span>Crescimento potencial <b>${Number(r.growth_score)||0}/100</b></span>
+              <span>Intenção de compra <b>${Number(r.purchase_score)||0}/100</b></span>
+              <span>Qualidade do anúncio <b>${Number(r.quality_score)||0}/100</b></span>
+            </div>
+            <p><b>Tendência:</b> ${safe(r.trend_note||'Sem histórico para confirmar crescimento.')}</p>
+            <p><b>Saturação/concorrência:</b> ${safe(r.saturation||'Não medida')}</p>
+            <p><b>Análise:</b> ${safe(r.analyst_summary||r.click_angle||'Potencial a validar.')}</p>
+            <p><b>Risco:</b> ${safe(r.risk||'Confira o anúncio e o vendedor.')}</p>
+            <p><b>Ideia de vídeo:</b> ${safe(r.video_idea||'Mostrar o produto em uso.')}</p>
+            <p class="tiny muted">Análise: ${safe(r.analysis_provider||'critérios locais')} · Confiança: ${safe(r.confidence||'baixa')}. Crescimento é potencial hipotético, não tendência comprovada.</p>
           </div>
           <div class="radar-source-links">
             ${productUrl?`<a href="${safe(productUrl)}" target="_blank" rel="noopener noreferrer">Abrir anúncio ↗</a>`:'<span class="muted">Link direto não confirmado</span>'}
@@ -680,6 +760,9 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
       radarRecommendations=Array.isArray(data?.recommendations)?data.recommendations:[];
       radarSearchLinks=Array.isArray(data?.search_links)?data.search_links:[];
       radarSourceCounts=data?.source_counts||{};
+      status.textContent='Anúncios identificados. A IA está avaliando potencial de clique, crescimento hipotético e intenção de compra...';
+      const analysis=await enrichRadarRecommendations(radarRecommendations);
+      radarRecommendations=analysis.items;
       renderRadarRecommendations();
       if(!radarRecommendations.length) {
         status.textContent=data?.message||'Nenhum anúncio pôde ser confirmado nesta busca.';
@@ -689,7 +772,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
           : '<p class="muted">Nenhum anúncio foi confirmado. Tente outra categoria ou volte mais tarde.</p>';
         return;
       }
-      status.textContent=`${radarRecommendations.length} anúncios identificados (Shopee: ${Number(radarSourceCounts.Shopee)||0} · Mercado Livre: ${Number(radarSourceCounts['Mercado Livre'])||0}). As pesquisas diretas das duas lojas também estão disponíveis abaixo.`;
+      status.textContent=`${radarRecommendations.length} anúncios identificados (Shopee: ${Number(radarSourceCounts.Shopee)||0} · Mercado Livre: ${Number(radarSourceCounts['Mercado Livre'])||0}). Análise concluída com ${analysis.provider}. Tendências reais ainda dependem de histórico de interesse.`;
       toast('Radar atualizado!');
     } catch(err) {
       console.error('Erro no Radar:',err);
