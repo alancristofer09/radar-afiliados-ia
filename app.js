@@ -356,7 +356,7 @@
     if(!data.opening_text||!data.hook||!data.script||!data.video_prompt||data.scenes.length<5)throw new Error('O modelo respondeu, mas faltaram campos no primeiro vídeo (cenas: '+data.scenes.length+'/5). Gere novamente.');
     if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O modelo respondeu, mas faltaram campos no segundo vídeo (cenas: '+data.scenes_2.length+'/5). Gere novamente.');
     const norm=v=>cleanText(v).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-    if(norm(data.hook)===norm(data.hook_2)||norm(data.script)===norm(data.script_2))throw new Error('Os dois vídeos ficaram repetidos. Tente gerar novamente para obter abordagens diferentes.');
+    if(norm(data.hook)===norm(data.hook_2)||norm(data.script)===norm(data.script_2))data.variation_warning='O modelo repetiu parte das ideias; revise o segundo conceito antes de publicar.';
     const generic=/^(descubra como|aproveite|conheça|transforme sua cozinha)/i;
     if(generic.test(data.hook)||generic.test(data.hook_2))throw new Error('O gancho ficou genérico. Tente gerar novamente com uma abertura mais específica.');
     const parts=(Array.isArray(data.hashtags)?data.hashtags.join(' '):String(data.hashtags||'')).match(/#?[\p{L}\p{N}_]+/gu)||[];
@@ -371,11 +371,11 @@
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         model,
-        messages:[{role:'user',content:campaignPrompt(payload)}],
+        messages:[{role:'user',content:campaignPrompt(payload)+'\\n\\nATENÇÃO: os dois vídeos precisam ser ideias diferentes. O segundo deve partir de outra situação, outro argumento e outra sequência narrativa. Não reutilize frases nem estrutura do primeiro.'}],
         format:'json',
         stream:false,
         keep_alive:'2m',
-        options:{temperature:0.4,num_ctx:4096,num_predict:2200}
+        options:{temperature:0.65,num_ctx:4096,num_predict:2600}
       })
     });
     return parseOllamaCampaignResponse(result);
@@ -387,7 +387,7 @@
     const model=cfg.OLLAMA_VISION_MODEL||'qwen2.5vl:3b';
     const {referenceImage,...promptPayload}=payload;
     const imageBase64=referenceImage.includes(',')?referenceImage.split(',')[1]:referenceImage;
-    const prompt=campaignPrompt(promptPayload)+'\n\nAnalise a imagem anexada. Identifique o produto e descreva somente características visíveis ou legíveis. Use a foto como referência obrigatória para os dois roteiros. Se não conseguir confirmar uma característica, não a invente.';
+    const prompt=campaignPrompt(promptPayload)+'\n\nAnalise a imagem anexada. Identifique o produto e descreva somente características visíveis ou legíveis. Use a foto como referência obrigatória para os dois roteiros. Se não conseguir confirmar uma característica, não a invente. O segundo vídeo deve ter conceito, situação, argumento e sequência visual diferentes do primeiro; não repita frases nem estrutura.';
     const result=await requestOllamaJson(`${endpoint}/api/chat`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
