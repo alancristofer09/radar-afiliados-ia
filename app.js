@@ -290,9 +290,26 @@ Retorne exatamente estes campos:
 Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e gancho forte; o segundo com outro ângulo (demonstração, desejo ou persuasão). Ambos com 4 a 6 cenas. Identifique o produto pela foto, se o nome não foi informado. A imagem anexada é a referência visual obrigatória. Foque em Shopee Video, cliques e retenção. Não invente funcionalidades nem alegações.`;
   }
 
-  async function parseOllamaCampaignResponse(response) {
-    if(!response.ok)throw new Error(`Ollama respondeu com erro HTTP ${response.status}. Verifique se ele está aberto no computador.`);
-    const result=await response.json();
+  async function requestOllamaJson(url, options, timeoutMs=90000) {
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeoutMs);
+    try {
+      const response=await fetch(url,{...options,signal:controller.signal});
+      let result;
+      try { result=await response.json(); }
+      catch { throw new Error('O Ollama respondeu, mas não foi possível ler o resultado.'); }
+      if(!response.ok)throw new Error(result?.error||`Ollama respondeu com erro HTTP ${response.status}. Verifique se ele está aberto no computador.`);
+      return result;
+    } catch(error) {
+      if(error.name==='AbortError')throw new Error('O Ollama demorou mais de 90 segundos para responder. Verifique se o modelo está carregado no computador e tente novamente.');
+      if(error instanceof TypeError)throw new Error('Não foi possível conectar ao Ollama neste navegador. Verifique se o Ollama está aberto e se a permissão de acesso local está liberada.');
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function parseOllamaCampaignResponse(result) {
     const raw=result?.message?.content;
     if(!raw)throw new Error('Ollama não retornou texto.');
     let data;
@@ -305,7 +322,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
   async function callOllamaCampaign(payload) {
     const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
     const model=cfg.OLLAMA_MODEL||'meu-assistente';
-    const response=await fetch(`${endpoint}/api/chat`,{
+    const result=await requestOllamaJson(`${endpoint}/api/chat`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -317,7 +334,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
         options:{temperature:0.45,num_ctx:4096,num_predict:1400}
       })
     });
-    return parseOllamaCampaignResponse(response);
+    return parseOllamaCampaignResponse(result);
   }
 
   async function callOllamaVisionCampaign(payload) {
@@ -327,7 +344,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     const {referenceImage,...promptPayload}=payload;
     const imageBase64=referenceImage.includes(',')?referenceImage.split(',')[1]:referenceImage;
     const prompt=campaignPrompt(promptPayload)+'\n\nAnalise a imagem anexada. Identifique o produto e descreva somente características visíveis ou legíveis. Use a foto como referência obrigatória para os dois roteiros. Se não conseguir confirmar uma característica, não a invente.';
-    const response=await fetch(`${endpoint}/api/chat`,{
+    const result=await requestOllamaJson(`${endpoint}/api/chat`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -339,7 +356,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
         options:{temperature:0.35,num_ctx:4096,num_predict:1600}
       })
     });
-    return parseOllamaCampaignResponse(response);
+    return parseOllamaCampaignResponse(result);
   }
 
   async function callOnlineCampaign(payload) {
