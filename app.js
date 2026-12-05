@@ -290,6 +290,18 @@ Retorne exatamente estes campos:
 Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e gancho forte; o segundo com outro ângulo (demonstração, desejo ou persuasão). Ambos com 4 a 6 cenas. Identifique o produto pela foto, se o nome não foi informado. A imagem anexada é a referência visual obrigatória. Foque em Shopee Video, cliques e retenção. Não invente funcionalidades nem alegações.`;
   }
 
+  async function parseOllamaCampaignResponse(response) {
+    if(!response.ok)throw new Error(`Ollama respondeu com erro HTTP ${response.status}. Verifique se ele está aberto no computador.`);
+    const result=await response.json();
+    const raw=result?.message?.content;
+    if(!raw)throw new Error('Ollama não retornou texto.');
+    let data;
+    try { data=JSON.parse(raw); }
+    catch { throw new Error('Ollama retornou um formato inválido. Tente novamente.'); }
+    if(!data.hook||!data.script||!Array.isArray(data.scenes)||!data.caption)throw new Error('A resposta do Ollama veio incompleta. Tente novamente.');
+    return data;
+  }
+
   async function callOllamaCampaign(payload) {
     const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
     const model=cfg.OLLAMA_MODEL||'meu-assistente';
@@ -301,19 +313,33 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
         messages:[{role:'user',content:campaignPrompt(payload)}],
         format:'json',
         stream:false,
-        keep_alive:'5m',
-        options:{temperature:0.65,num_ctx:4096}
+        keep_alive:'2m',
+        options:{temperature:0.45,num_ctx:4096,num_predict:1400}
       })
     });
-    if(!response.ok)throw new Error(`Ollama respondeu com erro HTTP ${response.status}. Verifique se ele está aberto no computador.`);
-    const result=await response.json();
-    const raw=result?.message?.content;
-    if(!raw)throw new Error('Ollama não retornou texto.');
-    let data;
-    try { data=JSON.parse(raw); }
-    catch { throw new Error('Ollama retornou um formato inválido. Tente novamente.'); }
-    if(!data.hook||!data.script||!Array.isArray(data.scenes)||!data.caption)throw new Error('A resposta do Ollama veio incompleta. Tente novamente.');
-    return data;
+    return parseOllamaCampaignResponse(response);
+  }
+
+  async function callOllamaVisionCampaign(payload) {
+    if(!payload.referenceImage)throw new Error('Selecione uma foto para usar o modelo de visão.');
+    const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
+    const model=cfg.OLLAMA_VISION_MODEL||'qwen2.5vl:3b';
+    const {referenceImage,...promptPayload}=payload;
+    const imageBase64=referenceImage.includes(',')?referenceImage.split(',')[1]:referenceImage;
+    const prompt=campaignPrompt(promptPayload)+'\n\nAnalise a imagem anexada. Identifique o produto e descreva somente características visíveis ou legíveis. Use a foto como referência obrigatória para os dois roteiros. Se não conseguir confirmar uma característica, não a invente.';
+    const response=await fetch(`${endpoint}/api/chat`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model,
+        messages:[{role:'user',content:prompt,images:[imageBase64]}],
+        format:'json',
+        stream:false,
+        keep_alive:'2m',
+        options:{temperature:0.35,num_ctx:4096,num_predict:1600}
+      })
+    });
+    return parseOllamaCampaignResponse(response);
   }
 
   async function callOnlineCampaign(payload) {
@@ -332,6 +358,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
 
   async function generateCampaignWithAI() {
     const button=$('#generateContentAI');
+    if(button.disabled)return;
     button.disabled=true;
     button.textContent='Diretor Criativo trabalhando…';
     const mode=$('#aiProvider')?.value||'auto';
@@ -339,30 +366,31 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
     const photoFile=$('#studioReferenceImage').files?.[0];
     const name=p?.name||$('#freeProductName').value.trim();
     const format='Shopee Video vertical 9:16';
-    const payload={
-      product:{name:name||'Identifique o produto pela imagem enviada',category:p?.category||'',price:p?.price??null,notes:p?.notes||''},
-      details:$('#studioDetail').value.trim(),strategy:$('#studioStrategy').value,
-      goal:$('#studioGoal').value,tone:$('#studioTone').value,
-      platform:$('#studioPlatform').value,format,
-      intensity:Number($('#studioIntensity').value),variation:studioVariation,
-      referenceImage:photoFile?await fileToDataUrl(photoFile):null
-    };
 
     try {
       if(!photoFile&&!name)throw new Error('Envie uma foto ou informe o nome do produto a partir de um link.');
       if(photoFile&&photoFile.size>4*1024*1024)throw new Error('A foto deve ter no máximo 4 MB.');
-      let d,provider='IA online com análise da foto';
-      if(mode==='local')throw new Error('O modelo Ollama atual é de texto e não consegue analisar a foto. Escolha Automático ou IA online para identificar o produto pela imagem.');
-      if(mode==='online'||photoFile) {
+      const payload={
+        product:{name:name||'Identifique o produto pela imagem enviada',category:p?.category||'',price:p?.price??null,notes:p?.notes||''},
+        details:$('#studioDetail').value.trim(),strategy:$('#studioStrategy').value,
+        goal:$('#studioGoal').value,tone:$('#studioTone').value,
+        platform:$('#studioPlatform').value,format,
+        intensity:Number($('#studioIntensity').value),variation:studioVariation,
+        referenceImage:photoFile?await fileToDataUrl(photoFile):null
+      };
+      let d,provider;
+      if(mode==='online') {
         d=await callOnlineCampaign(payload);
-        provider='IA online com visão';
+        provider=photoFile?'IA online com visão':'IA online';
       } else {
-        try { d=await callOllamaCampaign(payload); }
-        catch(localError) {
-          if(mode==='local')throw new Error(`Não consegui acessar o Ollama: ${localError.message}`);
-          toast('Ollama indisponível. Tentando a IA online…');
+        try {
+          d=photoFile?await callOllamaVisionCampaign(payload):await callOllamaCampaign(payload);
+          provider=photoFile?'Qwen 2.5-VL local':'Ollama local';
+        } catch(localError) {
+          if(mode==='local')throw new Error(`Não consegui usar o Ollama local: ${localError.message}`);
+          toast('Ollama local indisponível. Tentando a IA online como reserva…');
           d=await callOnlineCampaign(payload);
-          provider='IA online (reserva)';
+          provider=photoFile?'IA online com visão (reserva)':'IA online (reserva)';
         }
       }
       const previous=activeCampaign||{};
@@ -372,8 +400,7 @@ Crie dois vídeos diferentes de 15 a 25 segundos: o primeiro com curiosidade e g
       ['copyStudio','downloadStudio','saveStudio'].forEach(id=>$('#'+id).disabled=false);
       renderStudioPreview(activeCampaign);
       $('#imageResult').classList.add('hidden');
-      toast(`Pacote criado com ${provider}! Gerando a imagem…`);
-      await generateCampaignImage();
+      toast(`Pacote criado com ${provider}! A imagem promocional é opcional e pode ser gerada separadamente.`);
     } catch(err) {
       toast(err.message||'Não foi possível criar a campanha com IA.');
     } finally {
