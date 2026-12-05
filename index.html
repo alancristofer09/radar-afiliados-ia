@@ -302,6 +302,16 @@
         <label class="wide">Foto real do produto <span class="muted">(recomendado para preservar a aparência)</span><input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp"><span class="tiny muted">Até 4 MB. Se enviar uma foto, a IA usará como referência visual. Sem foto, criará uma peça conceitual, não uma reprodução fiel.</span></label>
       </div>
 
+      <div class="ai-provider-row">
+        <label for="aiProvider">Motor de IA para texto</label>
+        <select id="aiProvider">
+          <option value="auto" selected>Automático — Ollama primeiro, online como reserva</option>
+          <option value="local">Somente Ollama (offline)</option>
+          <option value="online">Somente IA online</option>
+        </select>
+        <small>Ollama: modelo meu-assistente em http://localhost:11434</small>
+      </div>
+
       <div class="studio-toolbar">
         <button id="regenerateStudio" class="secondary" type="button">Nova ideia rápida</button>
         <button id="generateContentAI" class="primary" type="button">✦ Criar campanha com IA</button>
