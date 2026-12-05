@@ -602,11 +602,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
   function renderRadarRecommendations() {
     const el=$('#radarResults');
     if(!el)return;
-    if(!radarRecommendations.length) {
-      el.innerHTML='<p class="muted">Nenhum anúncio pôde ser confirmado nesta busca. Tente novamente ou escolha outra categoria.</p>';
-      return;
-    }
-    const cards=radarRecommendations.map((r,index)=>{
+    const cards=radarRecommendations.length ? radarRecommendations.map((r,index)=>{
       const productUrl=validRadarUrl(r.product_url,['shopee.com.br','mercadolivre.com.br']);
       const imageUrl=validRadarUrl(r.image_url,['shopee.com.br','shopee.sg','alicdn.com','mlstatic.com','mercadolivre.com.br']);
       const price=r.price!=null?money(r.price):'Preço não identificado';
@@ -633,7 +629,7 @@ Considere objetivo, tom, plataforma, formato e intensidade. Se faltarem fatos, s
           </div>
         </article>
       `;
-    }).join('');
+    }).join('') : '<p class="muted">Nenhum anúncio pôde ser confirmado automaticamente nesta busca. Use as pesquisas diretas abaixo para conferir os produtos.</p>';
     const shopeeLinks=radarSearchLinks.filter(x=>/shopee/i.test(x.label));
     const mlLinks=radarSearchLinks.filter(x=>/mercado livre/i.test(x.label));
     const searchPanel='<section class="radar-search-panel"><h3>Ampliar a busca nas lojas</h3><p class="tiny muted">A Shopee limita a leitura automática de anúncios. Estes links abrem pesquisas reais na loja; confira o anúncio e o preço antes de usar.</p><div class="radar-search-group"><b>Shopee</b><div class="radar-source-links">'+shopeeLinks.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.query||x.label.replace(/^Shopee:\\s*/i,''))+'</a>').join('')+'</div></div><div class="radar-search-group"><b>Mercado Livre</b><div class="radar-source-links">'+mlLinks.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.query||x.label.replace(/^Mercado Livre:\\s*/i,''))+'</a>').join('')+'</div></div></section>';
