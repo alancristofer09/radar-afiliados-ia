@@ -111,7 +111,7 @@
           <div>
             <p class="eyebrow">CONTEÚDO E DIVULGAÇÃO</p>
             <h3>Estúdio de criação</h3>
-            <p class="muted">Roteiros sem rosto, cenas, legendas e prompts prontos para copiar ou salvar.</p>
+            <p class="muted">Envie uma foto e receba imagem, dois vídeos e textos prontos para publicar.</p>
           </div>
           <button class="primary" id="addCampaignBtn">+ Criar campanha</button>
         </div>
@@ -261,21 +261,19 @@
   <dialog id="studioDialog">
     <div class="dialog-form studio-form">
       <div class="dialog-head">
-        <div><p class="eyebrow">DIRETOR CRIATIVO · ESTÚDIO DE CRIAÇÃO</p><h3>Uma campanha pensada para este produto</h3></div>
+        <div><p class="eyebrow">DIRETOR CRIATIVO · ESTÚDIO DE CRIAÇÃO</p><h3>Criador de conteúdo para Shopee Vídeo</h3></div>
         <button class="icon-button" type="button" data-close="studioDialog" aria-label="Fechar">×</button>
       </div>
 
-      <div class="studio-input-grid">
-        <label>Produto salvo<select id="studioProduct"><option value="">Sem produto vinculado</option></select></label>
-        <label>Ou digite o nome do produto<input id="freeProductName" maxlength="140" placeholder="Ex.: Mini seladora portátil"></label>
-        <label class="wide">O que ele tem de especial? <span class="muted">(opcional, ajuda a evitar afirmações inventadas)</span><textarea id="studioDetail" rows="2" maxlength="500" placeholder="Ex.: fecha embalagens abertas; funciona com pilhas; acompanha suporte..."></textarea></label>
-        <label>Estratégia de marketing<select id="studioStrategy"><option value="auto">Recomendação do Diretor Criativo</option><option value="persuasive">Persuasivo</option><option value="curiosity">Curiosidade</option><option value="demo">Demonstração</option><option value="desire">Desejo / aspiracional</option><option value="offer">Oferta / oportunidade</option><option value="creative">Criativo / inesperado</option><option value="premium">Premium / sofisticado</option></select></label>
-        <label>Objetivo principal<select id="studioGoal"><option value="clicks">Gerar cliques</option><option value="sales">Gerar vendas</option><option value="retention">Prender atenção</option><option value="trust">Construir confiança</option></select></label>
-        <label>Tom da comunicação<select id="studioTone"><option value="balanced">Equilibrado e natural</option><option value="direct">Direto e persuasivo</option><option value="emotional">Emocional e aspiracional</option><option value="playful">Leve e divertido</option><option value="premium">Elegante e sofisticado</option></select></label>
-        <label>Plataforma<select id="studioPlatform"><option value="TikTok">TikTok</option><option value="Instagram Reels">Instagram Reels</option><option value="YouTube Shorts">YouTube Shorts</option><option value="TikTok + Reels + Shorts">Todas (vertical)</option></select></label>
-        <label>Formato visual<select id="studioAngle"><option value="hands">Demonstração com mãos</option><option value="unboxing">Unboxing sem rosto</option><option value="premium">Comercial premium</option><option value="macro">Detalhes em close</option><option value="before">Antes e depois (se comprovável)</option></select></label>
-        <label>Intensidade persuasiva <output id="persuasionValue">3/5</output><input id="studioIntensity" type="range" min="1" max="5" value="3"></label>
-        <label class="wide">Foto real do produto <span class="muted">(recomendado para preservar a aparência)</span><input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp"><span class="tiny muted">Até 4 MB. Se enviar uma foto, a IA usará como referência visual. Sem foto, criará uma peça conceitual, não uma reprodução fiel.</span></label>
+      <div class="studio-input-grid shopee-studio-grid">
+        <label class="wide upload-product-photo">📸 Envie uma foto ou print do produto
+          <input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp" required>
+          <span class="tiny muted">Só isso já basta. A IA analisa a imagem, identifica o produto e prepara o conteúdo. Até 4 MB.</span>
+        </label>
+        <label class="wide">Estilo (opcional)
+          <select id="studioStrategy"><option value="auto">✨ A IA escolhe a melhor estratégia</option><option value="persuasive">Persuasivo</option><option value="curiosity">Curiosidade</option><option value="demo">Demonstração</option><option value="desire">Desejo / aspiracional</option><option value="offer">Oferta / oportunidade</option><option value="creative">Criativo / inesperado</option><option value="premium">Premium / sofisticado</option></select>
+        </label>
+        <div class="hidden"><select id="studioProduct"><option value="">Sem produto vinculado</option></select><input id="freeProductName" maxlength="140"><textarea id="studioDetail"></textarea><select id="studioGoal"><option value="clicks">Gerar cliques</option></select><select id="studioTone"><option value="balanced">Equilibrado</option></select><select id="studioPlatform"><option value="Shopee Video">Shopee Video</option></select><select id="studioAngle"><option value="hands">Demonstração com mãos</option></select><input id="studioIntensity" type="range" min="1" max="5" value="4"><output id="persuasionValue">4/5</output></div>
       </div>
 
       <div class="ai-provider-row">
@@ -290,8 +288,8 @@
 
       <div class="studio-toolbar">
         <button id="regenerateStudio" class="secondary" type="button">Nova ideia rápida</button>
-        <button id="generateContentAI" class="primary" type="button">✦ Criar campanha com IA</button>
-        <button id="generateImageBtn" class="primary" type="button">Gerar imagem publicitária</button>
+        <button id="generateContentAI" class="primary" type="button">✦ Criar pacote Shopee Video</button>
+        <button id="generateImageBtn" class="primary" type="button">Criar imagem promocional</button>
       </div>
 
       <div id="studioPreview" class="studio-preview"></div>
