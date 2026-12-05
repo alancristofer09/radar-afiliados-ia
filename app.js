@@ -285,7 +285,7 @@
       "REGRA PRINCIPAL: NÃO faça vídeo de catálogo e NÃO narre o óbvio que já aparece na imagem. Não diga apenas que o produto é um cortador, que tem lâminas ou que é multifuncional. A narração deve despertar curiosidade, identificação ou surpresa e acrescentar uma ideia que a imagem sozinha não conta.\\n"+
       "Crie argumentos específicos, não frases genéricas, elogios vazios ou promessas exageradas. Não invente funções, materiais, resultados, acessórios, avaliações, descontos, urgência ou benefícios não confirmados. Não invente cenários fantasiosos.\\n"+
       "Crie DOIS CONCEITOS realmente diferentes. Vídeo 1: curiosidade ou quebra de padrão. Vídeo 2: outra situação cotidiana, dúvida ou objeção real. Cada um com 15–25 segundos e 5–6 cenas.\\n"+
-      "Para cada vídeo gere opening_text (frase curta na tela nos primeiros 1–2 segundos, até 7 palavras), hook (gancho falado diferente do texto na tela), script (narração completa, natural e pronta para voz; não descreva câmera, cenário ou o óbvio), scenes (5–6 objetos com time, visual e on_screen_text curto), cta e video_prompt (prompt visual completo para Create YouTube).\\n"+
+      "Para cada vídeo gere opening_text (frase curta na tela nos primeiros 1–2 segundos, até 7 palavras), hook (gancho falado diferente do texto na tela), script (narração completa, natural e pronta para voz; não descreva câmera, cenário ou o óbvio), scenes como ARRAY JSON com exatamente 5 objetos, cada um contendo time, visual e on_screen_text curto (não use objeto com chaves numeradas; não omita cenas), cta e video_prompt (prompt visual completo para Create YouTube).\\n"+
       "O video_prompt deve pedir vídeo vertical 9:16, definir sequência visual, ambiente plausível, ritmo, cortes, enquadramentos e movimentos de câmera. Mostrar o produto em contexto; demonstrar funções apenas se confirmadas. Não incluir narração, diálogos ou texto legível gerado pela IA. Se houver foto, preservar formato, cores, proporções, peças e logotipo. Não inventar acessórios nem alterar o produto.\\n"+
       "A narração deve vender o motivo para continuar assistindo, não descrever o objeto. A estratégia deve explicar o ângulo criativo e por que chama atenção. Legenda específica e hashtags com #. DADOS DO PRODUTO: "+JSON.stringify(payload)+"\\n"+
       "Retorne JSON com identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, opening_text, hook, script, scenes, cta, video_prompt, opening_text_2, hook_2, script_2, scenes_2, cta_2, video_prompt_2, caption e hashtags. Não retorne image_prompt. Se não houver informação suficiente, use apresentação visual honesta sem atribuir função."; 
@@ -326,21 +326,31 @@
     data.opening_text=pick(data.opening_text,data.opening_text_1,data.texto_abertura,data.abertura,firstVideo.opening_text,firstVideo.abertura);
     data.hook=pick(data.hook,data.gancho,firstVideo.hook,firstVideo.gancho);
     data.script=pick(data.script,data.narration,data.narracao,data.roteiro,firstVideo.script,firstVideo.narracao);
-    data.scenes=pick(data.scenes,data.cenas,data.scene_list,firstVideo.scenes,firstVideo.cenas)||[];
+    data.scenes=pick(data.scenes,data.cenas,data.scene_list,data.cenas_video,data.sequencia_cenas,data.storyboard,firstVideo.scenes,firstVideo.cenas,firstVideo.storyboard)||[];
     data.cta=pick(data.cta,data.chamada_acao,firstVideo.cta);
     data.video_prompt=pick(data.video_prompt,data.prompt_video,data.prompt_create_youtube,firstVideo.video_prompt,firstVideo.prompt);
     data.opening_text_2=pick(data.opening_text_2,data.opening_text2,data.texto_abertura_2,data.abertura_2,secondVideo.opening_text,secondVideo.abertura);
     data.hook_2=pick(data.hook_2,data.hook2,data.gancho_2,secondVideo.hook,secondVideo.gancho);
     data.script_2=pick(data.script_2,data.script2,data.narration_2,data.narracao_2,data.roteiro_2,secondVideo.script,secondVideo.narracao);
-    data.scenes_2=pick(data.scenes_2,data.cenas_2,data.scene_list_2,secondVideo.scenes,secondVideo.cenas)||[];
+    data.scenes_2=pick(data.scenes_2,data.cenas_2,data.scene_list_2,data.cenas_video_2,data.sequencia_cenas_2,data.storyboard_2,secondVideo.scenes,secondVideo.cenas,secondVideo.storyboard)||[];
     data.cta_2=pick(data.cta_2,data.cta2,data.chamada_acao_2,secondVideo.cta);
     data.video_prompt_2=pick(data.video_prompt_2,data.prompt_video_2,data.prompt_create_youtube_2,secondVideo.video_prompt,secondVideo.prompt);
     const normalizeScenes=value=>{
+      if(typeof value==='string'){
+        const text=value.trim();
+        try { const parsed=JSON.parse(text); if(parsed!==value)return normalizeScenes(parsed); } catch {}
+        value=text.split(/\\n+|(?=\\b(?:cena|scene)\\s*\\d+\\s*[:.-])/i).map(part=>part.replace(/^\\s*(?:cena|scene)\\s*\\d+\\s*[:.-]?\\s*/i,'').trim()).filter(Boolean);
+      }
+      if(value&&typeof value==='object'&&!Array.isArray(value)){
+        const keys=Object.keys(value);
+        const sceneKeys=keys.filter(key=>/^(?:cena|scene)?[_ -]?\\d+$/i.test(key)||/^(?:cena|scene)[_ -]?\\d+$/i.test(key));
+        value=(sceneKeys.length?sceneKeys.sort((a,b)=>(Number(a.match(/\\d+/)?.[0]||0)-Number(b.match(/\\d+/)?.[0]||0)):keys).map(key=>value[key]);
+      }
       if(!Array.isArray(value))return [];
       return value.map((scene,index)=>{
         if(typeof scene==='string')return {time:String(index+1),visual:scene.trim(),on_screen_text:''};
-        if(Array.isArray(scene))return {time:cleanText(scene[0]||index+1),visual:cleanText(scene[1]),on_screen_text:cleanText(scene[2])};
-        if(scene&&typeof scene==='object')return {time:cleanText(scene.time||scene.duration||scene.tempo||index+1),visual:cleanText(scene.visual||scene.action||scene.description||scene.shot||scene.visualizacao),on_screen_text:cleanText(scene.on_screen_text||scene.text||scene.overlay||scene.texto)};
+        if(Array.isArray(scene))return {time:cleanText(scene[0]||index+1),visual:cleanText(scene[1]||scene[0]),on_screen_text:cleanText(scene[2])};
+        if(scene&&typeof scene==='object')return {time:cleanText(scene.time||scene.duration||scene.tempo||scene.timestamp||index+1),visual:cleanText(scene.visual||scene.action||scene.description||scene.shot||scene.visualizacao||scene.cena||scene.scene||scene.prompt),on_screen_text:cleanText(scene.on_screen_text||scene.text||scene.overlay||scene.texto||scene.texto_tela)};
         return {time:String(index+1),visual:'',on_screen_text:''};
       }).filter(scene=>scene.visual);
     };
@@ -462,7 +472,7 @@
           d=photoFile?await callOllamaVisionCampaign(payload):await callOllamaCampaign(payload);
           provider=photoFile?'Qwen 2.5-VL local':'Ollama local';
         } catch(localError) {
-          throw new Error(`O Ollama local não respondeu: ${localError.message} Nenhum serviço online foi chamado. Verifique o Ollama e tente novamente.`);
+          throw new Error(`Falha na geração local: ${localError.message} Nenhum serviço online foi chamado. Você pode tentar novamente.`);
         }
       }
       const previous=activeCampaign||{};
