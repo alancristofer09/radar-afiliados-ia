@@ -541,6 +541,34 @@
     return generateLocalCampaign(payload,true);
   }
 
+  async function describeProductWithLocalVision(payload) {
+    if(!payload.referenceImage) return '';
+    const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
+    const model=cfg.OLLAMA_VISION_MODEL||'qwen2.5vl:3b';
+    const image=payload.referenceImage.includes(',')?payload.referenceImage.split(',')[1]:payload.referenceImage;
+    const prompt=[
+      'Você é um analista visual de produtos. Sua única tarefa é descrever com precisão o produto da foto para outro assistente criar uma campanha.',
+      'Responda em português brasileiro, em JSON válido, sem criar propaganda ou ideias de vídeo.',
+      'Informe: identificacao_provavel, aparencia, cores_e_formato, componentes_visiveis, detalhes_que_podem_ser_afirmados, duvidas_ou_limites.',
+      'Descreva apenas o que está realmente visível ou legível. Não deduza materiais, marca, funções, medidas, conteúdo da embalagem ou acessórios que não estejam claros.',
+      'Se não tiver certeza, escreva "não identificável na imagem". Seja específico e conciso.'
+    ].join('\n');
+    const result=await requestOllamaJson(endpoint+'/api/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model,messages:[{role:'user',content:prompt,images:[image]}],format:'json',stream:false,keep_alive:'5m',options:{temperature:0.2,num_ctx:4096,num_predict:700}})
+    },120000);
+    const raw=String(result?.message?.content||'').trim();
+    if(!raw)throw new Error('A IA local não conseguiu descrever a foto.');
+    const cleaned=raw.replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'');
+    try {
+      const parsed=JSON.parse(cleaned);
+      return Object.entries(parsed).map(([key,value])=>key+': '+(Array.isArray(value)?value.join(', '):String(value??''))).join('\n');
+    } catch {
+      if(raw.length<30)throw new Error('A descrição visual retornada pela IA local ficou incompleta.');
+      return raw.slice(0,5000);
+    }
+  }
+
   async function callOnlineCampaign(payload) {
     const {data:{session}}=await client.auth.getSession();
     if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente para usar a IA online.');
@@ -595,7 +623,12 @@
       if(mode==='chatgpt') {
         const handoffPayload={...payload};
         delete handoffPayload.referenceImage;
-        const prompt=campaignPrompt(handoffPayload)+"\\n\\nIMPORTANTE PARA O USUÁRIO: se houver foto de referência, ela será anexada separadamente nesta conversa. Retorne somente o objeto JSON completo, sem bloco Markdown, para que o usuário possa importar no Radar.";
+        if(photoFile) {
+          if(photoStatus())photoStatus().textContent='IA local analisando visualmente o produto…';
+          handoffPayload.product.visual_analysis=await describeProductWithLocalVision(payload);
+          if(photoStatus())photoStatus().textContent='Descrição local concluída. Preparando pedido para o ChatGPT…';
+        }
+        const prompt=campaignPrompt(handoffPayload)+"\\n\\nANÁLISE VISUAL FEITA PELA IA LOCAL: use-a como apoio, não como verdade absoluta. A foto original será anexada pelo usuário nesta conversa. Confira a imagem e a descrição em conjunto; se houver divergência, priorize o que estiver claramente visível. Não invente características ausentes. Retorne somente o objeto JSON completo, sem bloco Markdown, para importar no Radar.";
         $('#chatgptResponse').value='';
         $('#chatgptHandoff').classList.remove('hidden');
         $('#studioPreview').innerHTML='<div class="callout"><b>Pedido preparado.</b><p>Copie o pedido, envie nesta conversa e anexe a foto do produto se tiver uma. Depois cole a resposta JSON no campo abaixo para importar.</p></div>';
