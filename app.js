@@ -256,6 +256,8 @@
     $('#studioIntensity').value='3';
     $('#persuasionValue').textContent='3/5';
     $('#studioReferenceImage').value='';
+    $('#chatgptHandoff')?.classList.add('hidden');
+    if($('#chatgptResponse'))$('#chatgptResponse').value='';
     studioVariation=0;
     $('#imageResult').classList.add('hidden');
     $('#generatedCampaignImage').removeAttribute('src');
