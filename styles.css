@@ -212,3 +212,5 @@
 .studio-photo-preview{display:block;width:100%;max-width:420px;margin:12px auto;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .studio-photo-preview img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain;border-radius:10px}
 .studio-photo-preview p{margin:9px 0 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+
+.chatgpt-handoff{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:10px}.chatgpt-handoff h4{margin:0;color:var(--lime)}.chatgpt-handoff p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}.chatgpt-handoff textarea{width:100%;min-height:180px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d1927;color:var(--text);resize:vertical;font:12px/1.55 ui-monospace,monospace}.chatgpt-handoff button{width:100%}
