@@ -281,14 +281,23 @@
     $('#copyAllShopee').addEventListener('click',()=>copyText(campaignText(activeCampaign)));
   }
   function campaignPrompt(payload) {
-    return "Você é diretor criativo de vídeos curtos para Shopee Video. Responda somente JSON válido em português brasileiro.\\n"+
-      "REGRA PRINCIPAL: NÃO faça vídeo de catálogo e NÃO narre o óbvio que já aparece na imagem. Não diga apenas que o produto é um cortador, que tem lâminas ou que é multifuncional. A narração deve despertar curiosidade, identificação ou surpresa e acrescentar uma ideia que a imagem sozinha não conta.\\n"+
-      "Crie argumentos específicos, não frases genéricas, elogios vazios ou promessas exageradas. Não invente funções, materiais, resultados, acessórios, avaliações, descontos, urgência ou benefícios não confirmados. Não invente cenários fantasiosos.\\n"+
-      "Crie DOIS CONCEITOS realmente diferentes. Vídeo 1: curiosidade ou quebra de padrão. Vídeo 2: outra situação cotidiana, dúvida ou objeção real. Cada um com 15–25 segundos e 5–6 cenas.\\n"+
-      "Para cada vídeo gere opening_text (frase curta na tela nos primeiros 1–2 segundos, até 7 palavras), hook (gancho falado diferente do texto na tela), script (narração completa, natural e pronta para voz; não descreva câmera, cenário ou o óbvio), scenes como ARRAY JSON com exatamente 5 objetos, cada um contendo time, visual e on_screen_text curto (não use objeto com chaves numeradas; não omita cenas), cta e video_prompt (prompt visual completo para Create YouTube).\\n"+
-      "O video_prompt deve pedir vídeo vertical 9:16, definir sequência visual, ambiente plausível, ritmo, cortes, enquadramentos e movimentos de câmera. Mostrar o produto em contexto; demonstrar funções apenas se confirmadas. Não incluir narração, diálogos ou texto legível gerado pela IA. Se houver foto, preservar formato, cores, proporções, peças e logotipo. Não inventar acessórios nem alterar o produto.\\n"+
-      "A narração deve vender o motivo para continuar assistindo, não descrever o objeto. A estratégia deve explicar o ângulo criativo e por que chama atenção. Legenda específica e hashtags com #. DADOS DO PRODUTO: "+JSON.stringify(payload)+"\\n"+
-      "Retorne JSON com identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, opening_text, hook, script, scenes, cta, video_prompt, opening_text_2, hook_2, script_2, scenes_2, cta_2, video_prompt_2, caption e hashtags. Não retorne image_prompt. Se não houver informação suficiente, use apresentação visual honesta sem atribuir função."; 
+    return [
+      "PAPEL: diretor criativo especialista em vídeos curtos de afiliados no Brasil. Prioridade: RETENÇÃO e CLIQUES, não descrever o produto.",
+      "Crie dois conceitos Shopee Video 9:16 realmente diferentes, prontos para produção. Responda somente JSON válido em português brasileiro.",
+      "PROIBIDO: propaganda genérica, catálogo, 'descubra como', 'bem-vindo à sua cozinha', 'seu novo aliado', 'transforme sua cozinha', 'nunca foi tão fácil', 'compre agora e transforme'. Não comece dizendo o nome do produto nem narre o óbvio da imagem.",
+      "GANCHO: use tensão, dúvida, hábito, erro, comparação visual ou curiosidade específica. Abertura na tela (até 7 palavras) e gancho falado devem se complementar, sem repetir.",
+      "NARRAÇÃO: voz natural, coloquial, 35–65 palavras, frases curtas. Não descreva câmera/cenas, não use linguagem corporativa e não repita o gancho.",
+      "VÍDEO 1: curiosidade, quebra de padrão ou identificação. VÍDEO 2: outra motivação (análise do conjunto, demonstração confirmada, dúvida de compra ou situação diferente). Mude argumento, gancho, narração, sequência, abertura e CTA.",
+      "CENAS: exatamente 5 cenas concretas e filmáveis, com time, visual e on_screen_text. Cada cena avança a história. Não use preenchimentos como 'mostrar o produto', 'segunda composição' ou 'destacar detalhe'.",
+      "PROMPTS CREATE YOUTUBE: cada prompt autossuficiente com pelo menos 500 caracteres. Inclua 9:16, 15–25 s, ambiente plausível, sequência das 5 cenas, enquadramentos, movimentos, ritmo, cortes, luz, continuidade e uso da foto como referência. Não peça texto legível, narração ou diálogo gerado. Preserve fielmente produto, cores, proporções, peças e logotipo. Não invente funções ou acessórios.",
+      "CTA natural, sem 'compre agora' automático. Legenda curta e hashtags específicas.",
+      "FIDELIDADE: use apenas fatos informados no nome, detalhes e foto. Não invente funções, materiais, avaliações, descontos, urgência, estoque ou resultados.",
+      "EXEMPLO DE TOM BOM para utensílio: 'Quanto tempo você perde nessa parte?' / 'Tem uma parte do preparo que parece pequena, mas toma um tempão. E é justamente nela que vale prestar atenção antes de escolher um utensílio.' Adapte sem copiar.",
+      "EXEMPLOS RUINS: 'Sua cozinha nunca foi tão versátil', 'Bem-vindo à sua cozinha', 'Introduzimos o cortador multifuncional', 'Compre agora e transforme sua cozinha'.",
+      "Explique em uma frase a estratégia e por que chama atenção. Se auto, escolha a melhor.",
+      "DADOS DO PRODUTO: "+JSON.stringify(payload),
+      "Retorne: identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, opening_text, hook, script, scenes, cta, video_prompt, opening_text_2, hook_2, script_2, scenes_2, cta_2, video_prompt_2, caption e hashtags. Não retorne image_prompt."
+    ].join("\\n");
   }
   async function requestOllamaJson(url, options, timeoutMs=90000) {
     const controller=new AbortController();
@@ -487,15 +496,26 @@
         referenceImage:photoFile?await fileToDataUrl(photoFile):null
       };
       let d,provider;
-      if(mode==='online') {
-        d=await callOnlineCampaign(payload);
-        provider=photoFile?'IA online com visão':'IA online';
+      if(mode==='online'||mode==='auto') {
+        try {
+          d=await callOnlineCampaign(payload);
+          provider=photoFile?'IA online com visão':'IA online';
+        } catch(onlineError) {
+          if(mode==='online')throw onlineError;
+          try {
+            d=photoFile?await callOllamaVisionCampaign(payload):await callOllamaCampaign(payload);
+            provider=photoFile?'Qwen 2.5-VL local (reserva)':'Ollama local (reserva)';
+            toast('A IA online não ficou disponível. Foi usada a geração local como reserva.');
+          } catch(localError) {
+            throw new Error(`IA online: ${onlineError.message} | Ollama local: ${localError.message}`);
+          }
+        }
       } else {
         try {
           d=photoFile?await callOllamaVisionCampaign(payload):await callOllamaCampaign(payload);
           provider=photoFile?'Qwen 2.5-VL local':'Ollama local';
         } catch(localError) {
-          throw new Error(`Falha na geração local: ${localError.message} Nenhum serviço online foi chamado. Você pode tentar novamente.`);
+          throw new Error(`Falha na geração local: ${localError.message} Nenhum serviço online foi chamado.`);
         }
       }
       const previous=activeCampaign||{};
