@@ -429,16 +429,18 @@
     const missing=[];
     if(opening.length<5)missing.push('abertura específica');
     if(hook.length<12)missing.push('gancho falado');
-    if(script.split(/\s+/).filter(Boolean).length<30)missing.push('narração completa (mínimo de 30 palavras)');
+    if(script.split(/\s+/).filter(Boolean).length<35)missing.push('narração completa (mínimo de 35 palavras)');
     if(scenes.length!==5)missing.push('exatamente cinco cenas concretas');
-    if(prompt.length<450)missing.push('prompt Create YouTube detalhado');
+    if(scenes.some(scene=>scene.visual.length<35))missing.push('descrição específica em cada cena (mínimo de 35 caracteres)');
+    if(new Set(scenes.map(scene=>scene.visual.toLocaleLowerCase('pt-BR').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim())).size!==scenes.length)missing.push('cinco cenas sem repetição');
+    if(prompt.length<500)missing.push('prompt Create YouTube detalhado (mínimo de 500 caracteres)');
     const generic=/^(mostrar o produto|mostrar a situação|destacar visualmente|apresentar o produto|fazer um close|encerrar com|mostrar em uso|cena de abertura)/i;
     if(scenes.some(scene=>generic.test(scene.visual)))missing.push('cenas específicas, sem preenchimento genérico');
     const english=/\b(the|and|with|your|this|that|are|you|how|shop|discover|ultimate|kitchen|introducing|imagine|game changer|showcase|product|video)\b/i;
     if([opening,hook,script,...scenes.map(x=>x.visual),prompt].some(value=>english.test(value)))missing.push('português brasileiro em todos os campos');
     if(missing.length)throw new Error('Vídeo '+number+' reprovado na revisão: '+missing.join('; ')+'. A etapa será considerada incompleta.');
     return {opening_text:opening,hook,script,scenes,cta,video_prompt:prompt,
-      strategy:text(root.strategy||root.estrategia),strategy_reason:text(root.strategy_reason||root.strategy_explanation||root.motivo_estrategia)};
+      strategy:text(root.strategy||root.estrategia),strategy_reason:text(root.strategy_reason||root.strategy_explanation||root.motivo_estrategia),caption:text(root.caption||root.legenda),hashtags:text(root.hashtags||root.tags)};
   }
 
   function singleVideoPrompt(payload, number, previous=null) {
@@ -460,6 +462,7 @@
       'CENAS: exatamente cinco cenas filmáveis, cada uma com tempo, ação concreta, objetos visíveis, participação real do produto, enquadramento/movimento quando útil e avanço narrativo. Evite "mostrar o produto", "fazer um close" ou qualquer instrução vaga. Inclua texto curto na tela quando útil.',
       'PROMPT CREATE YOUTUBE: no mínimo 500 caracteres, autossuficiente, vertical 9:16, duração 15–25 segundos, descreva ambiente plausível, as cinco cenas em ordem, enquadramentos, movimentos, ritmo, cortes, iluminação, continuidade e uso da foto como referência obrigatória. Não peça narração, diálogos ou textos legíveis gerados. Preserve fielmente aparência, cor, proporção, materiais aparentes, peças e logotipo. Não invente funções nem acessórios.',
       'CTA: convite natural para conferir detalhes/preço/opções no anúncio, sem falsa urgência.',
+      'LEGENDA: crie uma legenda curta e natural, sem copiar a narração. HASHTAGS: gere de 3 a 6 hashtags específicas, em português, relacionadas ao produto e à categoria; não use tags genéricas aleatórias.',
       'Não use frases genéricas como "Descubra como", "Conheça essa novidade", "Transforme sua rotina", "o melhor produto" ou "compre agora". Não comece pelo nome completo do produto.',
       'Retorne objeto JSON com as chaves: strategy, strategy_reason, opening_text, hook, script, scenes (array com cinco objetos time, visual, on_screen_text), cta, video_prompt.'
     ].filter(Boolean).join('\n\n');
@@ -493,8 +496,8 @@
       alternative_strategy:second.strategy||'Outra abordagem: dúvida de compra ou demonstração específica',
       opening_text:first.opening_text,hook:first.hook,script:first.script,scenes:first.scenes,cta:first.cta,video_prompt:first.video_prompt,
       opening_text_2:second.opening_text,hook_2:second.hook,script_2:second.script,scenes_2:second.scenes,cta_2:second.cta,video_prompt_2:second.video_prompt,
-      caption:'Confira os detalhes do produto e veja as informações disponíveis no anúncio.',
-      hashtags:'#Shopee #Achadinhos #DicasDeCompra'
+      caption:first.caption||'Confira os detalhes do produto e veja as informações disponíveis no anúncio.',
+      hashtags:(first.hashtags||'#Shopee #Achadinhos #DicasDeCompra').split(/\\s+/).filter(Boolean).map(tag=>tag.startsWith('#')?tag:'#'+tag).join(' ')
     };
   }
 
