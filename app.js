@@ -396,44 +396,115 @@
     data.hashtags=[...new Set(parts.map(t=>'#'+t.replace(/^#+/,'')))].join(' ');
     return data;
   }
-  async function callOllamaCampaign(payload) {
+  function parseSingleVideoResponse(result, number) {
+    const raw=String(result?.message?.content||'').trim();
+    if(!raw)throw new Error('O Ollama não retornou conteúdo para o vídeo '+number+'.');
+    const cleaned=raw.replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'');
+    const first=cleaned.indexOf('{'),last=cleaned.lastIndexOf('}');
+    let data;
+    for(const candidate of [cleaned,first>=0&&last>first?cleaned.slice(first,last+1):'']){
+      if(!candidate)continue;
+      try{data=JSON.parse(candidate);break;}catch{}
+    }
+    if(!data)throw new Error('O JSON do vídeo '+number+' veio incompleto. Gere novamente esta etapa.');
+    const root=data.video||data.concept||data.conceito||data.result||data;
+    const pick=(...values)=>values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
+    const text=v=>String(v??'').trim();
+    const opening=text(pick(root.opening_text,root.opening,root.abertura,root.texto_abertura,root.on_screen_hook));
+    const hook=text(pick(root.hook,root.gancho,root.opening_hook));
+    const script=text(pick(root.script,root.narration,root.narracao,root.roteiro,root.voiceover,root.fala));
+    const cta=text(pick(root.cta,root.call_to_action,root.chamada_acao));
+    const prompt=text(pick(root.video_prompt,root.prompt_video,root.prompt_create_youtube,root.create_youtube_prompt,root.prompt));
+    let scenes=pick(root.scenes,root.cenas,root.storyboard,root.shots,root.sequence,root.sequencia)||[];
+    if(typeof scenes==='string'){
+      try{scenes=JSON.parse(scenes);}catch{scenes=scenes.split(/\n+|(?=\bcena\s*\d+\s*[:.-])/i).filter(Boolean);}
+    }
+    if(!Array.isArray(scenes)&&scenes&&typeof scenes==='object')scenes=Object.values(scenes);
+    if(!Array.isArray(scenes))scenes=[];
+    scenes=scenes.map((scene,index)=>{
+      if(typeof scene==='string')return {time:String(index+1),visual:scene.trim(),on_screen_text:''};
+      if(Array.isArray(scene))return {time:text(scene[0]||index+1),visual:text(scene[1]||scene[0]),on_screen_text:text(scene[2])};
+      return {time:text(scene?.time||scene?.duration||scene?.tempo||index+1),visual:text(scene?.visual||scene?.action||scene?.description||scene?.shot||scene?.cena),on_screen_text:text(scene?.on_screen_text||scene?.text||scene?.overlay||scene?.texto)};
+    }).filter(scene=>scene.visual);
+    const missing=[];
+    if(opening.length<5)missing.push('abertura específica');
+    if(hook.length<12)missing.push('gancho falado');
+    if(script.split(/\s+/).filter(Boolean).length<30)missing.push('narração completa (mínimo de 30 palavras)');
+    if(scenes.length!==5)missing.push('exatamente cinco cenas concretas');
+    if(prompt.length<450)missing.push('prompt Create YouTube detalhado');
+    const generic=/^(mostrar o produto|mostrar a situação|destacar visualmente|apresentar o produto|fazer um close|encerrar com|mostrar em uso|cena de abertura)/i;
+    if(scenes.some(scene=>generic.test(scene.visual)))missing.push('cenas específicas, sem preenchimento genérico');
+    const english=/\b(the|and|with|your|this|that|are|you|how|shop|discover|ultimate|kitchen|introducing|imagine|game changer|showcase|product|video)\b/i;
+    if([opening,hook,script,...scenes.map(x=>x.visual),prompt].some(value=>english.test(value)))missing.push('português brasileiro em todos os campos');
+    if(missing.length)throw new Error('Vídeo '+number+' reprovado na revisão: '+missing.join('; ')+'. A etapa será considerada incompleta.');
+    return {opening_text:opening,hook,script,scenes,cta,video_prompt:prompt,
+      strategy:text(root.strategy||root.estrategia),strategy_reason:text(root.strategy_reason||root.strategy_explanation||root.motivo_estrategia)};
+  }
+
+  function singleVideoPrompt(payload, number, previous=null) {
+    const p=payload.product||{};
+    const angle=number===1
+      ?'CONCEITO 1: comece por uma situação cotidiana, curiosidade específica ou quebra de padrão. Não apresente o produto como catálogo.'
+      :'CONCEITO 2: crie uma abordagem realmente diferente da primeira. Escolha outra motivação, dúvida ou característica confirmada. Não reutilize abertura, gancho, narração, cenas, argumento nem CTA do vídeo anterior.';
+    return [
+      'Você é diretor criativo de vídeos curtos de afiliados no Brasil. Seu trabalho é criar um vídeo que interrompa a rolagem, mantenha atenção e gere curiosidade legítima para clicar.',
+      'IDIOMA: português brasileiro natural em absolutamente todos os campos. Responda somente JSON válido.',
+      'PRODUTO: '+JSON.stringify({name:p.name,category:p.category,price:p.price,notes:p.notes,details:payload.details||''}),
+      'OBJETIVO: '+(payload.goal||'clicks')+'. TOM: '+(payload.tone||'balanced')+'. Intensidade: '+(payload.intensity||3)+'/5.',
+      angle,
+      previous?'IDEIA JÁ USADA NO VÍDEO 1 (não copiar nem parafrasear): '+JSON.stringify({opening:previous.opening_text,hook:previous.hook,script:previous.script,scenes:previous.scenes.map(x=>x.visual),strategy:previous.strategy}):'',
+      'FIDELIDADE: use apenas fatos presentes nos dados e na foto. Não invente funções, materiais, acessórios, avaliações, resultados, descontos, estoque, urgência ou depoimentos. Se algo não estiver confirmado, não afirme.',
+      'ABERTURA NA TELA: 3 a 8 palavras, específica e curiosa. Não repetir o gancho falado.',
+      'GANCHO: primeira frase falada, natural e forte; deve complementar a abertura.',
+      'NARRAÇÃO: entre 35 e 65 palavras, coloquial, frases curtas. Não descreva câmera nem repita o gancho. Faça uma pequena história: identificação, desenvolvimento, demonstração verdadeira e convite.',
+      'CENAS: exatamente cinco cenas filmáveis, cada uma com tempo, ação concreta, objetos visíveis, participação real do produto, enquadramento/movimento quando útil e avanço narrativo. Evite "mostrar o produto", "fazer um close" ou qualquer instrução vaga. Inclua texto curto na tela quando útil.',
+      'PROMPT CREATE YOUTUBE: no mínimo 500 caracteres, autossuficiente, vertical 9:16, duração 15–25 segundos, descreva ambiente plausível, as cinco cenas em ordem, enquadramentos, movimentos, ritmo, cortes, iluminação, continuidade e uso da foto como referência obrigatória. Não peça narração, diálogos ou textos legíveis gerados. Preserve fielmente aparência, cor, proporção, materiais aparentes, peças e logotipo. Não invente funções nem acessórios.',
+      'CTA: convite natural para conferir detalhes/preço/opções no anúncio, sem falsa urgência.',
+      'Não use frases genéricas como "Descubra como", "Conheça essa novidade", "Transforme sua rotina", "o melhor produto" ou "compre agora". Não comece pelo nome completo do produto.',
+      'Retorne objeto JSON com as chaves: strategy, strategy_reason, opening_text, hook, script, scenes (array com cinco objetos time, visual, on_screen_text), cta, video_prompt.'
+    ].filter(Boolean).join('\n\n');
+  }
+
+  async function requestSingleOllamaVideo(payload, number, vision=false, previous=null) {
     const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
-    const model=cfg.OLLAMA_MODEL||'meu-assistente';
-    const result=await requestOllamaJson(`${endpoint}/api/chat`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model,
-        messages:[{role:'user',content:campaignPrompt(payload)+'\\n\\nATENÇÃO: os dois vídeos precisam ser ideias diferentes. O segundo deve partir de outra situação, outro argumento e outra sequência narrativa. Não reutilize frases nem estrutura do primeiro.'}],
-        format:'json',
-        stream:false,
-        keep_alive:'2m',
-        options:{temperature:0.65,num_ctx:4096,num_predict:2000}
-      })
+    const model=vision?(cfg.OLLAMA_VISION_MODEL||'qwen2.5vl:3b'):(cfg.OLLAMA_MODEL||'meu-assistente');
+    const prompt=singleVideoPrompt(payload,number,previous)+(vision?'\n\nAnalise a imagem anexada. Identifique o produto e use somente detalhes visíveis ou legíveis. A imagem é a referência visual obrigatória.':'');
+    const message={role:'user',content:prompt};
+    if(vision&&payload.referenceImage)message.images=[payload.referenceImage.includes(',')?payload.referenceImage.split(',')[1]:payload.referenceImage];
+    const result=await requestOllamaJson(endpoint+'/api/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model,messages:[message],format:'json',stream:false,keep_alive:'5m',
+        options:{temperature:number===1?0.55:0.65,num_ctx:4096,num_predict:1250}})
     });
-    return parseOllamaCampaignResponse(result);
+    return parseSingleVideoResponse(result,number);
+  }
+
+  async function generateLocalCampaign(payload, vision=false) {
+    const first=await requestSingleOllamaVideo(payload,1,vision,null);
+    const second=await requestSingleOllamaVideo(payload,2,vision,first);
+    const normalize=value=>String(value||'').toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    if(normalize(first.hook)===normalize(second.hook)||normalize(first.script)===normalize(second.script))
+      throw new Error('A revisão detectou repetição entre os dois vídeos. Gere novamente para obter conceitos realmente diferentes.');
+    return {
+      identified_product_name:payload.product?.name||'',
+      strategy:first.strategy||'Dois conceitos criativos complementares',
+      strategy_reason:first.strategy_reason||'O primeiro vídeo trabalha uma situação de identificação; o segundo explora uma motivação diferente.',
+      recommended_strategy:first.strategy||'Curiosidade + demonstração',
+      alternative_strategy:second.strategy||'Outra abordagem: dúvida de compra ou demonstração específica',
+      opening_text:first.opening_text,hook:first.hook,script:first.script,scenes:first.scenes,cta:first.cta,video_prompt:first.video_prompt,
+      opening_text_2:second.opening_text,hook_2:second.hook,script_2:second.script,scenes_2:second.scenes,cta_2:second.cta,video_prompt_2:second.video_prompt,
+      caption:'Confira os detalhes do produto e veja as informações disponíveis no anúncio.',
+      hashtags:'#Shopee #Achadinhos #DicasDeCompra'
+    };
+  }
+
+  async function callOllamaCampaign(payload) {
+    return generateLocalCampaign(payload,false);
   }
 
   async function callOllamaVisionCampaign(payload) {
     if(!payload.referenceImage)throw new Error('Selecione uma foto para usar o modelo de visão.');
-    const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
-    const model=cfg.OLLAMA_VISION_MODEL||'qwen2.5vl:3b';
-    const {referenceImage,...promptPayload}=payload;
-    const imageBase64=referenceImage.includes(',')?referenceImage.split(',')[1]:referenceImage;
-    const prompt=campaignPrompt(promptPayload)+'\n\nAnalise a imagem anexada. Identifique o produto e descreva somente características visíveis ou legíveis. Use a foto como referência obrigatória para os dois roteiros. Se não conseguir confirmar uma característica, não a invente. O segundo vídeo deve ter conceito, situação, argumento e sequência visual diferentes do primeiro; não repita frases nem estrutura.';
-    const result=await requestOllamaJson(`${endpoint}/api/chat`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model,
-        messages:[{role:'user',content:prompt,images:[imageBase64]}],
-        format:'json',
-        stream:false,
-        keep_alive:'2m',
-        options:{temperature:0.3,num_ctx:4096,num_predict:1800}
-      })
-    });
-    return parseOllamaCampaignResponse(result);
+    return generateLocalCampaign(payload,true);
   }
 
   async function callOnlineCampaign(payload) {
