@@ -292,13 +292,13 @@
       </div>
 
       <div class="ai-provider-row">
-        <label for="aiProvider">Motor de IA para texto</label>
+        <label for="aiProvider">Como deseja gerar os textos?</label>
         <select id="aiProvider">
-          <option value="auto" selected>Automático — IA online primeiro, Ollama como reserva</option>
-          <option value="local">Somente Ollama (offline)</option>
-          <option value="online">Somente IA online</option>
+          <option value="chatgpt" selected>ChatGPT daqui — sem API e sem créditos externos</option>
+          <option value="local">Ollama no seu computador (offline)</option>
+          <option value="online">API online configurada (pode ter custos)</option>
         </select>
-        <small>Automático prioriza o Diretor Criativo online; Ollama local é reserva. O uso online pode gerar custos na API.</small>
+        <small>No modo ChatGPT, o Radar prepara o pedido para copiar nesta conversa. Depois você cola aqui a resposta JSON para importar a campanha. Nenhuma API é chamada.</small>
       </div>
 
       <div class="studio-toolbar">
@@ -308,6 +308,16 @@
       </div>
 
       <div id="studioPreview" class="studio-preview"></div>
+
+      <section id="chatgptHandoff" class="chatgpt-handoff hidden">
+        <h4>Usar o ChatGPT desta conversa</h4>
+        <p>1. Copie o pedido abaixo e envie nesta conversa. Se tiver uma foto, anexe a foto também.</p>
+        <button id="copyChatGPTPrompt" class="secondary" type="button">Copiar pedido para o ChatGPT</button>
+        <label for="chatgptResponse">2. Cole aqui a resposta JSON completa que eu devolver</label>
+        <textarea id="chatgptResponse" rows="9" spellcheck="false" placeholder="Cole aqui o JSON da campanha..."></textarea>
+        <button id="importChatGPTResponse" class="primary" type="button">Importar campanha para o Radar</button>
+        <p class="tiny muted">A geração acontece nesta conversa, não dentro do aplicativo. O Radar não envia dados para serviços externos nesse modo.</p>
+      </section>
 
       <div id="imageResult" class="image-result hidden">
         <div class="image-result-head"><b>Imagem da campanha</b><span id="imageStatus" class="muted">Pronta para gerar</span></div>
