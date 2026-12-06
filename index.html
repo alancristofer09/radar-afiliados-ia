@@ -298,7 +298,7 @@
           <option value="local">Ollama no seu computador (offline)</option>
           <option value="online">API online configurada (pode ter custos)</option>
         </select>
-        <small>No modo ChatGPT, o Radar prepara o pedido para copiar nesta conversa. Depois você cola aqui a resposta JSON para importar. Sem API externa; sujeito aos limites normais do ChatGPT.</small>
+        <small>No modo ChatGPT, a IA local primeiro descreve a foto do produto. O Radar inclui essa análise no pedido para esta conversa; depois você cola a campanha JSON para importar. Sem API externa.</small>
       </div>
 
       <div class="studio-toolbar">
@@ -311,7 +311,7 @@
 
       <section id="chatgptHandoff" class="chatgpt-handoff hidden">
         <h4>Usar o ChatGPT desta conversa</h4>
-        <p>1. Copie o pedido abaixo e envie nesta conversa. Se tiver uma foto, anexe a foto também.</p>
+        <p>1. A IA local analisa a foto e inclui a descrição no pedido. Copie-o, envie nesta conversa e anexe a mesma foto para conferência.</p>
         <button id="copyChatGPTPrompt" class="secondary" type="button">Copiar pedido para o ChatGPT</button>
         <label for="chatgptResponse">2. Cole aqui a resposta JSON completa que eu devolver</label>
         <textarea id="chatgptResponse" rows="9" spellcheck="false" placeholder="Cole aqui o JSON da campanha..."></textarea>
