@@ -1,5 +1,5 @@
 
-const CACHE = 'radar-afiliados-v34';
+const CACHE = 'radar-afiliados-v35';
 
 const ASSETS = [
   './',
