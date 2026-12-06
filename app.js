@@ -471,15 +471,44 @@
   async function requestSingleOllamaVideo(payload, number, vision=false, previous=null) {
     const endpoint=(cfg.OLLAMA_URL||'http://localhost:11434').replace(/\/$/,'');
     const model=vision?(cfg.OLLAMA_VISION_MODEL||'qwen2.5vl:3b'):(cfg.OLLAMA_MODEL||'meu-assistente');
-    const prompt=singleVideoPrompt(payload,number,previous)+(vision?'\n\nAnalise a imagem anexada. Identifique o produto e use somente detalhes visíveis ou legíveis. A imagem é a referência visual obrigatória.':'');
-    const message={role:'user',content:prompt};
-    if(vision&&payload.referenceImage)message.images=[payload.referenceImage.includes(',')?payload.referenceImage.split(',')[1]:payload.referenceImage];
-    const result=await requestOllamaJson(endpoint+'/api/chat',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model,messages:[message],format:'json',stream:false,keep_alive:'5m',
-        options:{temperature:number===1?0.55:0.65,num_ctx:4096,num_predict:1250}})
-    });
-    return parseSingleVideoResponse(result,number);
+    const basePrompt=singleVideoPrompt(payload,number,previous)+(vision?'\n\nAnalise a imagem anexada. Identifique o produto e use somente detalhes visíveis ou legíveis. A imagem é a referência visual obrigatória.':'');
+    const images=vision&&payload.referenceImage?[payload.referenceImage.includes(',')?payload.referenceImage.split(',')[1]:payload.referenceImage]:undefined;
+    const send=async(messages,maxTokens)=>{
+      const result=await requestOllamaJson(endpoint+'/api/chat',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model,messages,format:'json',stream:false,keep_alive:'5m',
+          options:{temperature:number===1?0.55:0.65,num_ctx:4096,num_predict:maxTokens}})
+      });
+      return result;
+    };
+    const message={role:'user',content:basePrompt};
+    if(images)message.images=images;
+    const firstResult=await send([message],1800);
+    try {
+      return parseSingleVideoResponse(firstResult,number);
+    } catch(firstError) {
+      const raw=String(firstResult?.message?.content||'').slice(0,10000);
+      const repairMessage={
+        role:'user',
+        content:[
+          'REVISÃO E CORREÇÃO OBRIGATÓRIA DO VÍDEO '+number+'. A primeira resposta foi reprovada pelo validador.',
+          'MOTIVOS EXATOS: '+firstError.message,
+          'Não explique nem peça desculpas. Corrija somente os problemas apontados, preserve as partes boas e devolva o objeto JSON COMPLETO com todas as chaves obrigatórias.',
+          'Regras: português brasileiro; exatamente cinco cenas diferentes e específicas; narração com 35 a 65 palavras; prompt Create YouTube autossuficiente com pelo menos 500 caracteres. Cada cena precisa descrever uma ação diferente e avançar a história. Não repita a mesma frase com palavras trocadas.',
+          'Mantenha fidelidade absoluta aos fatos e ao produto. Não invente funções, acessórios, materiais ou resultados. Se não houver informação suficiente para uma demonstração, construa cenas de apresentação visual fiel e contexto cotidiano, sem atribuir funções desconhecidas.',
+          'JSON ORIGINAL PARA CORRIGIR:',
+          raw,
+          'Retorne somente JSON válido com: strategy, strategy_reason, opening_text, hook, script, scenes (cinco objetos time, visual, on_screen_text), cta, video_prompt, caption, hashtags.'
+        ].join('\n\n')
+      };
+      if(images)repairMessage.images=images;
+      const repaired=await send([repairMessage],2000);
+      try {
+        return parseSingleVideoResponse(repaired,number);
+      } catch(repairError) {
+        throw new Error(firstError.message+' A tentativa automática de correção também falhou: '+repairError.message);
+      }
+    }
   }
 
   async function generateLocalCampaign(payload, vision=false) {
