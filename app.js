@@ -464,7 +464,7 @@
       'CTA: convite natural para conferir detalhes/preço/opções no anúncio, sem falsa urgência.',
       'LEGENDA: crie uma legenda curta e natural, sem copiar a narração. HASHTAGS: gere de 3 a 6 hashtags específicas, em português, relacionadas ao produto e à categoria; não use tags genéricas aleatórias.',
       'Não use frases genéricas como "Descubra como", "Conheça essa novidade", "Transforme sua rotina", "o melhor produto" ou "compre agora". Não comece pelo nome completo do produto.',
-      'Retorne objeto JSON com as chaves: strategy, strategy_reason, opening_text, hook, script, scenes (array com cinco objetos time, visual, on_screen_text), cta, video_prompt.'
+      'Retorne objeto JSON com as chaves: strategy, strategy_reason, opening_text, hook, script, scenes (array com cinco objetos time, visual, on_screen_text), cta, video_prompt, caption, hashtags.'
     ].filter(Boolean).join('\n\n');
   }
 
