@@ -501,7 +501,7 @@
           d=await callOnlineCampaign(payload);
           provider=photoFile?'IA online com visão':'IA online';
         } catch(onlineError) {
-          if(mode==='online')throw onlineError;
+          if(mode==='online'||/revisão criativa reprovou|conceitos repetidos|cenas primeiro|cenas segundo|prompt Create YouTube/i.test(onlineError.message||''))throw onlineError;
           try {
             d=photoFile?await callOllamaVisionCampaign(payload):await callOllamaCampaign(payload);
             provider=photoFile?'Qwen 2.5-VL local (reserva)':'Ollama local (reserva)';
