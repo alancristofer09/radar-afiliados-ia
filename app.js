@@ -299,7 +299,7 @@
       "Retorne: identified_product_name, strategy, strategy_reason, recommended_strategy, alternative_strategy, opening_text, hook, script, scenes, cta, video_prompt, opening_text_2, hook_2, script_2, scenes_2, cta_2, video_prompt_2, caption e hashtags. Não retorne image_prompt."
     ].join("\\n");
   }
-  async function requestOllamaJson(url, options, timeoutMs=90000) {
+  async function requestOllamaJson(url, options, timeoutMs=180000) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),timeoutMs);
     try {
@@ -310,7 +310,7 @@
       if(!response.ok)throw new Error(result?.error||`Ollama respondeu com erro HTTP ${response.status}. Verifique se ele está aberto no computador.`);
       return result;
     } catch(error) {
-      if(error.name==='AbortError')throw new Error('O Ollama demorou mais de 90 segundos para responder. Verifique se o modelo está carregado no computador e tente novamente.');
+      if(error.name==='AbortError')throw new Error('O Ollama demorou mais de 3 minutos para responder. O modelo local pode estar lento para esta tarefa; tente novamente com uma foto menor ou sem foto.');
       if(error instanceof TypeError)throw new Error('Não foi possível conectar ao Ollama neste navegador. Verifique se o Ollama está aberto e se a permissão de acesso local está liberada.');
       throw error;
     } finally {
@@ -417,7 +417,7 @@
         format:'json',
         stream:false,
         keep_alive:'2m',
-        options:{temperature:0.65,num_ctx:4096,num_predict:2600}
+        options:{temperature:0.65,num_ctx:4096,num_predict:2000}
       })
     });
     return parseOllamaCampaignResponse(result);
@@ -439,7 +439,7 @@
         format:'json',
         stream:false,
         keep_alive:'2m',
-        options:{temperature:0.3,num_ctx:4096,num_predict:2600}
+        options:{temperature:0.3,num_ctx:4096,num_predict:1800}
       })
     });
     return parseOllamaCampaignResponse(result);
