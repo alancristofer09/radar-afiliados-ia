@@ -558,7 +558,7 @@
         referenceImage:photoFile?await fileToDataUrl(photoFile):null
       };
       let d,provider;
-      if(mode==='online'||mode==='auto') {
+      if(mode==='online') {
         try {
           d=await callOnlineCampaign(payload);
           provider=photoFile?'IA online com visão':'IA online';
