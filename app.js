@@ -590,6 +590,21 @@
         referenceImage:photoFile?await fileToDataUrl(photoFile):null
       };
       let d,provider;
+      if(mode==='chatgpt') {
+        const handoffPayload={...payload};
+        delete handoffPayload.referenceImage;
+        const prompt=campaignPrompt(handoffPayload)+"\\n\\nIMPORTANTE PARA O USUÁRIO: se houver foto de referência, ela será anexada separadamente nesta conversa. Retorne somente o objeto JSON completo, sem bloco Markdown, para que o usuário possa importar no Radar.";
+        $('#chatgptResponse').value='';
+        $('#chatgptHandoff').classList.remove('hidden');
+        $('#studioPreview').innerHTML='<div class="callout"><b>Pedido preparado.</b><p>Copie o pedido, envie nesta conversa e anexe a foto do produto se tiver uma. Depois cole a resposta JSON no campo abaixo para importar.</p></div>';
+        $('#copyChatGPTPrompt').onclick=()=>copyText(prompt);
+        $('#chatgptHandoff').scrollIntoView({behavior:'smooth',block:'nearest'});
+        await copyText(prompt);
+        if(photoStatus())photoStatus().textContent='Pedido preparado e copiado. Anexe a foto nesta conversa, se houver.';
+        toast('Pedido do ChatGPT copiado. Envie-o nesta conversa e depois importe a resposta.');
+        return;
+      }
+      $('#chatgptHandoff').classList.add('hidden');
       if(mode==='online') {
         try {
           d=await callOnlineCampaign(payload);
@@ -841,6 +856,23 @@
   });
   $('#generateContentAI').addEventListener('click',generateCampaignWithAI);
   $('#generateImageBtn').addEventListener('click',generateCampaignImage);
+  $('#importChatGPTResponse')?.addEventListener('click',()=>{
+    const raw=$('#chatgptResponse').value.trim();
+    if(!raw)return toast('Cole primeiro a resposta JSON do ChatGPT.');
+    try {
+      const data=parseOllamaCampaignResponse({message:{content:raw}});
+      const p=selectedProduct();
+      const name=p?.name||$('#freeProductName').value.trim()||data.identified_product_name||'Produto';
+      activeCampaign={...data,title:`${name} — Shopee Video`,style:'Shopee Video vertical 9:16',product_id:p?.id||null,platform:'Shopee Video',goal:'clicks'};
+      ['copyStudio','downloadStudio','saveStudio'].forEach(id=>$('#'+id).disabled=false);
+      renderStudioPreview(activeCampaign);
+      $('#chatgptHandoff').classList.add('hidden');
+      if($('#studioPhotoPreview p'))$('#studioPhotoPreview p').textContent='Campanha importada do ChatGPT. Confira os detalhes antes de publicar.';
+      toast('Campanha importada! Agora você pode copiar, baixar ou salvar no Radar.');
+    } catch(error) {
+      toast('Não foi possível importar: '+(error.message||'JSON inválido. Cole a resposta completa.'));
+    }
+  });
 
   $('#saveStudio').addEventListener('click',async()=>{
     if(!activeCampaign)return;
