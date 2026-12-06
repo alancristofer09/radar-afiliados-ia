@@ -360,7 +360,7 @@
       if(scenes.length>=5)return scenes.slice(0,6);
       const source=cleanText(prompt||script);
       if(!source)return scenes;
-      const chunks=source.split(/(?<=[.!?])\\s+|\\s*[;|]\\s*/).map(x=>x.trim()).filter(x=>x.length>12);
+      const chunks=source.split(/(?<=[.!?])\s+|\s*[;|]\s*/).map(x=>x.trim()).filter(x=>x.length>12);
       const result=[...scenes];
       for(const chunk of chunks){if(result.length>=5)break;if(!result.some(x=>x.visual===chunk))result.push({time:String(result.length+1),visual:chunk,on_screen_text:''});}
       const angles=[
