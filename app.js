@@ -321,8 +321,8 @@
     if(!data){const detail=raw.length>600?'A resposta parece ter sido cortada.':(parseError?.message||'JSON inválido.');throw new Error('O modelo respondeu, mas o JSON veio incompleto. '+detail+' Tente novamente.');}
     const cleanText=v=>String(v??'').trim();
     const pick=(...values)=>values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
-    const firstVideo=data.video1||data.video_1||data.video||{};
-    const secondVideo=data.video2||data.video_2||data.video_2_content||{};
+    const firstVideo=data.video1||data.video_1||data.video||data.concept1||data.conceito1||{};
+    const secondVideo=data.video2||data.video_2||data.video_2_content||data.concept2||data.conceito2||data.second_video||data.video_b||{};
     data.opening_text=pick(data.opening_text,data.opening_text_1,data.texto_abertura,data.abertura,firstVideo.opening_text,firstVideo.abertura);
     data.hook=pick(data.hook,data.gancho,firstVideo.hook,firstVideo.gancho);
     data.script=pick(data.script,data.narration,data.narracao,data.roteiro,firstVideo.script,firstVideo.narracao);
@@ -356,6 +356,25 @@
     };
     data.scenes=normalizeScenes(data.scenes);data.scenes_2=normalizeScenes(data.scenes_2);
     for(const key of ['opening_text','hook','script','cta','video_prompt','opening_text_2','hook_2','script_2','cta_2','video_prompt_2','caption'])data[key]=cleanText(data[key]);
+    const completeScenes=(scenes,prompt,script)=>{
+      if(scenes.length>=5)return scenes.slice(0,6);
+      const source=cleanText(prompt||script);
+      if(!source)return scenes;
+      const chunks=source.split(/(?<=[.!?])\\s+|\\s*[;|]\\s*/).map(x=>x.trim()).filter(x=>x.length>12);
+      const result=[...scenes];
+      for(const chunk of chunks){if(result.length>=5)break;if(!result.some(x=>x.visual===chunk))result.push({time:String(result.length+1),visual:chunk,on_screen_text:''});}
+      const angles=[
+        'Abrir com um enquadramento próximo do produto no contexto descrito, estabelecendo a situação.',
+        'Mostrar a situação ou necessidade apresentada na narração, sem acrescentar funções ao produto.',
+        'Destacar visualmente o detalhe do produto que já aparece na referência, sem alterar suas características.',
+        'Apresentar uma segunda composição da mesma situação, mantendo o produto fiel à referência.',
+        'Encerrar com um enquadramento claro do produto e espaço visual para a chamada final.'
+      ];
+      for(const angle of angles){if(result.length>=5)break;result.push({time:String(result.length+1),visual:angle,on_screen_text:''});}
+      return result.slice(0,5);
+    };
+    data.scenes=completeScenes(data.scenes,data.video_prompt,data.script);
+    data.scenes_2=completeScenes(data.scenes_2,data.video_prompt_2,data.script_2);
     if(!data.opening_text&&data.hook)data.opening_text=data.hook;
     if(!data.opening_text_2&&data.hook_2)data.opening_text_2=data.hook_2;
     if(!data.cta)data.cta='Confira os detalhes e o preço no link.';
@@ -363,8 +382,8 @@
     if(!data.video_prompt&&data.scenes.length)data.video_prompt='Crie um vídeo vertical 9:16, com cortes dinâmicos e aparência realista. Siga esta sequência visual sem inventar características do produto: '+data.scenes.map(x=>x.visual).join('; ')+'. Use a narração separadamente: '+data.script;
     if(!data.video_prompt_2&&data.scenes_2.length)data.video_prompt_2='Crie um vídeo vertical 9:16, com cortes dinâmicos e aparência realista. Siga esta sequência visual sem inventar características do produto: '+data.scenes_2.map(x=>x.visual).join('; ')+'. Use a narração separadamente: '+data.script_2;
     if(!data.caption)data.caption=data.script;
-    if(!data.opening_text||!data.hook||!data.script||!data.video_prompt||data.scenes.length<5)throw new Error('O modelo respondeu, mas faltaram campos no primeiro vídeo (cenas: '+data.scenes.length+'/5). Gere novamente.');
-    if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O modelo respondeu, mas faltaram campos no segundo vídeo (cenas: '+data.scenes_2.length+'/5). Gere novamente.');
+    if(!data.opening_text||!data.hook||!data.script||!data.video_prompt||data.scenes.length<5)throw new Error('O modelo não conseguiu montar os campos essenciais do primeiro vídeo. Tente novamente.');
+    if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O modelo não conseguiu montar os campos essenciais do segundo vídeo. Tente novamente.');
     const norm=v=>cleanText(v).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     if(norm(data.hook)===norm(data.hook_2)||norm(data.script)===norm(data.script_2))data.variation_warning='O modelo repetiu parte das ideias; revise o segundo conceito antes de publicar.';
     const generic=/^(descubra como|aproveite|conheça|transforme sua cozinha)/i;
