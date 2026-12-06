@@ -497,7 +497,7 @@
       opening_text:first.opening_text,hook:first.hook,script:first.script,scenes:first.scenes,cta:first.cta,video_prompt:first.video_prompt,
       opening_text_2:second.opening_text,hook_2:second.hook,script_2:second.script,scenes_2:second.scenes,cta_2:second.cta,video_prompt_2:second.video_prompt,
       caption:first.caption||'Confira os detalhes do produto e veja as informações disponíveis no anúncio.',
-      hashtags:(first.hashtags||'#Shopee #Achadinhos #DicasDeCompra').split(/\\s+/).filter(Boolean).map(tag=>tag.startsWith('#')?tag:'#'+tag).join(' ')
+      hashtags:(first.hashtags||'#Shopee #Achadinhos #DicasDeCompra').split(/\s+/).filter(Boolean).map(tag=>tag.startsWith('#')?tag:'#'+tag).join(' ')
     };
   }
 
