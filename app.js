@@ -283,12 +283,13 @@
   function campaignPrompt(payload) {
     return [
       "PAPEL: diretor criativo especialista em vídeos curtos de afiliados no Brasil. Prioridade: RETENÇÃO e CLIQUES, não descrever o produto.",
+      "IDIOMA OBRIGATÓRIO: escreva todos os campos em português brasileiro. Não use inglês em nenhuma parte.",
       "Crie dois conceitos Shopee Video 9:16 realmente diferentes, prontos para produção. Responda somente JSON válido em português brasileiro.",
       "PROIBIDO: propaganda genérica, catálogo, 'descubra como', 'bem-vindo à sua cozinha', 'seu novo aliado', 'transforme sua cozinha', 'nunca foi tão fácil', 'compre agora e transforme'. Não comece dizendo o nome do produto nem narre o óbvio da imagem.",
       "GANCHO: use tensão, dúvida, hábito, erro, comparação visual ou curiosidade específica. Abertura na tela (até 7 palavras) e gancho falado devem se complementar, sem repetir.",
       "NARRAÇÃO: voz natural, coloquial, 35–65 palavras, frases curtas. Não descreva câmera/cenas, não use linguagem corporativa e não repita o gancho.",
       "VÍDEO 1: curiosidade, quebra de padrão ou identificação. VÍDEO 2: outra motivação (análise do conjunto, demonstração confirmada, dúvida de compra ou situação diferente). Mude argumento, gancho, narração, sequência, abertura e CTA.",
-      "CENAS: exatamente 5 cenas concretas e filmáveis, com time, visual e on_screen_text. Cada cena avança a história. Não use preenchimentos como 'mostrar o produto', 'segunda composição' ou 'destacar detalhe'.",
+      "CENAS: exatamente 5 cenas concretas e filmáveis em cada vídeo. Descreva ações específicas, o que aparece e como cada cena avança a história. Nunca use frases genéricas ou cenas de preenchimento.",
       "PROMPTS CREATE YOUTUBE: cada prompt autossuficiente com pelo menos 500 caracteres. Inclua 9:16, 15–25 s, ambiente plausível, sequência das 5 cenas, enquadramentos, movimentos, ritmo, cortes, luz, continuidade e uso da foto como referência. Não peça texto legível, narração ou diálogo gerado. Preserve fielmente produto, cores, proporções, peças e logotipo. Não invente funções ou acessórios.",
       "CTA natural, sem 'compre agora' automático. Legenda curta e hashtags específicas.",
       "FIDELIDADE: use apenas fatos informados no nome, detalhes e foto. Não invente funções, materiais, avaliações, descontos, urgência, estoque ou resultados.",
@@ -369,32 +370,22 @@
     };
     data.scenes=normalizeScenes(data.scenes);data.scenes_2=normalizeScenes(data.scenes_2);
     for(const key of ['opening_text','hook','script','cta','video_prompt','opening_text_2','hook_2','script_2','cta_2','video_prompt_2','caption'])data[key]=cleanText(data[key]);
-    const completeScenes=(scenes,prompt,script)=>{
-      if(scenes.length>=5)return scenes.slice(0,6);
-      const source=cleanText(prompt||script);
-      if(!source)return scenes;
-      const chunks=source.split(/(?<=[.!?])\s+|\s*[;|]\s*/).map(x=>x.trim()).filter(x=>x.length>12);
-      const result=[...scenes];
-      for(const chunk of chunks){if(result.length>=5)break;if(!result.some(x=>x.visual===chunk))result.push({time:String(result.length+1),visual:chunk,on_screen_text:''});}
-      const angles=[
-        'Abrir com um enquadramento próximo do produto no contexto descrito, estabelecendo a situação.',
-        'Mostrar a situação ou necessidade apresentada na narração, sem acrescentar funções ao produto.',
-        'Destacar visualmente o detalhe do produto que já aparece na referência, sem alterar suas características.',
-        'Apresentar uma segunda composição da mesma situação, mantendo o produto fiel à referência.',
-        'Encerrar com um enquadramento claro do produto e espaço visual para a chamada final.'
-      ];
-      for(const angle of angles){if(result.length>=5)break;result.push({time:String(result.length+1),visual:angle,on_screen_text:''});}
-      return result.slice(0,5);
-    };
-    data.scenes=completeScenes(data.scenes,data.video_prompt,data.script);
-    data.scenes_2=completeScenes(data.scenes_2,data.video_prompt_2,data.script_2);
+    // Cenas ausentes não são inventadas: a validação deve reprovar a campanha.
     if(!data.opening_text&&data.hook)data.opening_text=data.hook;
     if(!data.opening_text_2&&data.hook_2)data.opening_text_2=data.hook_2;
-    if(!data.cta)data.cta='Confira os detalhes e o preço no link.';
-    if(!data.cta_2)data.cta_2='Veja os detalhes e confira o preço no link.';
-    if(!data.video_prompt&&data.scenes.length)data.video_prompt='Crie um vídeo vertical 9:16, com cortes dinâmicos e aparência realista. Siga esta sequência visual sem inventar características do produto: '+data.scenes.map(x=>x.visual).join('; ')+'. Use a narração separadamente: '+data.script;
-    if(!data.video_prompt_2&&data.scenes_2.length)data.video_prompt_2='Crie um vídeo vertical 9:16, com cortes dinâmicos e aparência realista. Siga esta sequência visual sem inventar características do produto: '+data.scenes_2.map(x=>x.visual).join('; ')+'. Use a narração separadamente: '+data.script_2;
     if(!data.caption)data.caption=data.script;
+    const missing=[];
+    if(data.scenes.length<5)missing.push('5 cenas concretas no vídeo 1');
+    if(data.scenes_2.length<5)missing.push('5 cenas concretas no vídeo 2');
+    if(data.video_prompt.length<450)missing.push('prompt completo do vídeo 1');
+    if(data.video_prompt_2.length<450)missing.push('prompt completo do vídeo 2');
+    const vague=/^(abrir com um enquadramento|mostrar a situação|destacar visualmente|apresentar uma segunda composição|encerrar com um enquadramento)/i;
+    if([...data.scenes,...data.scenes_2].some(scene=>vague.test(scene.visual)))missing.push('cenas específicas, sem preenchimentos genéricos');
+    const normText=value=>cleanText(value).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const english=/\b(the|and|with|your|this|that|are|you|how|shop|discover|ultimate|kitchen|introducing|imagine|game changer)\b/i;
+    if([data.opening_text,data.hook,data.script,data.opening_text_2,data.hook_2,data.script_2].some(value=>english.test(value)))missing.push('texto em português brasileiro');
+    if(normText(data.hook)===normText(data.hook_2)||normText(data.script)===normText(data.script_2))missing.push('dois conceitos realmente diferentes');
+    if(missing.length)throw new Error('Campanha reprovada na revisão automática: '+[...new Set(missing)].join('; ')+'. O Radar não vai apresentar conteúdo incompleto como pronto. Gere novamente.');
     if(!data.opening_text||!data.hook||!data.script||!data.video_prompt||data.scenes.length<5)throw new Error('O modelo não conseguiu montar os campos essenciais do primeiro vídeo. Tente novamente.');
     if(!data.opening_text_2||!data.hook_2||!data.script_2||!data.video_prompt_2||data.scenes_2.length<5)throw new Error('O modelo não conseguiu montar os campos essenciais do segundo vídeo. Tente novamente.');
     const norm=v=>cleanText(v).toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
