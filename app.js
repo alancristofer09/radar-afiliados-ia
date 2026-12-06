@@ -432,7 +432,7 @@
     if(script.split(/\s+/).filter(Boolean).length<35)missing.push('narração completa (mínimo de 35 palavras)');
     if(scenes.length!==5)missing.push('exatamente cinco cenas concretas');
     if(scenes.some(scene=>scene.visual.length<35))missing.push('descrição específica em cada cena (mínimo de 35 caracteres)');
-    if(new Set(scenes.map(scene=>scene.visual.toLocaleLowerCase('pt-BR').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim())).size!==scenes.length)missing.push('cinco cenas sem repetição');
+    if(new Set(scenes.map(scene=>scene.visual.toLocaleLowerCase('pt-BR').replace(/[^a-z0-9áéíóúâêôãõç]+/gi,' ').trim())).size!==scenes.length)missing.push('cinco cenas sem repetição');
     if(prompt.length<500)missing.push('prompt Create YouTube detalhado (mínimo de 500 caracteres)');
     const generic=/^(mostrar o produto|mostrar a situação|destacar visualmente|apresentar o produto|fazer um close|encerrar com|mostrar em uso|cena de abertura)/i;
     if(scenes.some(scene=>generic.test(scene.visual)))missing.push('cenas específicas, sem preenchimento genérico');
