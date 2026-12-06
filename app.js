@@ -321,20 +321,24 @@
     if(!data){const detail=raw.length>600?'A resposta parece ter sido cortada.':(parseError?.message||'JSON inválido.');throw new Error('O modelo respondeu, mas o JSON veio incompleto. '+detail+' Tente novamente.');}
     const cleanText=v=>String(v??'').trim();
     const pick=(...values)=>values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
-    const firstVideo=data.video1||data.video_1||data.video||data.concept1||data.conceito1||{};
-    const secondVideo=data.video2||data.video_2||data.video_2_content||data.concept2||data.conceito2||data.second_video||data.video_b||{};
-    data.opening_text=pick(data.opening_text,data.opening_text_1,data.texto_abertura,data.abertura,firstVideo.opening_text,firstVideo.abertura);
-    data.hook=pick(data.hook,data.gancho,firstVideo.hook,firstVideo.gancho);
-    data.script=pick(data.script,data.narration,data.narracao,data.roteiro,firstVideo.script,firstVideo.narracao);
-    data.scenes=pick(data.scenes,data.cenas,data.scene_list,data.cenas_video,data.sequencia_cenas,data.storyboard,firstVideo.scenes,firstVideo.cenas,firstVideo.storyboard)||[];
-    data.cta=pick(data.cta,data.chamada_acao,firstVideo.cta);
-    data.video_prompt=pick(data.video_prompt,data.prompt_video,data.prompt_create_youtube,firstVideo.video_prompt,firstVideo.prompt);
-    data.opening_text_2=pick(data.opening_text_2,data.opening_text2,data.texto_abertura_2,data.abertura_2,secondVideo.opening_text,secondVideo.abertura);
-    data.hook_2=pick(data.hook_2,data.hook2,data.gancho_2,secondVideo.hook,secondVideo.gancho);
-    data.script_2=pick(data.script_2,data.script2,data.narration_2,data.narracao_2,data.roteiro_2,secondVideo.script,secondVideo.narracao);
-    data.scenes_2=pick(data.scenes_2,data.cenas_2,data.scene_list_2,data.cenas_video_2,data.sequencia_cenas_2,data.storyboard_2,secondVideo.scenes,secondVideo.cenas,secondVideo.storyboard)||[];
-    data.cta_2=pick(data.cta_2,data.cta2,data.chamada_acao_2,secondVideo.cta);
-    data.video_prompt_2=pick(data.video_prompt_2,data.prompt_video_2,data.prompt_create_youtube_2,secondVideo.video_prompt,secondVideo.prompt);
+    const root=data.campaign||data.result||data.output||data.conteudo||data;
+    const videos=Array.isArray(root.videos)?root.videos:(Array.isArray(root.video_ideas)?root.video_ideas:[]);
+    const firstVideo=root.video1||root.video_1||root.video||root.concept1||root.conceito1||videos[0]||{};
+    const secondVideo=root.video2||root.video_2||root.video_2_content||root.concept2||root.conceito2||root.second_video||root.second_concept||root.video_b||videos[1]||{};
+    const rootPick=(...keys)=>pick(...keys.map(key=>root[key]));
+    const videoPick=(video,...keys)=>pick(...keys.map(key=>video?.[key]));
+    data.opening_text=pick(rootPick('opening_text','opening_text_1','texto_abertura','abertura'),videoPick(firstVideo,'opening_text','opening','texto_abertura','abertura','on_screen_hook'));
+    data.hook=pick(rootPick('hook','gancho','hook_1','gancho_1'),videoPick(firstVideo,'hook','gancho','opening_hook'));
+    data.script=pick(rootPick('script','narration','narracao','roteiro','voiceover','voice_over','fala','texto_narracao','script_1','roteiro_1'),videoPick(firstVideo,'script','narration','narracao','roteiro','voiceover','voice_over','fala','texto_narracao'));
+    data.scenes=pick(rootPick('scenes','cenas','scene_list','cenas_video','sequencia_cenas','storyboard','shots','visuals','scenes_1','cenas_1'),videoPick(firstVideo,'scenes','cenas','scene_list','sequence','sequencia','steps','shots','visuals','storyboard'))||[];
+    data.cta=pick(rootPick('cta','chamada_acao','cta_1'),videoPick(firstVideo,'cta','call_to_action','chamada_acao'));
+    data.video_prompt=pick(rootPick('video_prompt','prompt_video','prompt_create_youtube','create_youtube_prompt','video_prompt_1','prompt_video_1'),videoPick(firstVideo,'video_prompt','prompt_video','prompt_create_youtube','create_youtube_prompt','prompt'));
+    data.opening_text_2=pick(rootPick('opening_text_2','opening_text2','texto_abertura_2','abertura_2','opening_text_video_2'),videoPick(secondVideo,'opening_text','opening','texto_abertura','abertura','on_screen_hook'));
+    data.hook_2=pick(rootPick('hook_2','hook2','gancho_2','hook_video_2','gancho_video_2'),videoPick(secondVideo,'hook','gancho','opening_hook'));
+    data.script_2=pick(rootPick('script_2','script2','narration_2','narracao_2','roteiro_2','voiceover_2','voice_over_2','fala_2','texto_narracao_2','script_video_2','roteiro_video_2'),videoPick(secondVideo,'script','narration','narracao','roteiro','voiceover','voice_over','fala','texto_narracao'));
+    data.scenes_2=pick(rootPick('scenes_2','cenas_2','scene_list_2','cenas_video_2','sequencia_cenas_2','storyboard_2','shots_2','visuals_2','scenes_video_2','cenas_video_2'),videoPick(secondVideo,'scenes','cenas','scene_list','sequence','sequencia','steps','shots','visuals','storyboard'))||[];
+    data.cta_2=pick(rootPick('cta_2','cta2','chamada_acao_2'),videoPick(secondVideo,'cta','call_to_action','chamada_acao'));
+    data.video_prompt_2=pick(rootPick('video_prompt_2','prompt_video_2','prompt_create_youtube_2','create_youtube_prompt_2','video_prompt_video_2','prompt_video_video_2'),videoPick(secondVideo,'video_prompt','prompt_video','prompt_create_youtube','create_youtube_prompt','prompt'));
     const normalizeScenes=value=>{
       if(typeof value==='string'){
         const text=value.trim();
