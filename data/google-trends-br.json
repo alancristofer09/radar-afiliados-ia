@@ -1,7 +1,223 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": null,
-  "count": 0,
-  "trends": []
+  "captured_at": "2026-12-30T11:07:18Z",
+  "count": 10,
+  "trends": [
+    {
+      "query": "sistema cantareira",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 02:50:00 -0800",
+      "news": [
+        {
+          "title": "Cantareira e outros mananciais recebem dobro de água prevista para dezembro",
+          "url": "https://www.metropoles.com/sao-paulo/cantareira-e-outros-mananciais-recebem-dobro-de-agua-prevista-para-dezembro",
+          "source": "Metrópoles"
+        },
+        {
+          "title": "Cantareira sobe a 76,4% após Natal com falta de água",
+          "url": "https://girosa.com.br/cantareira-sobe-764-apos-natal-falta-de-agua/",
+          "source": "Giro S/A"
+        },
+        {
+          "title": "Cantareira tem melhor primavera no século e começa verão em alta com chuva",
+          "url": "https://capitalpolitica.com.br/cantareira-tem-melhor-primavera-no-seculo-e-comeca-verao-em-alta-com-chuva/",
+          "source": "Capital Política"
+        }
+      ]
+    },
+    {
+      "query": "aberto da austrália",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 02:40:00 -0800",
+      "news": [
+        {
+          "title": "Neto de brasileira, italiano ex-top 6 da ATP aproveita férias no Rio: \"Camarão que dorme, a onda leva\"",
+          "url": "https://ge.globo.com/tenis/noticia/2026/12/28/neto-de-brasileira-italiano-ex-top-6-da-atp-aproveita-ferias-no-rio-camarao-que-dorme-a-onda-leva.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Fora do Australian Open, Berrettini curte as férias no Rio de Janeiro",
+          "url": "https://tenisbrasil.uol.com.br/fora-do-australian-open-berrettini-curte-as-ferias-no-rio-de-janeiro.html",
+          "source": "TenisBrasil"
+        },
+        {
+          "title": "Berrettini aproveita o Rio de Janeiro em pleno recorde de calor",
+          "url": "https://www.tenisnews.com.br/berrettini-aproveita-rio-de-janeiro-recorde-calor/",
+          "source": "Tenis News"
+        }
+      ]
+    },
+    {
+      "query": "superior tribunal de justiça",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 02:30:00 -0800",
+      "news": [
+        {
+          "title": "STJ: 78 desembargadores estaduais disputam três vagas para ministros do tribunal",
+          "url": "https://noticias.uol.com.br/ultimas-noticias/agencia-estado/2026/12/28/stj-78-desembargadores-estaduais-disputam-tres-vagas-para-ministros-do-tribunal.htm",
+          "source": "UOL Notícias"
+        },
+        {
+          "title": "Saiba quem é o desembargador do Acre que disputa vaga no STJ com outros 77 magistrados",
+          "url": "https://g1.globo.com/ac/acre/noticia/2026/12/30/saiba-quem-e-o-desembargador-do-acre-que-disputa-vaga-no-stj-com-outros-77-magistrados.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "78 desembargadores disputam três vagas para ministro do STJ; veja nomes",
+          "url": "https://www.migalhas.com.br/quentes/471221/78-desembargadores-disputam-3-vagas-para-ministro-do-stj-veja-nomes",
+          "source": "Migalhas"
+        }
+      ]
+    },
+    {
+      "query": "dou",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 02:30:00 -0800",
+      "news": [
+        {
+          "title": "Portaria MEC 888/2026 (DOU): Altera a Portaria MEC nº 381, de 20 de maio de 2025, para disciplinar…",
+          "url": "https://atlaspublico.com.br/regulacao/dou/portaria-mec-n-888-de-29-de-dezembro-de-2026-1079093",
+          "source": "atlaspublico.com.br"
+        },
+        {
+          "title": "Deliberação 1.328/2026 — DOU",
+          "url": "https://atlaspublico.com.br/regulacao/dou/deliberacao-n-1-328-de-29-de-outubro-de-2026-1078987",
+          "source": "atlaspublico.com.br"
+        },
+        {
+          "title": "Instrução normativa BCB 803/2026 — DOU",
+          "url": "https://atlaspublico.com.br/regulacao/dou/instrucao-normativa-bcb-n-803-de-29-de-dezembro-de-2026-1079021",
+          "source": "atlaspublico.com.br"
+        }
+      ]
+    },
+    {
+      "query": "polymarket",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 02:00:00 -0800",
+      "news": [
+        {
+          "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
+          "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
+          "source": "The Guardian"
+        },
+        {
+          "title": "A trader just placed a $14K bet against the Cuban regime falling by December 31, 2027",
+          "url": "https://www.quiverquant.com/news/A+trader+just+placed+a+%2414K+bet+against+the+Cuban+regime+falling+by+December+31%2C+2027",
+          "source": "Quiver Quantitative"
+        },
+        {
+          "title": "Betting on Bombs? Suspicious Wagers Before Cuba Strikes",
+          "url": "https://www.yahoo.com/news/videos/betting-bombs-suspicious-wagers-cuba-200734838.html",
+          "source": "Yahoo"
+        }
+      ]
+    },
+    {
+      "query": "rafaela silva",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 01:50:00 -0800",
+      "news": [
+        {
+          "title": "Campeã olímpica de judô, Rafaela Silva anuncia chegada do primeiro filho; veja fotos",
+          "url": "https://ge.globo.com/olimpiadas/noticia/2026/12/29/campea-olimpica-de-judo-rafaela-silva-anuncia-chegada-do-primeiro-filho-veja-fotos.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Rafaela Silva anuncia nascimento do primeiro filho com Eleudis Valentim",
+          "url": "https://agoralitoral.com.br/2026/12/29/campea-olimpica-de-judo-rafaela-silva-anuncia-chegada-do-primeiro-filho-veja-fotos/",
+          "source": "Agora Litoral"
+        }
+      ]
+    },
+    {
+      "query": "ipva 2027 rs",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 01:50:00 -0800",
+      "news": [
+        {
+          "title": "Peugeot 206 tem IPVA de R$ 384,80 em SP; veja os menores valores de 2027",
+          "url": "https://www1.folha.uol.com.br/mercado/2026/12/peugeot-206-tem-ipva-de-r-38480-em-sp-veja-os-menores-valores-de-2027.shtml",
+          "source": "Folha de S.Paulo"
+        },
+        {
+          "title": "IPVA 2027 poderá ser pago com desconto ou parcelado em até oito vezes",
+          "url": "https://www.secom.mt.gov.br/web/sefaz/w/ipva-2027-poder%C3%A1-ser-pago-com-desconto-ou-parcelado-em-at%C3%A9-oito-vezes",
+          "source": "www.secom.mt.gov.br"
+        },
+        {
+          "title": "IPVA 2027 poderá ser pago via Pix; consulta de valores já está disponível",
+          "url": "https://g1.globo.com/sp/sorocaba-jundiai/videos-tem-noticias-1-edicao/video/ipva-2027-podera-ser-pago-via-pix-consulta-de-valores-ja-esta-disponivel-15369902.ghtml",
+          "source": "G1"
+        }
+      ]
+    },
+    {
+      "query": "brisbane roar x perth glory",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 01:40:00 -0800",
+      "news": [
+        {
+          "title": "ALW Match Report: Late Lincoln winner sends relentless Glory back into top spot",
+          "url": "https://perthglory.com.au/news/alw-match-report-late-lincoln-winner-sends-relentless-glory-back-into-top-spot/",
+          "source": "Perth Glory"
+        },
+        {
+          "title": "Ella Lincoln | Post-Match Interview | Brisbane Roar v Perth Glory | A-League Men | 31 Dec 2026",
+          "url": "https://aleagues.com.au/videos/id/ella-lincoln-post-match-interview-brisbane-roar-v-perth-glory/6410308156112/",
+          "source": "A-Leagues"
+        },
+        {
+          "title": "Late strike takes Perth Glory to top of ALW ladder",
+          "url": "https://www.canberratimes.com.au/story/9415487/late-strike-takes-perth-glory-to-top-of-alw-ladder/",
+          "source": "The Canberra Times"
+        }
+      ]
+    },
+    {
+      "query": "internacional",
+      "traffic": "1000+",
+      "published": "Wed, 30 Dec 2026 01:20:00 -0800",
+      "news": [
+        {
+          "title": "Inter notifica jogadores que ainda não se apresentaram: \"Serão descontados\"",
+          "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/29/inter-notifica-jogadores-que-ainda-nao-se-apresentaram-serao-descontados.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Aporte de Sonda, situação da Alan Patrick e transfer bans: o que o novo vice de futebol do Inter falou em coletiva",
+          "url": "https://gauchazh.clicrbs.com.br/esportes/inter/noticia/2026/12/aporte-de-sonda-situacao-da-alan-patrick-e-transfer-bans-o-que-o-novo-vice-de-futebol-do-inter-falou-em-coletiva-cmy7tui8800dn015rligskokd.html",
+          "source": "GZH"
+        },
+        {
+          "title": "Internacional desconta salários de quarteto que não se apresentou para pré-temporada",
+          "url": "https://www.cnnbrasil.com.br/esportes/futebol/internacional-futebol/internacional-desconta-salarios-de-quarteto-que-nao-se-apresentou-para-pre-temporada/",
+          "source": "CNN Brasil"
+        }
+      ]
+    },
+    {
+      "query": "dallas mavericks x miami heat",
+      "traffic": "2000+",
+      "published": "Wed, 30 Dec 2026 01:00:00 -0800",
+      "news": [
+        {
+          "title": "Mavericks’ Risacher Says Heat ‘Did Throw The First Punch’",
+          "url": "https://dallassportsjournal.com/zaccharie-risacher-mavericks-heat-first-punch-halftime/",
+          "source": "Dallas Hoops Journal"
+        },
+        {
+          "title": "Cooper Flagg's one-armed play secures 2nd triple-double as Mavs await word on biceps injury",
+          "url": "https://abcnews.com/Sports/wireStory/cooper-flaggs-armed-play-secures-2nd-triple-double-139254884",
+          "source": "ABC News - Breaking News, Latest News and Videos"
+        },
+        {
+          "title": "NBA roundup: Cooper Flagg completes historic month with triple-double",
+          "url": "https://www.reuters.com/sports/nba-roundup-cooper-flagg-completes-historic-month-with-triple-double--flm-2026-12-30/",
+          "source": "Reuters"
+        }
+      ]
+    }
+  ]
 }

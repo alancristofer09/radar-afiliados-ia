@@ -2,5 +2,51 @@
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
   "retention_days": 30,
-  "snapshots": []
+  "snapshots": [
+    {
+      "captured_at": "2026-12-30T11:07:18Z",
+      "trends": [
+        {
+          "query": "sistema cantareira",
+          "traffic": "100+"
+        },
+        {
+          "query": "aberto da austrália",
+          "traffic": "200+"
+        },
+        {
+          "query": "superior tribunal de justiça",
+          "traffic": "100+"
+        },
+        {
+          "query": "dou",
+          "traffic": "200+"
+        },
+        {
+          "query": "polymarket",
+          "traffic": "100+"
+        },
+        {
+          "query": "rafaela silva",
+          "traffic": "200+"
+        },
+        {
+          "query": "ipva 2027 rs",
+          "traffic": "100+"
+        },
+        {
+          "query": "brisbane roar x perth glory",
+          "traffic": "200+"
+        },
+        {
+          "query": "internacional",
+          "traffic": "1000+"
+        },
+        {
+          "query": "dallas mavericks x miami heat",
+          "traffic": "2000+"
+        }
+      ]
+    }
+  ]
 }
