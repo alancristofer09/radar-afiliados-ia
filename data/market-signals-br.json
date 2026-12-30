@@ -1,6 +1,6 @@
 {
   "country": "BR",
-  "captured_at": "2026-12-30T11:29:41Z",
+  "captured_at": "2026-12-30T11:34:07Z",
   "window_days": 14,
   "method": "Google Trending Now RSS + YouTube public search RSS; no private scraping, no login, no paid API.",
   "sources": {
@@ -35,6 +35,13 @@
         "climatizador portátil",
         "ventilador de mesa"
       ],
+      "shopee_fit": "Alta se preço acessível: demonstração imediata do alívio do calor.",
+      "viral_angle": "Teste visual de antes/depois e reação ao calor.",
+      "viral_formats": [
+        "teste em ambiente quente",
+        "comparação de tamanho",
+        "vale a pena?"
+      ],
       "google": {
         "matches": [],
         "count": 0,
@@ -59,6 +66,13 @@
         "organizador de armário",
         "organizador de gaveta",
         "organizador de pia"
+      ],
+      "shopee_fit": "Muito bom quando barato, compacto e resolve bagunça visível.",
+      "viral_angle": "Transformação satisfatória, organização e antes/depois.",
+      "viral_formats": [
+        "gaveta caótica para organizada",
+        "satisfying restock",
+        "truque de espaço"
       ],
       "google": {
         "matches": [],
@@ -85,6 +99,13 @@
         "mini seladora",
         "escorredor retrátil"
       ],
+      "shopee_fit": "Forte para itens baratos com função demonstrável em poucos segundos.",
+      "viral_angle": "Surpresa, truque visual e satisfação ao resolver um problema.",
+      "viral_formats": [
+        "objeto inesperado em ação",
+        "teste rápido",
+        "truque de cozinha"
+      ],
       "google": {
         "matches": [],
         "count": 0,
@@ -109,6 +130,13 @@
         "carregador portátil",
         "luz led celular",
         "acessórios para celular"
+      ],
+      "shopee_fit": "Bom para acessórios de baixo ticket e utilidade cotidiana; checar compatibilidade.",
+      "viral_angle": "Demonstração inesperada, setup e melhoria visual.",
+      "viral_formats": [
+        "setup antes/depois",
+        "função escondida",
+        "teste de praticidade"
       ],
       "google": {
         "matches": [],
@@ -135,6 +163,13 @@
         "escova secadora",
         "acessórios de beleza"
       ],
+      "shopee_fit": "Acessórios baratos e simples podem converter; evitar promessas irreais.",
+      "viral_angle": "Transformação visual, tutorial rápido e resultado satisfatório.",
+      "viral_formats": [
+        "transformação em poucos segundos",
+        "get ready with me",
+        "teste honesto"
+      ],
       "google": {
         "matches": [],
         "count": 0,
@@ -159,6 +194,13 @@
         "escova tira pelos",
         "brinquedo interativo cachorro",
         "acessórios para pets"
+      ],
+      "shopee_fit": "Itens acessíveis e úteis para rotina, passeio ou limpeza.",
+      "viral_angle": "Reação espontânea de animais, fofura e identificação.",
+      "viral_formats": [
+        "reação do pet",
+        "pet testando novidade",
+        "situação engraçada"
       ],
       "google": {
         "matches": [
@@ -192,6 +234,13 @@
         "bolsa dobrável",
         "frascos de viagem"
       ],
+      "shopee_fit": "Priorizar itens compactos e acessíveis que resolvam um perrengue comum.",
+      "viral_angle": "Demonstração de espaço, praticidade e hacks de viagem.",
+      "viral_formats": [
+        "como cabe tudo?",
+        "arrume a mala comigo",
+        "perrengue resolvido"
+      ],
       "google": {
         "matches": [],
         "count": 0,
@@ -217,6 +266,13 @@
         "mochila escolar",
         "etiquetadora portátil"
       ],
+      "shopee_fit": "Bom para itens de baixo custo que organizam a rotina.",
+      "viral_angle": "Rotina satisfatória, setup e identificação com estudo/trabalho.",
+      "viral_formats": [
+        "desk makeover",
+        "rotina organizada",
+        "antes/depois da mesa"
+      ],
       "google": {
         "matches": [],
         "count": 0,
@@ -241,6 +297,13 @@
         "mop compacto",
         "removedor de pelos",
         "limpeza doméstica"
+      ],
+      "shopee_fit": "Excelente se preço baixo e resultado fácil de provar; verificar durabilidade.",
+      "viral_angle": "Conteúdo satisfatório com sujeira removida e transformação nítida.",
+      "viral_formats": [
+        "limpeza satisfying",
+        "metade limpa/metade suja",
+        "teste de esforço"
       ],
       "google": {
         "matches": [],
