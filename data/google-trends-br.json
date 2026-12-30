@@ -1,13 +1,35 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-30T12:59:21Z",
+  "captured_at": "2026-12-30T15:54:36Z",
   "count": 10,
   "trends": [
     {
-      "query": "novas regras pix",
+      "query": "galaxy s27",
       "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 04:40:00 -0800",
+      "published": "Wed, 30 Dec 2026 07:30:00 -0800",
+      "news": [
+        {
+          "title": "Top da Samsung pode ter duas câmeras de 200 MP para melhorar zoom",
+          "url": "https://canaltech.com.br/smartphone/top-da-samsung-pode-ter-duas-cameras-de-200-mp-para-melhorar-zoom/",
+          "source": "Canaltech"
+        },
+        {
+          "title": "Galaxy S27: data do Unpacked vaza e indica lançamento antecipado da linha",
+          "url": "https://www.tudocelular.com/eventos/noticias/n270569/galaxy-s27-data-lancamento-unpacked-rumor.html",
+          "source": "TudoCelular.com"
+        },
+        {
+          "title": "Galaxy S27 Ultra pode perder câmera com zoom óptico de 3x",
+          "url": "https://tecnoblog.net/noticias/galaxy-s27-ultra-pode-perder-camera-com-zoom-optico-de-3x/",
+          "source": "Tecnoblog"
+        }
+      ]
+    },
+    {
+      "query": "novas regras do pix banco central",
+      "traffic": "1000+",
+      "published": "Wed, 30 Dec 2026 07:20:00 -0800",
       "news": [
         {
           "title": "Pix terá novas regras; veja o que muda para empréstimos e pagamentos",
@@ -27,174 +49,178 @@
       ]
     },
     {
-      "query": "hacker",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 04:40:00 -0800",
-      "news": [
-        {
-          "title": "Google afirma que hacker acessou códigos de dois modelos de IA",
-          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/30/google-hacker-modelos-ia-gemini.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Vítima da própria criação: Google é alvo de roubo de dados da plataforma de IA Gemini",
-          "url": "https://neofeed.com.br/negocios/vitima-da-propria-criacao-google-e-alvo-de-roubo-de-dados-da-plataforma-de-ia-gemini/",
-          "source": "NeoFeed"
-        },
-        {
-          "title": "Códigos do Gemini 4 são vazados em ciberataque contra o Google",
-          "url": "https://www.estadao.com.br/tecmundo/ciberseguranca/codigos-do-gemini-4-sao-vazados-em-ciberataque-contra-o-google/",
-          "source": "Estadão"
-        }
-      ]
-    },
-    {
-      "query": "gabriel pec",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 04:20:00 -0800",
-      "news": [
-        {
-          "title": "Cruzeiro aposta em \"reforços caseiros\" de R$ 100 milhões e deixa ataque em último plano na janela",
-          "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/30/cruzeiro-aposta-em-reforcos-caseiros-de-r-100-milhoes-e-deixa-ataque-em-ultimo-plano-na-janela.ghtml",
-          "source": "ge"
-        },
-        {
-          "title": "Cruzeiro acelera reformulação e tenta negociar quatro jogadores",
-          "url": "https://esporte.ig.com.br/colunas/rtiesportes/2026-12-29/cruzeiro-acelera-reformulacao-e-tenta-negociar-quatro-jogadores.html",
-          "source": "iG Esportes"
-        },
-        {
-          "title": "Kaio Jorge, do Cruzeiro, supera Yuri Alberto para substituir Lukaku, diz jornalista",
-          "url": "https://noataque.com.br/futebol/time/cruzeiro/noticia/2026/12/29/kaio-jorge-do-cruzeiro-supera-yuri-alberto-para-substituir-lukaku-diz-jornalista/",
-          "source": "No Ataque"
-        }
-      ]
-    },
-    {
-      "query": "pis pasep",
-      "traffic": "500+",
-      "published": "Wed, 30 Dec 2026 04:00:00 -0800",
-      "news": [
-        {
-          "title": "Prazo do PIS/Pasep termina nesta quarta com 239 mil saques pendentes; veja como consultar e receber",
-          "url": "https://www1.folha.uol.com.br/mercado/2026/12/prazo-do-pispasep-termina-nesta-quarta-com-239-mil-saques-pendentes-veja-como-consultar-e-receber.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Prazo para sacar abono salarial termina nesta quarta para quase 240 mil trabalhadores",
-          "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/videos-bom-dia-cidade/video/prazo-para-sacar-abono-salarial-termina-nesta-quarta-para-quase-240-mil-trabalhadores-15371671.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Abono salarial: prazo para saque termina nesta quarta-feira",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/abono-salarial-prazo-para-saque-termina-nesta-quarta-feira",
-          "source": "Agência Brasil"
-        }
-      ]
-    },
-    {
-      "query": "concurso ufmg",
+      "query": "joseph culp",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 03:50:00 -0800",
+      "published": "Wed, 30 Dec 2026 07:20:00 -0800",
       "news": [
         {
-          "title": "Edital UFMG publicado! 108 vagas e ganhos de até R$ 6,4 mil",
-          "url": "https://blog.grancursosonline.com.br/concurso-ufmg-edital-publicado-2026/",
-          "source": "Blog Gran Cursos Online"
+          "title": "Original Doctor Doom Petitions for 'Fantastic Four' Movie Release",
+          "url": "https://variety.com/2026/film/news/doctor-doom-avengers-doomsday-release-fantastic-four-movie-1236985846/",
+          "source": "Variety"
         },
         {
-          "title": "Concurso UFMG 2027 abre 108 vagas para Técnicos Administrativos",
-          "url": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ufmg-2027-abre-108-vagas-para-tecnicos-administrativos-95705",
-          "source": "Ache Concursos"
+          "title": "First Doctor Doom actor wants canned 'Fantastic Four' film released",
+          "url": "https://www.usatoday.com/story/entertainment/movies/2026/12/30/avengers-doomsday-joseph-culp-cameo-fantastic-four-release/93421713007/",
+          "source": "USA Today"
         },
         {
-          "title": "Concurso UFMG: edital com 108 vagas",
-          "url": "https://www.monsterconcursos.com.br/blog/concurso-ufmg-mg-2027",
-          "source": "Monster Concursos"
+          "title": "‘Avengers: Doomsday’ actor calls for his shelved Marvel movie to finally be released",
+          "url": "https://ew.com/avengers-doomsday-actor-calls-for-release-of-his-shelved-marvel-movie-12428688",
+          "source": "Entertainment Weekly"
         }
       ]
     },
     {
-      "query": "previsão do tempo feira de santana",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 03:50:00 -0800",
-      "news": [
-        {
-          "title": "Previsão do tempo hoje para Santo Estevão (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
-          "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/29/previsao-do-tempo-hoje-para-santo-estevao-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Defesa Civil prevê altas temperaturas para Feira até o final de janeiro de 2027",
-          "url": "https://www.deolhonacidade.net/defesa-civil-preve-altas-temperaturas-para-feira-ate-o-final-de-janeiro-de-2027",
-          "source": "deolhonacidade.net"
-        },
-        {
-          "title": "Defesa Civil de Feira de Santana prevê altas temperaturas até o final de janeiro de 2027",
-          "url": "https://www.acordacidade.com.br/feira-de-santana/defesa-civil-de-feira-de-santana-preve-altas-temperaturas-ate-o-final-de-janeiro-de-2027/",
-          "source": "Acorda Cidade"
-        }
-      ]
-    },
-    {
-      "query": "água mineral anvisa",
+      "query": "ação",
       "traffic": "5000+",
-      "published": "Wed, 30 Dec 2026 03:30:00 -0800",
+      "published": "Wed, 30 Dec 2026 07:20:00 -0800",
       "news": [
         {
-          "title": "Anvisa determina recolhimento de lote de água Indaiá",
-          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-determina-recolhimento-de-lote-de-agua-indaia",
-          "source": "Governo Federal"
+          "title": "Rossano Maranhão será o novo presidente do Banco do Brasil: saiba quem é o executivo",
+          "url": "https://oglobo.globo.com/economia/noticia/2026/12/29/rossano-maranhao-sera-o-novo-presidente-do-banco-do-brasil-saiba-quem-e-o-executivo.ghtml",
+          "source": "O GLOBO"
         },
         {
-          "title": "Água Indaiá: saiba o que fazer se comprou garrafas de 500 ml do lote barrado pela Anvisa",
-          "url": "https://veja.abril.com.br/saude/agua-indaia-saiba-o-que-fazer-se-comprou-garrafas-de-500-ml-do-lote-barrado-pela-anvisa/",
+          "title": "Banco do Brasil: O que o mercado espera de Rossano Maranhão",
+          "url": "https://veja.abril.com.br/coluna/macro-intelligence/banco-do-brasil-o-que-o-mercado-espera-de-rossano-maranhao/",
           "source": "VEJA"
         },
         {
-          "title": "Anvisa determina recolhimento de lote de água mineral da marca Indaiá",
-          "url": "https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/29/anvisa-determina-recolhimento-de-lote-de-agua-mineral-da-marca-indaia.htm",
-          "source": "UOL Economia"
+          "title": "Rossano Maranhão volta ao BB com o desafio de repetir o feito de 2006",
+          "url": "https://www.cnnbrasil.com.br/blogs/lucinda-pinto/economia/money/negocios/rossano-maranhao-volta-ao-bb-com-o-desafio-de-repetir-o-feito-de-2006/",
+          "source": "CNN Brasil"
         }
       ]
     },
     {
-      "query": "dia 31 de dezembro é feriado",
-      "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 03:20:00 -0800",
+      "query": "padrasto",
+      "traffic": "1000+",
+      "published": "Wed, 30 Dec 2026 07:00:00 -0800",
       "news": [
         {
-          "title": "Dia 31 de dezembro é feriado? Entenda o que diz a lei",
-          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/dia-31-de-dezembro-e-feriado-entenda-o-que-diz-a-lei.ghtml",
+          "title": "Irmãos de 13 e 15 anos admitem ter matado padrasto no Natal e alegam legítima defesa no PI",
+          "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/28/adolescentes-morte-padrasto.ghtml",
           "source": "G1"
         },
         {
-          "title": "Ano-Novo: empresas podem exigir expediente sem pagar a mais?",
-          "url": "https://www.itatiaia.com.br/emprego-e-concursos/ano-novo-empresas-podem-exigir-expediente-sem-pagar-a-mais/",
-          "source": "Rádio Itatiaia"
+          "title": "Irmãos de 13 e 15 anos confessam ter matado padrasto a facadas no Natal",
+          "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/irmaos-de-13-e-15-anos-confessam-ter-matado-padrasto-a-facadas-no-natal",
+          "source": "Metrópoles"
         },
         {
-          "title": "Dia 31 de dezembro é feriado ou ponto facultativo? Entenda seus direitos",
-          "url": "https://www.horabrasil.com.br/2026/12/29/dia-31-de-dezembro-e-feriado-ou-ponto-facultativo-entenda-seus-direitos/",
-          "source": "Hora Brasil"
+          "title": "Adolescentes suspeitos de matar padrasto em Parnaíba são ouvidos e liberados",
+          "url": "https://cidadeverde.com/parnaiba/136328/adolescentes-suspeitos-de-matar-padrasto-em-parnaiba-sao-ouvidos-e-liberados",
+          "source": "CidadeVerde.com"
         }
       ]
     },
     {
-      "query": "situação de inundação próxima ao rio vacacaí",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 03:10:00 -0800",
-      "news": []
-    },
-    {
-      "query": "helena rizzo",
-      "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 03:00:00 -0800",
+      "query": "rafael câmara",
+      "traffic": "500+",
+      "published": "Wed, 30 Dec 2026 07:00:00 -0800",
       "news": [
         {
-          "title": "Will é criticado por Helena Rizzo no MasterChef e rebate: \"Não concordo\"",
-          "url": "https://www.band.com.br/entretenimento/realities/masterchef/will-e-criticado-por-helena-rizzo-no-masterchef-e-rebate-nao-concordo-2",
-          "source": "Band"
+          "title": "Post da Academia impacta futuro de Câmara com Ferrari na F1?",
+          "url": "https://motorsport.uol.com.br/f1/news/academia-da-ferrari-faz-post-sobre-graduacao-de-camara-a-f1-o-que-isso-significa-para-o-futuro-do-b/10885585/",
+          "source": "Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy"
+        },
+        {
+          "title": "F1: Rafael Câmara deixa academia de pilotos da Ferrari",
+          "url": "https://www.f1mania.net/f1/f1-rafael-camara-deixa-academia-de-pilotos-da-ferrari/",
+          "source": "F1Mania.net"
+        },
+        {
+          "title": "Câmara se despede da academia da Ferrari antes da 1ª temporada na Haas",
+          "url": "https://blog.f1livepulse.com/pt/camara-se-despede-da-academia-da-ferrari-antes-da-1a-temporada-na-haas",
+          "source": "Formula Live Pulse"
+        }
+      ]
+    },
+    {
+      "query": "dalai-lama",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 07:00:00 -0800",
+      "news": [
+        {
+          "title": "‘Dune: Part Three’ set to hit Chinese theaters despite backlash over Dalai Lama comment",
+          "url": "https://www.nbcnews.com/world/asia/dune-part-three-set-release-china-previews-canceled-dalai-lama-rcna617008",
+          "source": "NBC News"
+        },
+        {
+          "title": "Dune: Part Three film to be released in China despite cancellation of premiere",
+          "url": "https://www.bbc.com/news/articles/cvzeede52dldo",
+          "source": "BBC"
+        },
+        {
+          "title": "Dune: Part Three gets China release despite row over Dalai Lama remarks",
+          "url": "https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks",
+          "source": "The Guardian"
+        }
+      ]
+    },
+    {
+      "query": "embaixador",
+      "traffic": "500+",
+      "published": "Wed, 30 Dec 2026 06:50:00 -0800",
+      "news": [
+        {
+          "title": "Novo embaixador dos EUA chega ao Brasil no sábado e deve participar da posse de Lula",
+          "url": "https://www.infomoney.com.br/politica/novo-embaixador-dos-eua-chega-ao-brasil-no-sabado-e-deve-participar-da-posse-de-lula/",
+          "source": "InfoMoney"
+        },
+        {
+          "title": "Setor privado prevê mais animosidade entre Brasil e EUA, mas pede cautela para evitar piora das relações comerciais",
+          "url": "https://www.cnnbrasil.com.br/blogs/daniel-rittner/politica/setor-privado-preve-mais-animosidade-entre-brasil-e-eua-mas-pede-cautela-para-evitar-piora-das-relacoes-comerciais/",
+          "source": "CNN Brasil"
+        },
+        {
+          "title": "EUA e Brasil chegam a acordo para pôr fim a impasse sobre embaixadores",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/22/rubio-e-mauro-vieira-chegam-a-acordo-para-restaurar-visto-de-embaixadora-do-brasil-em-washington.ghtml",
+          "source": "G1"
+        }
+      ]
+    },
+    {
+      "query": "playstation 5",
+      "traffic": "500+",
+      "published": "Wed, 30 Dec 2026 06:50:00 -0800",
+      "news": [
+        {
+          "title": "Control Resonant fica melhor na PS5 graças à QSSR",
+          "url": "https://www.eurogamer.pt/control-resonant-fica-melhor-na-ps5-gracas-a-qssr",
+          "source": "Eurogamer.pt"
+        },
+        {
+          "title": "PS5 ganha novo fôlego com QSSR e melhora gráficos de 3 jogos; veja vídeo",
+          "url": "https://www.tudocelular.com/software/noticias/n270573/sony-qssr-ps5-melhora-graficos-3-jogos.html",
+          "source": "TudoCelular.com"
+        },
+        {
+          "title": "O upscaling QSSR da Sony melhora a qualidade de imagem em mais três jogos de PS5 com impacto mínimo no desempenho",
+          "url": "https://www.notebookcheck.info/O-upscaling-QSSR-da-Sony-melhora-a-qualidade-de-imagem-em-mais-tres-jogos-de-PS5-com-impacto-minimo-no-desempenho.1491926.0.html",
+          "source": "Notebookcheck.info"
+        }
+      ]
+    },
+    {
+      "query": "ita",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 06:50:00 -0800",
+      "news": [
+        {
+          "title": "ITA oferece especialização gratuita e prevê bolsa de R$ 3,5 mil por mês",
+          "url": "https://www.horabrasil.com.br/2026/12/29/ita-oferece-especializacao-gratuita-e-preve-bolsa-de-r-35-mil-por-mes/",
+          "source": "Hora Brasil"
+        },
+        {
+          "title": "Aberto o processo seletivo do Curso de Especialização em Engenharia Aeronáutica do ITA e Aeromot em Porto Alegre",
+          "url": "https://aeroin.net/aberto-o-processo-seletivo-do-curso-de-especializacao-em-engenharia-aeronautica-do-ita-em-porto-alegre/",
+          "source": "AEROIN"
+        },
+        {
+          "title": "Especialização gratuita do Instituto Tecnológico de Aeronáutica abre inscrições para 2027",
+          "url": "https://www.horabrasil.com.br/2026/12/28/especializacao-gratuita-do-instituto-tecnologico-de-aeronautica-abre-inscricoes-para-2027/",
+          "source": "Hora Brasil"
         }
       ]
     }

@@ -92,6 +92,51 @@
           "traffic": "1000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-30T15:54:36Z",
+      "trends": [
+        {
+          "query": "galaxy s27",
+          "traffic": "1000+"
+        },
+        {
+          "query": "novas regras do pix banco central",
+          "traffic": "1000+"
+        },
+        {
+          "query": "joseph culp",
+          "traffic": "200+"
+        },
+        {
+          "query": "ação",
+          "traffic": "5000+"
+        },
+        {
+          "query": "padrasto",
+          "traffic": "1000+"
+        },
+        {
+          "query": "rafael câmara",
+          "traffic": "500+"
+        },
+        {
+          "query": "dalai-lama",
+          "traffic": "200+"
+        },
+        {
+          "query": "embaixador",
+          "traffic": "500+"
+        },
+        {
+          "query": "playstation 5",
+          "traffic": "500+"
+        },
+        {
+          "query": "ita",
+          "traffic": "200+"
+        }
+      ]
     }
   ]
 }
