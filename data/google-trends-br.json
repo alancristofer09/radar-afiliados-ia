@@ -1,226 +1,210 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-30T15:54:36Z",
+  "captured_at": "2026-12-30T18:56:13Z",
   "count": 10,
   "trends": [
     {
-      "query": "galaxy s27",
-      "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 07:30:00 -0800",
+      "query": "alerta extremo de tempestade",
+      "traffic": "10000+",
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
       "news": [
         {
-          "title": "Top da Samsung pode ter duas câmeras de 200 MP para melhorar zoom",
-          "url": "https://canaltech.com.br/smartphone/top-da-samsung-pode-ter-duas-cameras-de-200-mp-para-melhorar-zoom/",
-          "source": "Canaltech"
+          "title": "Onda de calor cresce e 15 estados e Distrito Federal têm alerta máximo nesta quarta (30)",
+          "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/onda-de-calor-cresce-e-15-estados-e-distrito-federal-tem-alerta-maximo-nesta-quarta-30.shtml",
+          "source": "Folha de S.Paulo"
         },
         {
-          "title": "Galaxy S27: data do Unpacked vaza e indica lançamento antecipado da linha",
-          "url": "https://www.tudocelular.com/eventos/noticias/n270569/galaxy-s27-data-lancamento-unpacked-rumor.html",
-          "source": "TudoCelular.com"
+          "title": "Inmet: alerta de grande perigo para onda de calor vai até 2 de janeiro",
+          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/inmet-alerta-de-grande-perigo-para-onda-de-calor-vai-ate-2-de-janeiro",
+          "source": "Agência Brasil"
         },
         {
-          "title": "Galaxy S27 Ultra pode perder câmera com zoom óptico de 3x",
-          "url": "https://tecnoblog.net/noticias/galaxy-s27-ultra-pode-perder-camera-com-zoom-optico-de-3x/",
-          "source": "Tecnoblog"
-        }
-      ]
-    },
-    {
-      "query": "novas regras do pix banco central",
-      "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 07:20:00 -0800",
-      "news": [
-        {
-          "title": "Pix terá novas regras; veja o que muda para empréstimos e pagamentos",
-          "url": "https://www.gazetadopovo.com.br/economia/pix-tera-novas-regras-veja-o-que-muda-para-emprestimos-e-pagamentos/",
-          "source": "Gazeta do Povo"
-        },
-        {
-          "title": "Banco Central vai exigir autorização prévia para oferecer empréstimo no PIX",
-          "url": "https://g1.globo.com/economia/noticia/2026/12/29/banco-central-vai-exigir-autorizacao-previa-para-oferecer-emprestimo-no-pix.ghtml",
+          "title": "Onda de calor pode levar SP a recorde histórico de 38°C na tarde desta quarta; virada terá calor e risco de temporais no país",
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/30/onda-de-calor-sp-recorde-virada-calor-e-risco-de-temporai.ghtml",
           "source": "G1"
-        },
-        {
-          "title": "Pix terá novas regras em 2027 para empréstimos, boletos e contas-salário",
-          "url": "https://istoedinheiro.com.br/novas-regras-pix-2027-emprestimos-boletos-conta-salario",
-          "source": "ISTOÉ DINHEIRO"
         }
       ]
     },
     {
-      "query": "joseph culp",
+      "query": "newcastle x nottingham forest",
+      "traffic": "1000+",
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
+      "news": [
+        {
+          "title": "Newcastle x Nottingham Forest: horário, escalações e onde assistir (Premier League 30/12)",
+          "url": "https://www.ogol.com.br/noticias/newcastle-x-nottingham-forest-horario-escalacoes-e-onde-assistir-premier-league-30-12/1296264",
+          "source": "ogol.com.br"
+        },
+        {
+          "title": "Newcastle-Forest na quarta-feira: Newcastle chega com dois desfalques",
+          "url": "https://www.tufutbolero.com/pt/noticias/newcastle-forest-na-quarta-feira-newcastle-chega-com-dois-dede0a",
+          "source": "Tu Futbolero"
+        },
+        {
+          "title": "Jogos em Direto - Man. United vs Nottingham Forest - Jornal Record",
+          "url": "https://www.record.pt/jogos-em-direto/168569/man-united-vs-nottingham-forest/direto",
+          "source": "Record"
+        }
+      ]
+    },
+    {
+      "query": "deborah secco",
+      "traffic": "500+",
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
+      "news": [
+        {
+          "title": "Deborah Secco ostenta look e acessórios avaliados em mais de R$ 210 mil em aeroporto no Rio",
+          "url": "https://gshow.globo.com/comportamento/moda/noticia/deborah-secco-ostenta-look-e-acessorios-avaliados-em-mais-de-r-210-mil-em-aeroporto-no-rio.ghtml",
+          "source": "Gshow"
+        },
+        {
+          "title": "Deborah Secco, Gio Ewbank, Klara Castanho e mais famosos viajam para fugir do calor: saiba os destinos",
+          "url": "https://gshow.globo.com/cultura-pop/famosos/noticia/deborah-secco-gio-ewbank-klara-castanho-e-mais-famosos-viajam-para-fugir-do-calor-saiba-os-destinos.ghtml",
+          "source": "Gshow"
+        },
+        {
+          "title": "Viagem para o outro lado do mundo, Natal nos EUA e neve na Itália: famosos fogem do calor intenso do Brasil durante as férias de fim de ano",
+          "url": "https://www.nsctotal.com.br/entretenimento/viagem-para-o-outro-lado-do-mundo-natal-nos-eua-e-neve-na-italia-famosos-fogem-do-calor-intenso-do-brasil-durante-as-ferias-de-fim-de-ano",
+          "source": "NSC Total"
+        }
+      ]
+    },
+    {
+      "query": "latino kelly key",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 07:20:00 -0800",
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
       "news": [
         {
-          "title": "Original Doctor Doom Petitions for 'Fantastic Four' Movie Release",
-          "url": "https://variety.com/2026/film/news/doctor-doom-avengers-doomsday-release-fantastic-four-movie-1236985846/",
-          "source": "Variety"
+          "title": "Kelly Key pede proteção contra inveja após alfinetada de Latino",
+          "url": "https://f5.folha.uol.com.br/celebridades/2026/12/kelly-key-pede-protecao-contra-inveja-apos-alfinetada-de-latino.shtml",
+          "source": "UOL"
         },
         {
-          "title": "First Doctor Doom actor wants canned 'Fantastic Four' film released",
-          "url": "https://www.usatoday.com/story/entertainment/movies/2026/12/30/avengers-doomsday-joseph-culp-cameo-fantastic-four-release/93421713007/",
-          "source": "USA Today"
+          "title": "Latino dispara indireta para Kelly Key e a filha, Suzanna Freitas",
+          "url": "https://odia.ig.com.br/diversao/celebridades/2026/12/7335812-latino-dispara-indireta-para-kelly-key-e-a-filha-suzanna-freitas.html",
+          "source": "O Dia"
         },
         {
-          "title": "‘Avengers: Doomsday’ actor calls for his shelved Marvel movie to finally be released",
-          "url": "https://ew.com/avengers-doomsday-actor-calls-for-release-of-his-shelved-marvel-movie-12428688",
-          "source": "Entertainment Weekly"
-        }
-      ]
-    },
-    {
-      "query": "ação",
-      "traffic": "5000+",
-      "published": "Wed, 30 Dec 2026 07:20:00 -0800",
-      "news": [
-        {
-          "title": "Rossano Maranhão será o novo presidente do Banco do Brasil: saiba quem é o executivo",
-          "url": "https://oglobo.globo.com/economia/noticia/2026/12/29/rossano-maranhao-sera-o-novo-presidente-do-banco-do-brasil-saiba-quem-e-o-executivo.ghtml",
-          "source": "O GLOBO"
-        },
-        {
-          "title": "Banco do Brasil: O que o mercado espera de Rossano Maranhão",
-          "url": "https://veja.abril.com.br/coluna/macro-intelligence/banco-do-brasil-o-que-o-mercado-espera-de-rossano-maranhao/",
-          "source": "VEJA"
-        },
-        {
-          "title": "Rossano Maranhão volta ao BB com o desafio de repetir o feito de 2006",
-          "url": "https://www.cnnbrasil.com.br/blogs/lucinda-pinto/economia/money/negocios/rossano-maranhao-volta-ao-bb-com-o-desafio-de-repetir-o-feito-de-2006/",
-          "source": "CNN Brasil"
-        }
-      ]
-    },
-    {
-      "query": "padrasto",
-      "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 07:00:00 -0800",
-      "news": [
-        {
-          "title": "Irmãos de 13 e 15 anos admitem ter matado padrasto no Natal e alegam legítima defesa no PI",
-          "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/28/adolescentes-morte-padrasto.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Irmãos de 13 e 15 anos confessam ter matado padrasto a facadas no Natal",
-          "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/irmaos-de-13-e-15-anos-confessam-ter-matado-padrasto-a-facadas-no-natal",
+          "title": "Latino alfineta Kelly Key após vídeo com a filha: \"Caráter semelhante\"",
+          "url": "https://www.metropoles.com/colunas/deixa-baixo/latino-alfineta-kelly-key-apos-video-com-a-filha-carater-sao-semelhantes",
           "source": "Metrópoles"
-        },
-        {
-          "title": "Adolescentes suspeitos de matar padrasto em Parnaíba são ouvidos e liberados",
-          "url": "https://cidadeverde.com/parnaiba/136328/adolescentes-suspeitos-de-matar-padrasto-em-parnaiba-sao-ouvidos-e-liberados",
-          "source": "CidadeVerde.com"
         }
       ]
     },
     {
-      "query": "rafael câmara",
-      "traffic": "500+",
-      "published": "Wed, 30 Dec 2026 07:00:00 -0800",
-      "news": [
-        {
-          "title": "Post da Academia impacta futuro de Câmara com Ferrari na F1?",
-          "url": "https://motorsport.uol.com.br/f1/news/academia-da-ferrari-faz-post-sobre-graduacao-de-camara-a-f1-o-que-isso-significa-para-o-futuro-do-b/10885585/",
-          "source": "Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy"
-        },
-        {
-          "title": "F1: Rafael Câmara deixa academia de pilotos da Ferrari",
-          "url": "https://www.f1mania.net/f1/f1-rafael-camara-deixa-academia-de-pilotos-da-ferrari/",
-          "source": "F1Mania.net"
-        },
-        {
-          "title": "Câmara se despede da academia da Ferrari antes da 1ª temporada na Haas",
-          "url": "https://blog.f1livepulse.com/pt/camara-se-despede-da-academia-da-ferrari-antes-da-1a-temporada-na-haas",
-          "source": "Formula Live Pulse"
-        }
-      ]
-    },
-    {
-      "query": "dalai-lama",
+      "query": "situação de inundação próxima ao rio quaraí",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 07:00:00 -0800",
-      "news": [
-        {
-          "title": "‘Dune: Part Three’ set to hit Chinese theaters despite backlash over Dalai Lama comment",
-          "url": "https://www.nbcnews.com/world/asia/dune-part-three-set-release-china-previews-canceled-dalai-lama-rcna617008",
-          "source": "NBC News"
-        },
-        {
-          "title": "Dune: Part Three film to be released in China despite cancellation of premiere",
-          "url": "https://www.bbc.com/news/articles/cvzeede52dldo",
-          "source": "BBC"
-        },
-        {
-          "title": "Dune: Part Three gets China release despite row over Dalai Lama remarks",
-          "url": "https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks",
-          "source": "The Guardian"
-        }
-      ]
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
+      "news": []
     },
     {
-      "query": "embaixador",
-      "traffic": "500+",
-      "published": "Wed, 30 Dec 2026 06:50:00 -0800",
+      "query": "tempo porto alegre",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
       "news": [
         {
-          "title": "Novo embaixador dos EUA chega ao Brasil no sábado e deve participar da posse de Lula",
-          "url": "https://www.infomoney.com.br/politica/novo-embaixador-dos-eua-chega-ao-brasil-no-sabado-e-deve-participar-da-posse-de-lula/",
-          "source": "InfoMoney"
+          "title": "Previsão do tempo hoje para Passo Fundo (RS): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/30/previsao-do-tempo-hoje-para-passo-fundo-rs-sol-o-dia-todo-com-muitas-nuvens-pancadas-de-chuva-de-manha-a-noite-chuva-forte.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Setor privado prevê mais animosidade entre Brasil e EUA, mas pede cautela para evitar piora das relações comerciais",
-          "url": "https://www.cnnbrasil.com.br/blogs/daniel-rittner/politica/setor-privado-preve-mais-animosidade-entre-brasil-e-eua-mas-pede-cautela-para-evitar-piora-das-relacoes-comerciais/",
-          "source": "CNN Brasil"
+          "title": "Previsão do tempo hoje para Crissiumal (RS): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/30/previsao-do-tempo-hoje-para-crissiumal-rs-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+          "source": "G1"
         },
         {
-          "title": "EUA e Brasil chegam a acordo para pôr fim a impasse sobre embaixadores",
-          "url": "https://g1.globo.com/mundo/noticia/2026/12/22/rubio-e-mauro-vieira-chegam-a-acordo-para-restaurar-visto-de-embaixadora-do-brasil-em-washington.ghtml",
+          "title": "Previsão do tempo hoje para Itati (RS): Sol o dia todo; pancadas de chuva de manhã e à noite",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/30/previsao-do-tempo-hoje-para-itati-rs-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
           "source": "G1"
         }
       ]
     },
     {
-      "query": "playstation 5",
-      "traffic": "500+",
-      "published": "Wed, 30 Dec 2026 06:50:00 -0800",
+      "query": "previsão do tempo canoas",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
       "news": [
         {
-          "title": "Control Resonant fica melhor na PS5 graças à QSSR",
-          "url": "https://www.eurogamer.pt/control-resonant-fica-melhor-na-ps5-gracas-a-qssr",
-          "source": "Eurogamer.pt"
+          "title": "Previsão do tempo em Canoas hoje: veja como fica o clima nesta quarta-feira",
+          "url": "https://www.terra.com.br/noticias/previsao-do-tempo/previsao-do-tempo-em-canoas-hoje-veja-como-fica-o-clima-nesta-quarta-feira,4542edcaba261a6b1cd65a1cf8991d43cehbdlr5.html",
+          "source": "Terra"
         },
         {
-          "title": "PS5 ganha novo fôlego com QSSR e melhora gráficos de 3 jogos; veja vídeo",
-          "url": "https://www.tudocelular.com/software/noticias/n270573/sony-qssr-ps5-melhora-graficos-3-jogos.html",
-          "source": "TudoCelular.com"
+          "title": "Previsão do tempo hoje para Esteio (RS): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/22/previsao-do-tempo-hoje-para-esteio-rs-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+          "source": "G1"
         },
         {
-          "title": "O upscaling QSSR da Sony melhora a qualidade de imagem em mais três jogos de PS5 com impacto mínimo no desempenho",
-          "url": "https://www.notebookcheck.info/O-upscaling-QSSR-da-Sony-melhora-a-qualidade-de-imagem-em-mais-tres-jogos-de-PS5-com-impacto-minimo-no-desempenho.1491926.0.html",
-          "source": "Notebookcheck.info"
+          "title": "Defesa Civil de Canoas monitora chegada de instabilidade e orienta população na véspera de Natal",
+          "url": "https://jornaltimoneiro.com.br/index.php/2026/12/24/defesa-civil-monitora-possibilidade-chuva-canoas-vespera-natal/",
+          "source": "Timoneiro"
         }
       ]
     },
     {
-      "query": "ita",
-      "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 06:50:00 -0800",
+      "query": "fulham x arsenal",
+      "traffic": "5000+",
+      "published": "Wed, 30 Dec 2026 10:30:00 -0800",
       "news": [
         {
-          "title": "ITA oferece especialização gratuita e prevê bolsa de R$ 3,5 mil por mês",
-          "url": "https://www.horabrasil.com.br/2026/12/29/ita-oferece-especializacao-gratuita-e-preve-bolsa-de-r-35-mil-por-mes/",
-          "source": "Hora Brasil"
+          "title": "Fulham x Arsenal pela Premier League: onde assistir ao vivo e horário",
+          "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/29/fulham-x-arsenal-pela-premier-league-onde-assistir-ao-vivo-e-horario.ghtml",
+          "source": "ge"
         },
         {
-          "title": "Aberto o processo seletivo do Curso de Especialização em Engenharia Aeronáutica do ITA e Aeromot em Porto Alegre",
-          "url": "https://aeroin.net/aberto-o-processo-seletivo-do-curso-de-especializacao-em-engenharia-aeronautica-do-ita-em-porto-alegre/",
-          "source": "AEROIN"
+          "title": "Campeonato Inglês se despede do ano com Arsenal em 'modo cautela'; United tenta ressurgir",
+          "url": "https://noticias.uol.com.br/ultimas-noticias/afp/2026/12/28/campeonato-ingles-se-despede-do-ano-com-arsenal-em-modo-cautela-united-tenta-ressurgir.htm",
+          "source": "UOL Notícias"
         },
         {
-          "title": "Especialização gratuita do Instituto Tecnológico de Aeronáutica abre inscrições para 2027",
-          "url": "https://www.horabrasil.com.br/2026/12/28/especializacao-gratuita-do-instituto-tecnologico-de-aeronautica-abre-inscricoes-para-2027/",
-          "source": "Hora Brasil"
+          "title": "Fulham x Arsenal: onde assistir ao vivo, horário, palpite e prováveis escalações de jogo da Premier League",
+          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17683411/fulham-arsenal-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-premier-league",
+          "source": "ESPN Brasil"
+        }
+      ]
+    },
+    {
+      "query": "manchester united x sunderland",
+      "traffic": "5000+",
+      "published": "Wed, 30 Dec 2026 10:30:00 -0800",
+      "news": [
+        {
+          "title": "Transmissão ao vivo de Manchester United x Sunderland pelo Inglês: veja onde assistir",
+          "url": "https://www.uol.com.br/esporte/ultimas-noticias/2026/12/30/transmissao-ao-vivo-de-manchester-united-x-sunderland-pelo-ingles-veja-onde-assistir.ghtm",
+          "source": "UOL"
+        },
+        {
+          "title": "Manchester United x Sunderland: onde assistir, horário e escalações de jogo",
+          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17683430/manchester-united-sunderland-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-premier-league",
+          "source": "ESPN Brasil"
+        },
+        {
+          "title": "Manchester United x Sunderland: veja prováveis escalações e onde assistir ao duelo",
+          "url": "https://www.gazetaesportiva.com/times/manchester-united/manchester-united-x-sunderland-veja-provaveis-escalacoes-e-onde-assistir-ao-duelo/",
+          "source": "Gazeta Esportiva"
+        }
+      ]
+    },
+    {
+      "query": "crystal palace x bournemouth",
+      "traffic": "2000+",
+      "published": "Wed, 30 Dec 2026 10:30:00 -0800",
+      "news": [
+        {
+          "title": "Crystal Palace x AFC Bournemouth ao vivo hoje: onde assistir na TV e online?",
+          "url": "https://www.goal.com/br/not%C3%ADcias/crystal-palace-x-afc-bournemouth-ao-vivo-hoje-onde-assistir-na-tv-e-online/bltad5ce7dee2c26a7c",
+          "source": "Goal.com"
+        },
+        {
+          "title": "No último compromisso do ano, Crystal Palace e Bournemouth duelam na Premier League",
+          "url": "https://www.vavel.com/br/futebol-internacional/2026/12/30/inglaterra/1285577-no-ultimo-compromisso-do-ano-crystal-palace-e-bournemouth-duelam-na-premier-league.html",
+          "source": "VAVEL.com"
+        },
+        {
+          "title": "Palpite Crystal Palace x AFC Bournemouth: análise, odds e apostas",
+          "url": "https://betmines.com/pt/analise-jogo/crystal-palace-x-afc-bournemouth-palpite-previa-e-analise-da-partida-premier-league-30-12-2026",
+          "source": "BetMines"
         }
       ]
     }

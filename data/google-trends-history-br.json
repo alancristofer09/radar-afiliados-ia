@@ -137,6 +137,51 @@
           "traffic": "200+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-30T18:56:13Z",
+      "trends": [
+        {
+          "query": "alerta extremo de tempestade",
+          "traffic": "10000+"
+        },
+        {
+          "query": "newcastle x nottingham forest",
+          "traffic": "1000+"
+        },
+        {
+          "query": "deborah secco",
+          "traffic": "500+"
+        },
+        {
+          "query": "latino kelly key",
+          "traffic": "200+"
+        },
+        {
+          "query": "situação de inundação próxima ao rio quaraí",
+          "traffic": "200+"
+        },
+        {
+          "query": "tempo porto alegre",
+          "traffic": "200+"
+        },
+        {
+          "query": "previsão do tempo canoas",
+          "traffic": "100+"
+        },
+        {
+          "query": "fulham x arsenal",
+          "traffic": "5000+"
+        },
+        {
+          "query": "manchester united x sunderland",
+          "traffic": "5000+"
+        },
+        {
+          "query": "crystal palace x bournemouth",
+          "traffic": "2000+"
+        }
+      ]
     }
   ]
 }
