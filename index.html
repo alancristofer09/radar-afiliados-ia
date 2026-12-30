@@ -2,45 +2,65 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff7ed"><meta name="description" content="Organize, compare e acompanhe oportunidades de achadinhos para afiliados.">
+<meta name="theme-color" content="#fff7ed"><meta name="description" content="Radar gratuito para descobrir produtos, acompanhar tendências e garimpar oportunidades de afiliado.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css">
 <title>Radar de Achadinhos</title>
 </head>
 <body>
 <header class="top">
  <a class="brand" href="#" aria-label="Radar de Achadinhos"><span class="brand-icon">✦</span><span>chega aqui <b>achadinhos</b><small>RADAR DE OPORTUNIDADES</small></span></a>
- <div class="top-right"><span class="local-pill"><i></i> Seus dados neste aparelho</span><button id="exportBtn" class="btn ghost">Exportar dados</button></div>
+ <a class="source-live" href="https://trends.google.com/trending?geo=BR" target="_blank" rel="noopener"><i></i> Fontes públicas</a>
 </header>
 <main>
-<section class="welcome"><div><p class="eyebrow">ESCOLHA COM CRITÉRIO. DIVULGUE COM INTENÇÃO.</p><h1>Encontre o próximo <em>achadinho.</em></h1><p>Compare produtos, avalie o potencial e acompanhe o que merece virar vídeo.</p></div><div class="welcome-art" aria-hidden="true"><span>✦</span><b>BOA<br>ESCOLHA</b></div></section>
-<section class="stats">
- <article><small>Produtos analisados</small><strong id="totalProducts">0</strong><span>no seu radar</span></article>
- <article><small>Boas oportunidades</small><strong id="goodProducts">0</strong><span>nota geral a partir de 70</span></article>
- <article><small>Para testar</small><strong id="testProducts">0</strong><span>em observação</span></article>
+<section class="hero">
+ <div><p class="eyebrow">INTELIGÊNCIA DE MERCADO PARA AFILIADOS</p><h1>Encontre o próximo<br><em>produto que vai bombar.</em></h1><p>Descubra sinais, investigue tendências e aumente seu arsenal de achadinhos.</p>
+ <div class="hero-actions"><a class="btn primary" href="#oportunidades">Explorar oportunidades ↓</a><a class="btn light" href="#fontes">Ver fontes do mercado</a></div></div>
+ <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">✦<small>RADAR</small></div><span class="orbit-tag tag-a">TENDÊNCIAS</span><span class="orbit-tag tag-b">PRODUTOS</span><span class="orbit-tag tag-c">SINAIS</span></div>
 </section>
-<section class="toolbar"><div><p class="eyebrow">SEU PAINEL</p><h2>Radar de produtos</h2></div><button id="addBtn" class="btn primary">＋ Cadastrar produto</button></section>
-<section class="filters">
- <label class="search">⌕ <input id="search" placeholder="Buscar produto ou loja..."></label>
- <select id="categoryFilter"><option value="">Todas as categorias</option><option>Casa e cozinha</option><option>Beleza</option><option>Eletrônicos</option><option>Organização</option><option>Moda</option><option>Pets</option><option>Ferramentas</option><option>Outros</option></select>
- <select id="sort"><option value="score">Maior oportunidade</option><option value="commission">Maior comissão</option><option value="priceLow">Menor preço</option><option value="recent">Mais recentes</option></select>
+<section class="market-strip">
+ <div><small>VISÃO DO MERCADO</small><b>Brasil · Dezembro / 2026</b></div>
+ <div class="market-note"><span class="pulse"></span><span>Radar de pesquisa e descoberta</span></div>
+ <div class="market-disclaimer">Sem números simulados: os sinais precisam ser confirmados nas fontes.</div>
 </section>
-<section id="productList" class="product-list"><div class="empty"><span>✦</span><h3>Seu radar começa aqui</h3><p>Cadastre um produto que encontrou na Shopee e avalie se vale seu tempo de divulgação.</p><button class="btn primary" data-add>Adicionar primeiro produto</button></div></section>
-<section class="guide"><div class="guide-icon">ⓘ</div><div><b>Como usar as notas</b><p>As pontuações são uma avaliação orientativa baseada nos dados que você informar — não são dados oficiais da Shopee nem previsão de vendas. Registre novas observações ao longo do tempo para comparar mudanças. Não sabe um dado? Deixe em branco.</p></div></section>
-<footer>Radar de Achadinhos <span>·</span> Ferramenta pessoal para organizar suas escolhas</footer>
+<section class="section-head" id="oportunidades"><div><p class="eyebrow">GARIMPO INTELIGENTE</p><h2>O que vale investigar agora?</h2><p>Ideias de produtos para pesquisar. Não são rankings de vendas confirmados.</p></div></section>
+<section class="search-panel">
+ <div class="search-title"><span class="search-icon">⌕</span><div><b>Garimpar um produto ou assunto</b><small>Pesquise o interesse no Google e encontre anúncios na Shopee.</small></div></div>
+ <form id="searchForm"><input id="topicSearch" maxlength="100" placeholder="Ex.: ventilador portátil, organizador, bolsa térmica..." aria-label="Produto ou assunto"><button class="btn primary" type="submit">Pesquisar oportunidade ↗</button></form>
+ <div class="quick-search"><span>Buscas rápidas:</span><button data-query="ventilador portátil">Ventilador portátil</button><button data-query="organizador de cozinha">Organização</button><button data-query="acessórios para celular">Acessórios tech</button><button data-query="cuidados com pets">Pets</button></div>
+</section>
+<section class="opportunity-grid" id="opportunityGrid">
+ <article class="opportunity-card featured" data-topic="verão praia piscina">
+  <div class="op-top"><span class="category">SAZONAL · VERÃO</span><span class="signal">Janela de temporada</span></div><div class="op-emoji">☀️</div><h3>Verão, praia e dias quentes</h3><p>Itens portáteis, refrescantes e fáceis de demonstrar em vídeo.</p><div class="idea-list"><span>Ventilador portátil</span><span>Garrafa térmica</span><span>Bolsa térmica</span><span>Itens para piscina</span></div><div class="op-bottom"><small>Hipótese sazonal · validar procura</small><button data-investigate="verão praia piscina">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="organização casa cozinha">
+  <div class="op-top"><span class="category">CASA E COZINHA</span><span class="signal neutral">Demanda recorrente</span></div><div class="op-emoji">🏠</div><h3>Casa mais prática</h3><p>Produtos que resolvem pequenos incômodos e mostram resultado rápido.</p><div class="idea-list"><span>Organizadores</span><span>Potes herméticos</span><span>Utensílios úteis</span><span>Limpeza prática</span></div><div class="op-bottom"><small>Ideias de garimpo · sem ranking</small><button data-investigate="organização casa cozinha">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="beleza autocuidado">
+  <div class="op-top"><span class="category">BELEZA E AUTOCUIDADO</span><span class="signal neutral">Conteúdo demonstrável</span></div><div class="op-emoji">✨</div><h3>Beleza prática</h3><p>Acessórios e ferramentas com demonstração visual clara, sem promessas milagrosas.</p><div class="idea-list"><span>Acessórios de cabelo</span><span>Organizadores de maquiagem</span><span>Necessaires</span><span>Ferramentas de beleza</span></div><div class="op-bottom"><small>Ideias de garimpo · validar interesse</small><button data-investigate="beleza autocuidado acessórios">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="acessórios tecnologia celular">
+  <div class="op-top"><span class="category">TECNOLOGIA ACESSÍVEL</span><span class="signal neutral">Apelo visual</span></div><div class="op-emoji">📱</div><h3>Pequenas soluções tech</h3><p>Acessórios baratos que resolvem algo e podem ser explicados em poucos segundos.</p><div class="idea-list"><span>Suportes para celular</span><span>Luzes LED</span><span>Cabos e adaptadores</span><span>Acessórios de mesa</span></div><div class="op-bottom"><small>Ideias de garimpo · comparar anúncios</small><button data-investigate="acessórios tecnologia celular">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="produtos para pets">
+  <div class="op-top"><span class="category">PETS</span><span class="signal neutral">Nicho recorrente</span></div><div class="op-emoji">🐾</div><h3>Facilidades para pets</h3><p>Itens úteis para passeio, alimentação, higiene e enriquecimento.</p><div class="idea-list"><span>Bebedouros portáteis</span><span>Brinquedos interativos</span><span>Escovas</span><span>Acessórios de passeio</span></div><div class="op-bottom"><small>Ideias de garimpo · validar procura</small><button data-investigate="produtos para pets">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="volta às aulas organização estudos">
+  <div class="op-top"><span class="category">PRÓXIMA TEMPORADA</span><span class="signal">Janela se aproximando</span></div><div class="op-emoji">🎒</div><h3>Organização e volta à rotina</h3><p>Produtos para estudo, trabalho e organização pessoal para o começo do ano.</p><div class="idea-list"><span>Estojos e bolsas</span><span>Organizadores de mesa</span><span>Garrafas</span><span>Acessórios de estudo</span></div><div class="op-bottom"><small>Hipótese sazonal · acompanhar buscas</small><button data-investigate="volta às aulas organização estudos">Investigar ↗</button></div>
+ </article>
+</section>
+<section class="section-head source-heading" id="fontes"><div><p class="eyebrow">TERMÔMETRO DO MERCADO</p><h2>Confira os sinais nas fontes</h2><p>Abra as ferramentas gratuitas e compare o que está crescendo em cada plataforma.</p></div></section>
+<section class="sources-grid">
+ <a class="source-card" href="https://trends.google.com/trending?geo=BR" target="_blank" rel="noopener"><span class="source-logo google">G</span><div><b>Google Trends</b><p>Pesquisas em alta no Brasil e assuntos em ascensão. Use também a categoria Shopping.</p><small>BUSCA E INTERESSE · GRATUITO</small></div><strong>↗</strong></a>
+ <a class="source-card" href="https://ads.tiktok.com/creative/creativeCenter/trends" target="_blank" rel="noopener"><span class="source-logo tiktok">♪</span><div><b>TikTok Creative Center</b><p>Hashtags, vídeos e tendências por região e período.</p><small>SINAIS SOCIAIS · GRATUITO</small></div><strong>↗</strong></a>
+ <a class="source-card" href="https://trends.pinterest.com/?country=BR" target="_blank" rel="noopener"><span class="source-logo pinterest">P</span><div><b>Pinterest Trends</b><p>Interesse em pesquisas, salvamentos, compras e tendências sazonais.</p><small>INTERESSE E SAZONALIDADE · GRATUITO</small></div><strong>↗</strong></a>
+ <a class="source-card" href="https://www.youtube.com/feed/trending" target="_blank" rel="noopener"><span class="source-logo youtube">▶</span><div><b>YouTube em alta</b><p>Observe formatos, temas e produtos que aparecem em vídeos populares.</p><small>CONTEÚDO E FORMATO · GRATUITO</small></div><strong>↗</strong></a>
+</section>
+<section class="method">
+ <div class="method-icon">📈</div><div><p class="eyebrow">COMO O RADAR PENSA</p><h2>Da tendência à oportunidade</h2><p>Uma alta nas buscas não garante vendas. A oportunidade fica mais interessante quando o mesmo assunto aparece em mais de uma fonte, tem produtos fáceis de encontrar, preço competitivo e rende uma demonstração curta.</p><div class="method-steps"><span><b>1</b> Sinal nas redes ou buscas</span><span><b>2</b> Confirmação em outra fonte</span><span><b>3</b> Comparação de anúncios</span><span><b>4</b> Escolha para gravar</span></div></div>
+</section>
+<section class="forecast-note"><b>Sobre as previsões</b><p>As etiquetas de temporada são hipóteses para orientar o garimpo, não previsões estatísticas. O Radar só deverá atribuir tendência de alta, queda ou confiança quando houver dados comparáveis e datados. Não usamos visualizações como sinônimo de vendas.</p></section>
+<footer>Radar de Achadinhos <span>·</span> Ferramenta de descoberta para afiliados</footer>
 </main>
-<dialog id="productDialog"><form id="productForm" method="dialog">
-<div class="dialog-head"><div><p class="eyebrow">ADICIONAR AO RADAR</p><h2 id="dialogTitle">Cadastrar produto</h2></div><button type="button" class="close" data-close>×</button></div>
-<label>Nome do produto *<input name="name" required maxlength="140" placeholder="Ex.: Pote hermético de vidro"></label>
-<div class="two"><label>Categoria<select name="category"><option>Casa e cozinha</option><option>Beleza</option><option>Eletrônicos</option><option>Organização</option><option>Moda</option><option>Pets</option><option>Ferramentas</option><option>Outros</option></select></label><label>Loja / plataforma<input name="store" value="Shopee" placeholder="Shopee"></label></div>
-<label>Link do produto<input name="url" type="url" placeholder="https://..."></label>
-<label>Seu link de afiliado<input name="affiliate" type="url" placeholder="Cole seu link de afiliado"></label>
-<div class="two"><label>Preço (R$)<input name="price" type="number" min="0" step=".01" placeholder="Ex.: 39,90"></label><label>Comissão (%)<input name="commission" type="number" min="0" max="100" step=".1" placeholder="Se souber"></label></div>
-<div class="two"><label>Avaliação (0 a 5)<input name="rating" type="number" min="0" max="5" step=".1" placeholder="Ex.: 4,8"></label><label>Vendas exibidas<input name="sales" type="number" min="0" placeholder="Se informado"></label></div>
-<div class="two"><label>Concorrência percebida<select name="competition"><option value="2">Baixa</option><option value="1" selected>Média</option><option value="0">Alta</option></select></label><label>Apelo em vídeo<select name="video"><option value="2">Forte — demonstra bem</option><option value="1" selected>Médio</option><option value="0">Fraco / difícil mostrar</option></select></label></div>
-<label>Observações / diferenciais<textarea name="notes" rows="3" placeholder="O que chamou sua atenção? Algum detalhe real do anúncio?"></textarea></label>
-<p class="form-note">Os campos de avaliação são opcionais. A nota será calculada apenas como referência, sem inventar dados ausentes.</p>
-<div class="dialog-actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" type="submit">Salvar produto</button></div>
-</form></dialog>
-<dialog id="detailDialog"><div id="detailContent"></div></dialog>
+<div class="modal-backdrop" id="resultsModal" hidden><section class="results-modal" role="dialog" aria-modal="true" aria-labelledby="resultsTitle"><button class="modal-close" id="closeModal" aria-label="Fechar">×</button><p class="eyebrow">INVESTIGAR OPORTUNIDADE</p><h2 id="resultsTitle">Sua pesquisa</h2><p class="modal-copy">Abra as fontes para conferir se o interesse está crescendo e encontre produtos reais para avaliar.</p><div class="result-links" id="resultLinks"></div><p class="modal-foot">Confira preço, avaliações, vendas exibidas e qualidade do anúncio antes de escolher. O Radar não estima vendas sem dados.</p></section></div>
 <script src="./app.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
