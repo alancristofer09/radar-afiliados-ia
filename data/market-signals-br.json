@@ -203,15 +203,8 @@
         "situação engraçada"
       ],
       "google": {
-        "matches": [
-          {
-            "query": "dou",
-            "traffic": "200+",
-            "published": "Wed, 30 Dec 2026 02:30:00 -0800",
-            "url": "https://trends.google.com/trending/rss?geo=BR"
-          }
-        ],
-        "count": 1,
+        "matches": [],
+        "count": 0,
         "status": "ok"
       },
       "youtube": {
@@ -219,9 +212,9 @@
         "count_14d": 0,
         "status": "unavailable"
       },
-      "signal_score": 15,
-      "signal_label": "Sinais públicos observados",
-      "confidence": "baixa"
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
     },
     {
       "id": "viagem",
