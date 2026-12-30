@@ -18,15 +18,15 @@ NOW = datetime.now(timezone.utc).replace(microsecond=0)
 STAMP = NOW.isoformat().replace("+00:00", "Z")
 WINDOW_DAYS = 14
 CLUSTERS = [
- {"id":"ventilacao","name":"Ventilação e calor","query":"ventilador portátil","terms":["ventilador portátil","mini ventilador","climatizador portátil","ventilador de mesa"],"emoji":"🌬️"},
- {"id":"organizacao","name":"Organização da casa","query":"organizador de cozinha","terms":["organizador de cozinha","organizador de armário","organizador de gaveta","organizador de pia"],"emoji":"🏠"},
- {"id":"cozinha","name":"Utilidades de cozinha","query":"utensílios de cozinha úteis","terms":["utensílios de cozinha","potes herméticos","mini seladora","escorredor retrátil"],"emoji":"🍳"},
- {"id":"celular","name":"Acessórios para celular","query":"acessórios para celular","terms":["suporte para celular","carregador portátil","luz led celular","acessórios para celular"],"emoji":"📱"},
- {"id":"beleza","name":"Beleza prática","query":"acessórios de beleza","terms":["modelador sem calor","organizador maquiagem","escova secadora","acessórios de beleza"],"emoji":"✨"},
- {"id":"pets","name":"Produtos para pets","query":"acessórios para pets","terms":["bebedouro portátil pet","escova tira pelos","brinquedo interativo cachorro","acessórios para pets"],"emoji":"🐾"},
- {"id":"viagem","name":"Viagem e mobilidade","query":"organizador de mala","terms":["organizador de mala","necessaire viagem","bolsa dobrável","frascos de viagem"],"emoji":"🧳"},
- {"id":"estudo","name":"Estudo e rotina","query":"organização de estudos","terms":["organizador de mesa","luminária de mesa","mochila escolar","etiquetadora portátil"],"emoji":"🎒"},
- {"id":"limpeza","name":"Limpeza prática","query":"escova elétrica limpeza","terms":["escova elétrica limpeza","mop compacto","removedor de pelos","limpeza doméstica"],"emoji":"🧽"}
+ {"id":"ventilacao","name":"Ventilação e calor","query":"ventilador portátil","terms":["ventilador portátil","mini ventilador","climatizador portátil","ventilador de mesa"],"emoji":"🌬️","shopee_fit":"Alta se preço acessível: demonstração imediata do alívio do calor.","viral_angle":"Teste visual de antes/depois e reação ao calor.","viral_formats":["teste em ambiente quente","comparação de tamanho","vale a pena?"]},
+ {"id":"organizacao","name":"Organização da casa","query":"organizador de cozinha","terms":["organizador de cozinha","organizador de armário","organizador de gaveta","organizador de pia"],"emoji":"🏠","shopee_fit":"Muito bom quando barato, compacto e resolve bagunça visível.","viral_angle":"Transformação satisfatória, organização e antes/depois.","viral_formats":["gaveta caótica para organizada","satisfying restock","truque de espaço"]},
+ {"id":"cozinha","name":"Utilidades de cozinha","query":"utensílios de cozinha úteis","terms":["utensílios de cozinha","potes herméticos","mini seladora","escorredor retrátil"],"emoji":"🍳","shopee_fit":"Forte para itens baratos com função demonstrável em poucos segundos.","viral_angle":"Surpresa, truque visual e satisfação ao resolver um problema.","viral_formats":["objeto inesperado em ação","teste rápido","truque de cozinha"]},
+ {"id":"celular","name":"Acessórios para celular","query":"acessórios para celular","terms":["suporte para celular","carregador portátil","luz led celular","acessórios para celular"],"emoji":"📱","shopee_fit":"Bom para acessórios de baixo ticket e utilidade cotidiana; checar compatibilidade.","viral_angle":"Demonstração inesperada, setup e melhoria visual.","viral_formats":["setup antes/depois","função escondida","teste de praticidade"]},
+ {"id":"beleza","name":"Beleza prática","query":"acessórios de beleza","terms":["modelador sem calor","organizador maquiagem","escova secadora","acessórios de beleza"],"emoji":"✨","shopee_fit":"Acessórios baratos e simples podem converter; evitar promessas irreais.","viral_angle":"Transformação visual, tutorial rápido e resultado satisfatório.","viral_formats":["transformação em poucos segundos","get ready with me","teste honesto"]},
+ {"id":"pets","name":"Produtos para pets","query":"acessórios para pets","terms":["bebedouro portátil pet","escova tira pelos","brinquedo interativo cachorro","acessórios para pets"],"emoji":"🐾","shopee_fit":"Itens acessíveis e úteis para rotina, passeio ou limpeza.","viral_angle":"Reação espontânea de animais, fofura e identificação.","viral_formats":["reação do pet","pet testando novidade","situação engraçada"]},
+ {"id":"viagem","name":"Viagem e mobilidade","query":"organizador de mala","terms":["organizador de mala","necessaire viagem","bolsa dobrável","frascos de viagem"],"emoji":"🧳","shopee_fit":"Priorizar itens compactos e acessíveis que resolvam um perrengue comum.","viral_angle":"Demonstração de espaço, praticidade e hacks de viagem.","viral_formats":["como cabe tudo?","arrume a mala comigo","perrengue resolvido"]},
+ {"id":"estudo","name":"Estudo e rotina","query":"organização de estudos","terms":["organizador de mesa","luminária de mesa","mochila escolar","etiquetadora portátil"],"emoji":"🎒","shopee_fit":"Bom para itens de baixo custo que organizam a rotina.","viral_angle":"Rotina satisfatória, setup e identificação com estudo/trabalho.","viral_formats":["desk makeover","rotina organizada","antes/depois da mesa"]},
+ {"id":"limpeza","name":"Limpeza prática","query":"escova elétrica limpeza","terms":["escova elétrica limpeza","mop compacto","removedor de pelos","limpeza doméstica"],"emoji":"🧽","shopee_fit":"Excelente se preço baixo e resultado fácil de provar; verificar durabilidade.","viral_angle":"Conteúdo satisfatório com sujeira removida e transformação nítida.","viral_formats":["limpeza satisfying","metade limpa/metade suja","teste de esforço"]}
 ]
 
 def fetch(url):
@@ -101,6 +101,9 @@ def main():
   score=min(90,yt_points+google_points+recency_points)
   results.append({
    "id":c["id"],"name":c["name"],"query":c["query"],"emoji":c["emoji"],"terms":c["terms"],
+   "shopee_fit":c.get("shopee_fit","Selecionar itens acessíveis, úteis e fáceis de demonstrar."),
+   "viral_angle":c.get("viral_angle","Avaliar curiosidade, transformação, identificação e compartilhamento."),
+   "viral_formats":c.get("viral_formats",[]),
    "google":{"matches":matched[:5],"count":len(matched),"status":"ok" if google else "unavailable"},
    "youtube":{"videos":recent[:8],"count_14d":len(recent),"status":"partial" if failed and recent else ("unavailable" if failed and not recent else "ok")},
    "signal_score":score,
