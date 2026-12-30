@@ -1,0 +1,23 @@
+{
+  "country": "BR",
+  "captured_at": null,
+  "window_days": 14,
+  "method": "Aguardando primeira coleta. Google Trends RSS + YouTube public search RSS; TikTok e Facebook com confirmação manual.",
+  "sources": {
+    "google": {
+      "status": "pending",
+      "items": 0
+    },
+    "youtube": {
+      "status": "pending"
+    },
+    "tiktok": {
+      "status": "manual"
+    },
+    "facebook": {
+      "status": "manual"
+    }
+  },
+  "errors": [],
+  "clusters": []
+}

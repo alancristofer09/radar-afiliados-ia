@@ -68,6 +68,14 @@
  <div id="productTrends" class="trigger-grid"></div>
  <div class="trigger-footer">Os gatilhos são classificados por contexto sazonal e comportamento de compra. A validação de tendência vem das fontes externas; não usamos assuntos de notícias como se fossem produtos.</div>
 </section>
+<section class="market-radar" id="demanda">
+ <div class="market-radar-heading"><div><p class="eyebrow">INTELIGÊNCIA DE MERCADO · DADOS PÚBLICOS</p><h2>Radar de sinais de procura</h2><p>Cruzamos buscas relacionadas no Google com vídeos públicos recentes do YouTube. TikTok e Facebook entram como confirmação manual, sem números inventados.</p></div><span class="market-refresh" id="marketCaptured">Carregando coleta…</span></div>
+ <div class="market-safety-note"><b>Importante:</b> isto mede sinais de pesquisa e publicação, não vendas. Um vídeo pode viralizar sem gerar compras. O índice é exploratório e só combina fontes observadas; não é previsão de faturamento.</div>
+ <div class="market-signal-summary" id="marketSignalSummary"><div class="signal-metric"><b>—</b><span>correspondências no Google Trends</span></div><div class="signal-metric"><b>—</b><span>vídeos recentes no YouTube</span></div><div class="signal-metric"><b>—</b><span>nichos com sinais cruzados</span></div></div>
+ <div class="market-source-status" id="marketSourceStatus"><span class="source-pill">Verificando fontes públicas…</span></div>
+ <div class="market-signal-grid" id="marketSignalCards"><p class="market-empty">Carregando os sinais públicos mais recentes…</p></div>
+ <p class="market-radar-foot">Coleta automática a cada 6 horas. Se Google ou YouTube limitarem o acesso, a fonte será marcada como indisponível e o Radar continuará sem ela. TikTok e Facebook não são raspados: use os links para validar os assuntos dentro das ferramentas públicas.</p>
+</section>
 <section class="section-head" id="oportunidades"><div><p class="eyebrow">GARIMPO INTELIGENTE</p><h2>O que vale investigar agora?</h2><p>Ideias de produtos para pesquisar. Não são rankings de vendas confirmados.</p></div></section>
 <section class="search-panel">
  <div class="search-title"><span class="search-icon">⌕</span><div><b>Garimpar um produto ou assunto</b><small>Pesquise o interesse no Google e encontre anúncios na Shopee.</small></div></div>
@@ -108,5 +116,5 @@
 <footer>Radar de Achadinhos <span>·</span> Ferramenta de descoberta para afiliados</footer>
 </main>
 <div class="modal-backdrop" id="resultsModal" hidden><section class="results-modal" role="dialog" aria-modal="true" aria-labelledby="resultsTitle"><button class="modal-close" id="closeModal" aria-label="Fechar">×</button><p class="eyebrow">INVESTIGAR OPORTUNIDADE</p><h2 id="resultsTitle">Sua pesquisa</h2><p class="modal-copy">Abra as fontes para conferir se o interesse está crescendo e encontre produtos reais para avaliar.</p><div class="result-links" id="resultLinks"></div><p class="modal-foot">Confira preço, avaliações, vendas exibidas e qualidade do anúncio antes de escolher. O Radar não estima vendas sem dados.</p></section></div>
-<script src="./app.js"></script><script src="./trends.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script src="./app.js"></script><script src="./trends.js"></script><script src="./market.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
