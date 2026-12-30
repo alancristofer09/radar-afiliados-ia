@@ -79,6 +79,17 @@
  <div class="market-signal-grid" id="marketSignalCards"><p class="market-empty">Carregando os sinais públicos mais recentes…</p></div>
  <p class="market-radar-foot">Coleta automática a cada 6 horas. Se Google ou YouTube limitarem o acesso, a fonte será marcada como indisponível e o Radar continuará sem ela. TikTok e Facebook não são raspados: use os links para validar os assuntos dentro das ferramentas públicas.</p>
 </section>
+
+<section class="product-rankings" id="top-produtos">
+ <div class="ranking-heading"><div><p class="eyebrow">SELEÇÃO DO RADAR · TOP 10</p><h2>10 produtos para colocar no seu arsenal</h2><p>Uma lista priorizada para você saber o que investigar primeiro — com justificativa e sinais separados da avaliação editorial.</p></div><span class="ranking-updated" id="rankingUpdated">Carregando sinais…</span></div>
+ <div class="ranking-switch" role="group" aria-label="Estratégia do ranking">
+  <button type="button" class="ranking-tab active" data-ranking-mode="shopee" aria-pressed="true">🛍️ Shopee · compra fácil</button>
+  <button type="button" class="ranking-tab" data-ranking-mode="viral" aria-pressed="false">🚀 Redes · potencial viral</button>
+ </div>
+ <div class="ranking-explainer" id="rankingExplainer">Prioridade para itens de preço acessível, utilidade clara e demonstração rápida. O ranking é uma triagem editorial, não uma lista oficial de mais vendidos.</div>
+ <div class="ranking-grid" id="productRankingGrid"><p class="ranking-empty">Preparando os produtos…</p></div>
+ <p class="ranking-foot">A nota é uma avaliação heurística de oportunidade do Radar. Sinais do Google Trends e YouTube só aparecem quando a coleta encontra correspondências; não representam vendas. Os produtos são ideias para garimpar, não anúncios individuais verificados.</p>
+</section>
 <section class="section-head" id="oportunidades"><div><p class="eyebrow">GARIMPO INTELIGENTE</p><h2>O que vale investigar agora?</h2><p>Ideias de produtos para pesquisar. Não são rankings de vendas confirmados.</p></div></section>
 <section class="search-panel">
  <div class="search-title"><span class="search-icon">⌕</span><div><b>Garimpar um produto ou assunto</b><small>Pesquise o interesse no Google e encontre anúncios na Shopee.</small></div></div>
@@ -119,5 +130,5 @@
 <footer>Radar de Achadinhos <span>·</span> Ferramenta de descoberta para afiliados</footer>
 </main>
 <div class="modal-backdrop" id="resultsModal" hidden><section class="results-modal" role="dialog" aria-modal="true" aria-labelledby="resultsTitle"><button class="modal-close" id="closeModal" aria-label="Fechar">×</button><p class="eyebrow">INVESTIGAR OPORTUNIDADE</p><h2 id="resultsTitle">Sua pesquisa</h2><p class="modal-copy">Abra as fontes para conferir se o interesse está crescendo e encontre produtos reais para avaliar.</p><div class="result-links" id="resultLinks"></div><p class="modal-foot">Confira preço, avaliações, vendas exibidas e qualidade do anúncio antes de escolher. O Radar não estima vendas sem dados.</p></section></div>
-<script src="./app.js"></script><script src="./trends.js"></script><script src="./market.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script src="./app.js"></script><script src="./trends.js"></script><script src="./market.js"></script><script src="./ranking.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
