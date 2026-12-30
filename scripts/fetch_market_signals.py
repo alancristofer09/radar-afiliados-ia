@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 OUT = Path("data/market-signals-br.json")
+HISTORY = Path("data/market-signals-history-br.json")
 GOOGLE = "https://trends.google.com/trending/rss?geo=BR"
 YT = "https://openrss.org/youtube.com/results?search_query="
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
@@ -131,8 +132,24 @@ def main():
    "signal_label":"Sinais públicos observados" if (matched or recent) else "Sem sinal suficiente nesta coleta",
    "confidence":"média" if matched and len(recent)>=3 else ("baixa" if matched or recent else "insuficiente")
   })
+ # Keep snapshots so future versions can compare repeated observations. A single
+ # collection is never presented as a trend; this is a history log, not demand data.
+ try:
+  history=json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"country":"BR","snapshots":[]}
+ except Exception:
+  history={"country":"BR","snapshots":[]}
+ snapshot={"captured_at":STAMP,"clusters":[{"id":x["id"],"google_matches":x["google"]["count"],"youtube_videos_14d":x["youtube"]["count_14d"],"google_status":x["google"]["status"],"youtube_status":x["youtube"]["status"]} for x in results]}
+ history.setdefault("snapshots",[]).append(snapshot)
+ cutoff=NOW-timedelta(days=90)
+ kept=[]
+ for item in history["snapshots"]:
+  dt=parse_date(item.get("captured_at",""))
+  if dt and dt>=cutoff: kept.append(item)
+ history["snapshots"]=kept[-400:]
+ HISTORY.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  payload={
   "country":"BR","captured_at":STAMP,"window_days":WINDOW_DAYS,
+  "history":{"snapshots":len(history["snapshots"]),"retention_days":90,"note":"Histórico de coletas; tendência só deve ser calculada após observações suficientes e comparáveis."},
   "method":"Google Trending Now RSS (only current trending topics) + OpenRSS YouTube search feeds (recent public uploads); no private scraping, no login, no paid API. This does not measure sales or absolute search volume.",
   "sources":{
    "google":{"status":"ok" if google else "unavailable","items":len(google),"url":GOOGLE,"scope":"Trending Now: up to 10 current topics, not historical interest by product."},
