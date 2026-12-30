@@ -14,13 +14,53 @@
 <main>
 <section class="hero">
  <div><p class="eyebrow">INTELIGÊNCIA DE MERCADO PARA AFILIADOS</p><h1>Encontre o próximo<br><em>produto que vai bombar.</em></h1><p>Descubra sinais, investigue tendências e aumente seu arsenal de achadinhos.</p>
- <div class="hero-actions"><a class="btn primary" href="#oportunidades">Explorar oportunidades ↓</a><a class="btn light" href="#fontes">Ver fontes do mercado</a></div></div>
+ <div class="hero-actions"><a class="btn primary" href="#oportunidades">Explorar oportunidades ↓</a><a class="btn light" href="#estudio">Criar publicação ↗</a><a class="btn light" href="#fontes">Ver fontes do mercado</a></div></div>
  <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">✦<small>RADAR</small></div><span class="orbit-tag tag-a">TENDÊNCIAS</span><span class="orbit-tag tag-b">PRODUTOS</span><span class="orbit-tag tag-c">SINAIS</span></div>
 </section>
 <section class="market-strip">
  <div><small>VISÃO DO MERCADO</small><b>Brasil · Dezembro / 2026</b></div>
  <div class="market-note"><span class="pulse"></span><span>Radar de pesquisa e descoberta</span></div>
  <div class="market-disclaimer">Sem números simulados: os sinais precisam ser confirmados nas fontes.</div>
+</section>
+<section class="studio-section" id="estudio">
+ <div class="studio-heading"><div><p class="eyebrow">DO PROMPT À PUBLICAÇÃO</p><h2>Estúdio de Publicação</h2><p>Cole seu link e o prompt do vídeo. Escolha uma rede por vez e receba o texto adaptado.</p></div><span class="studio-free">LOCAL · SEM IA</span></div>
+ <div class="studio-layout">
+  <div class="studio-form">
+   <label for="affiliateLink">Link de afiliado Shopee</label>
+   <input id="affiliateLink" type="url" placeholder="https://s.shopee.com.br/..." autocomplete="url">
+   <label for="productName">Nome do produto <small>opcional se estiver claro no prompt</small></label>
+   <input id="productName" type="text" maxlength="100" placeholder="Ex.: ventilador de teto">
+   <label for="videoPrompt">Prompt do vídeo <small>cole aqui o prompt que recebeu</small></label>
+   <textarea id="videoPrompt" rows="5" placeholder="Ex.: Vídeo vertical 9:16, realista, mostrando o produto da imagem..."></textarea>
+   <label for="productPhoto">Foto do produto <small>opcional · fica somente neste dispositivo</small></label>
+   <input id="productPhoto" type="file" accept="image/*">
+   <div id="photoPreview" class="studio-photo-preview" hidden><img id="photoPreviewImg" alt="Prévia da foto do produto"><span>Foto selecionada para referência visual</span><button type="button" id="removePhoto" aria-label="Remover foto">Remover</button></div>
+   <p class="studio-hint">O app não analisa a imagem nem acessa automaticamente os dados privados da Shopee. O nome e os detalhes usados no texto vêm do que você informar.</p>
+  </div>
+  <div class="studio-platform">
+   <b>Onde você vai publicar?</b>
+   <p>Selecione apenas uma plataforma por vez.</p>
+   <div class="platform-options">
+    <button type="button" class="platform-option selected" data-platform="instagram" aria-pressed="true"><span>◎</span> Instagram</button>
+    <button type="button" class="platform-option" data-platform="tiktok" aria-pressed="false"><span>♪</span> TikTok</button>
+    <button type="button" class="platform-option" data-platform="shopee" aria-pressed="false"><span>⌑</span> Shopee Vídeo</button>
+    <button type="button" class="platform-option" data-platform="pinterest" aria-pressed="false"><span>ℙ</span> Pinterest</button>
+    <button type="button" class="platform-option" data-platform="facebook" aria-pressed="false"><span>f</span> Facebook</button>
+   </div>
+   <button type="button" class="btn primary studio-generate" id="generatePost">Preparar publicação ↗</button>
+  </div>
+ </div>
+ <div class="studio-output" id="studioOutput" hidden>
+  <div class="studio-output-head"><div><p class="eyebrow">CONTEÚDO PRONTO PARA REVISAR</p><h3 id="outputPlatform">Instagram</h3></div><span class="studio-ready">Rascunho gerado</span></div>
+  <div class="studio-output-grid">
+   <div><label for="outTitle">Título / abertura</label><textarea id="outTitle" rows="2" readonly></textarea><button class="copy-field" data-copy="outTitle">Copiar título</button></div>
+   <div><label for="outCaption">Legenda / descrição</label><textarea id="outCaption" rows="6" readonly></textarea><button class="copy-field" data-copy="outCaption">Copiar legenda</button></div>
+   <div><label for="outHashtags">Hashtags</label><textarea id="outHashtags" rows="3" readonly></textarea><button class="copy-field" data-copy="outHashtags">Copiar hashtags</button></div>
+   <div><label for="outVideo">Prompt de vídeo original</label><textarea id="outVideo" rows="5" readonly></textarea><button class="copy-field" data-copy="outVideo">Copiar prompt</button></div>
+  </div>
+  <div class="studio-output-actions"><button type="button" class="btn primary" id="copyAll">Copiar conteúdo completo</button><a class="btn light" id="openPlatform" href="https://www.instagram.com/" target="_blank" rel="noopener">Abrir Instagram ↗</a></div>
+  <p class="studio-hint">O Radar prepara o rascunho, não publica automaticamente. Revise o conteúdo e confira o link antes de postar.</p>
+ </div>
 </section>
 <section class="live-section" id="radar-ao-vivo">
  <div class="live-heading"><div><p class="eyebrow">RADAR DE CONSUMO · BRASIL</p><h2>O que pode despertar vontade de comprar?</h2><p>Em vez de misturar notícias com produtos, o Radar organiza gatilhos de compra e transforma cada um em ideias concretas para garimpar.</p></div><div class="feed-status"><i></i><span>Mapa de oportunidades</span></div></div>
