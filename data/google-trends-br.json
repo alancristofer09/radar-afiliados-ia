@@ -1,210 +1,226 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-30T18:56:13Z",
+  "captured_at": "2026-12-30T21:45:41Z",
   "count": 10,
   "trends": [
     {
-      "query": "alerta extremo de tempestade",
-      "traffic": "10000+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
-      "news": [
-        {
-          "title": "Onda de calor cresce e 15 estados e Distrito Federal têm alerta máximo nesta quarta (30)",
-          "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/onda-de-calor-cresce-e-15-estados-e-distrito-federal-tem-alerta-maximo-nesta-quarta-30.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Inmet: alerta de grande perigo para onda de calor vai até 2 de janeiro",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/inmet-alerta-de-grande-perigo-para-onda-de-calor-vai-ate-2-de-janeiro",
-          "source": "Agência Brasil"
-        },
-        {
-          "title": "Onda de calor pode levar SP a recorde histórico de 38°C na tarde desta quarta; virada terá calor e risco de temporais no país",
-          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/30/onda-de-calor-sp-recorde-virada-calor-e-risco-de-temporai.ghtml",
-          "source": "G1"
-        }
-      ]
-    },
-    {
-      "query": "newcastle x nottingham forest",
-      "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
-      "news": [
-        {
-          "title": "Newcastle x Nottingham Forest: horário, escalações e onde assistir (Premier League 30/12)",
-          "url": "https://www.ogol.com.br/noticias/newcastle-x-nottingham-forest-horario-escalacoes-e-onde-assistir-premier-league-30-12/1296264",
-          "source": "ogol.com.br"
-        },
-        {
-          "title": "Newcastle-Forest na quarta-feira: Newcastle chega com dois desfalques",
-          "url": "https://www.tufutbolero.com/pt/noticias/newcastle-forest-na-quarta-feira-newcastle-chega-com-dois-dede0a",
-          "source": "Tu Futbolero"
-        },
-        {
-          "title": "Jogos em Direto - Man. United vs Nottingham Forest - Jornal Record",
-          "url": "https://www.record.pt/jogos-em-direto/168569/man-united-vs-nottingham-forest/direto",
-          "source": "Record"
-        }
-      ]
-    },
-    {
-      "query": "deborah secco",
+      "query": "newcastle united football club",
       "traffic": "500+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
+      "published": "Wed, 30 Dec 2026 13:20:00 -0800",
       "news": [
         {
-          "title": "Deborah Secco ostenta look e acessórios avaliados em mais de R$ 210 mil em aeroporto no Rio",
-          "url": "https://gshow.globo.com/comportamento/moda/noticia/deborah-secco-ostenta-look-e-acessorios-avaliados-em-mais-de-r-210-mil-em-aeroporto-no-rio.ghtml",
-          "source": "Gshow"
+          "title": "Newcastle 2-2 Nottingham Forest: Four-goal thriller at St James' Park with Dan Burn sent off",
+          "url": "https://www.bbc.com/sport/football/live/cm4gg284p3qjt",
+          "source": "BBC"
         },
         {
-          "title": "Deborah Secco, Gio Ewbank, Klara Castanho e mais famosos viajam para fugir do calor: saiba os destinos",
-          "url": "https://gshow.globo.com/cultura-pop/famosos/noticia/deborah-secco-gio-ewbank-klara-castanho-e-mais-famosos-viajam-para-fugir-do-calor-saiba-os-destinos.ghtml",
-          "source": "Gshow"
+          "title": "Preview: Newcastle United vs Nottingham Forest - prediction, team news, lineups",
+          "url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-nottm-forest-prediction-team-news-lineups_611954.html",
+          "source": "Sports Mole"
         },
         {
-          "title": "Viagem para o outro lado do mundo, Natal nos EUA e neve na Itália: famosos fogem do calor intenso do Brasil durante as férias de fim de ano",
-          "url": "https://www.nsctotal.com.br/entretenimento/viagem-para-o-outro-lado-do-mundo-natal-nos-eua-e-neve-na-italia-famosos-fogem-do-calor-intenso-do-brasil-durante-as-ferias-de-fim-de-ano",
-          "source": "NSC Total"
+          "title": "+![TOTAL SPORTEK]! Nottm Forest vs Newcastle EPL 𝐋𝐈𝐕𝐄 𝐒𝐭𝐑𝐞𝐀𝐦 Ｆｒｅｅ On 30 December 2026",
+          "url": "https://steady.page/en/usatv/posts/3bc83d84-bc5f-44a5-9074-15b5b3f17308",
+          "source": "Steady"
         }
       ]
     },
     {
-      "query": "latino kelly key",
+      "query": "bournemouth",
+      "traffic": "1000+",
+      "published": "Wed, 30 Dec 2026 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Crystal Palace vs Bournemouth: Premier League preview, team news, stats & head-to-head",
+          "url": "https://www.bbc.com/sport/football/live/c67445zx8kqwt",
+          "source": "BBC"
+        },
+        {
+          "title": "Preview: Crystal Palace vs. Bournemouth - prediction, team news, lineups",
+          "url": "https://www.sportsmole.co.uk/football/crystal-palace/relegation-battle/preview/crystal-palace-vs-bournemouth-prediction-team-news-lineups_611972.html",
+          "source": "Sports Mole"
+        },
+        {
+          "title": "Premier League live streams from anywhere",
+          "url": "https://steady.page/en/live-sports-streaming/posts/a91ce084-8ce5-4547-a6f4-17c68dc2827a",
+          "source": "Steady"
+        }
+      ]
+    },
+    {
+      "query": "analista tributário da receita federal do brasil",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
+      "published": "Wed, 30 Dec 2026 13:00:00 -0800",
       "news": [
         {
-          "title": "Kelly Key pede proteção contra inveja após alfinetada de Latino",
-          "url": "https://f5.folha.uol.com.br/celebridades/2026/12/kelly-key-pede-protecao-contra-inveja-apos-alfinetada-de-latino.shtml",
-          "source": "UOL"
+          "title": "Receita Federal publica edital de concurso público",
+          "url": "https://guaiba.com.br/receita-federal-publica-edital-de-concurso-publico-copy/",
+          "source": "Rádio Guaíba"
         },
         {
-          "title": "Latino dispara indireta para Kelly Key e a filha, Suzanna Freitas",
-          "url": "https://odia.ig.com.br/diversao/celebridades/2026/12/7335812-latino-dispara-indireta-para-kelly-key-e-a-filha-suzanna-freitas.html",
-          "source": "O Dia"
+          "title": "Concurso Receita Federal: como será a prova da FGV?",
+          "url": "https://blog.grancursosonline.com.br/concurso-receita-federal-fgv-2026/",
+          "source": "Blog Gran Cursos Online"
         },
         {
-          "title": "Latino alfineta Kelly Key após vídeo com a filha: \"Caráter semelhante\"",
-          "url": "https://www.metropoles.com/colunas/deixa-baixo/latino-alfineta-kelly-key-apos-video-com-a-filha-carater-sao-semelhantes",
-          "source": "Metrópoles"
+          "title": "Concurso da Receita Federal com 146 vagas: inscrições vão até 4 de fevereiro",
+          "url": "https://dgrj.com.br/concurso/concurso-receita-federal-146-vagas-inscricoes-fevereiro",
+          "source": "Diário da Guanabara"
         }
       ]
     },
     {
-      "query": "situação de inundação próxima ao rio quaraí",
+      "query": "six kings slam",
+      "traffic": "500+",
+      "published": "Wed, 30 Dec 2026 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Licensable picture: Six Kings Slam",
+          "url": "https://www.reutersconnect.com/item/six-kings-slam/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQ1UxTVM2TkI",
+          "source": "Reuters Connect"
+        },
+        {
+          "title": "Mikaela Shiffrin Scores Record-Extending 111th World Cup Win",
+          "url": "https://justwomenssports.com/reads/mikaela-shiffrin-111th-world-cup-win-gosau-slalom-paula-moltzan/",
+          "source": "Just Women's Sports"
+        },
+        {
+          "title": "Licensable picture: Fuel and diesel prices rise in Germany",
+          "url": "https://www.reutersconnect.com/item/fuel-and-diesel-prices-rise-in-germany/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMklJUEFPVzNSWA",
+          "source": "Reuters Connect"
+        }
+      ]
+    },
+    {
+      "query": "ibge concurso",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
-      "news": []
+      "published": "Wed, 30 Dec 2026 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Concurso IBGE novo edital: PCA 2027 prevê seleção de efetivos",
+          "url": "https://www.novaconcursos.com.br/portal/noticias/concurso-ibge-novo-edital-pca-2027/",
+          "source": "Nova Concursos"
+        },
+        {
+          "title": "Concurso IBGE para efetivos entra no planejamento de 2027",
+          "url": "https://folha.qconcursos.com/n/concurso-ibge-efetivos-no-planejamento-2027",
+          "source": "Qconcursos Folha Dirigida"
+        },
+        {
+          "title": "IBGE inicia convocação de recenseadores aprovados no processo seletivo",
+          "url": "https://dgrj.com.br/cidades/ibge-inicia-convocacao-de-recenseadores-aprovados-no-processo-seletivo",
+          "source": "Diário da Guanabara"
+        }
+      ]
     },
     {
-      "query": "tempo porto alegre",
+      "query": "melk",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
+      "published": "Wed, 30 Dec 2026 13:00:00 -0800",
       "news": [
         {
-          "title": "Previsão do tempo hoje para Passo Fundo (RS): Sol com algumas nuvens; chove rápido durante o dia e à noite",
-          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/30/previsao-do-tempo-hoje-para-passo-fundo-rs-sol-o-dia-todo-com-muitas-nuvens-pancadas-de-chuva-de-manha-a-noite-chuva-forte.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Crissiumal (RS): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/30/previsao-do-tempo-hoje-para-crissiumal-rs-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Itati (RS): Sol o dia todo; pancadas de chuva de manhã e à noite",
-          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/30/previsao-do-tempo-hoje-para-itati-rs-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
-          "source": "G1"
-        }
-      ]
-    },
-    {
-      "query": "previsão do tempo canoas",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 10:40:00 -0800",
-      "news": [
-        {
-          "title": "Previsão do tempo em Canoas hoje: veja como fica o clima nesta quarta-feira",
-          "url": "https://www.terra.com.br/noticias/previsao-do-tempo/previsao-do-tempo-em-canoas-hoje-veja-como-fica-o-clima-nesta-quarta-feira,4542edcaba261a6b1cd65a1cf8991d43cehbdlr5.html",
-          "source": "Terra"
-        },
-        {
-          "title": "Previsão do tempo hoje para Esteio (RS): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/22/previsao-do-tempo-hoje-para-esteio-rs-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Defesa Civil de Canoas monitora chegada de instabilidade e orienta população na véspera de Natal",
-          "url": "https://jornaltimoneiro.com.br/index.php/2026/12/24/defesa-civil-monitora-possibilidade-chuva-canoas-vespera-natal/",
-          "source": "Timoneiro"
-        }
-      ]
-    },
-    {
-      "query": "fulham x arsenal",
-      "traffic": "5000+",
-      "published": "Wed, 30 Dec 2026 10:30:00 -0800",
-      "news": [
-        {
-          "title": "Fulham x Arsenal pela Premier League: onde assistir ao vivo e horário",
-          "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2026/12/29/fulham-x-arsenal-pela-premier-league-onde-assistir-ao-vivo-e-horario.ghtml",
+          "title": "Grêmio anuncia a contratação de Melk, ex-Ceará",
+          "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/12/30/gremio-anuncia-a-contratacao-de-melk-ex-ceara.ghtml",
           "source": "ge"
         },
         {
-          "title": "Campeonato Inglês se despede do ano com Arsenal em 'modo cautela'; United tenta ressurgir",
-          "url": "https://noticias.uol.com.br/ultimas-noticias/afp/2026/12/28/campeonato-ingles-se-despede-do-ano-com-arsenal-em-modo-cautela-united-tenta-ressurgir.htm",
-          "source": "UOL Notícias"
+          "title": "Grêmio anuncia a contratação de meia-atacante destaque da Série B",
+          "url": "https://gauchazh.clicrbs.com.br/esportes/gremio/noticia/2026/12/gremio-anuncia-a-contratacao-de-meia-atacante-por-quatro-temporadas-cmyambyux00ym017ujeh0xse1.html",
+          "source": "GZH"
         },
         {
-          "title": "Fulham x Arsenal: onde assistir ao vivo, horário, palpite e prováveis escalações de jogo da Premier League",
-          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17683411/fulham-arsenal-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-premier-league",
-          "source": "ESPN Brasil"
+          "title": "Melk tem rescisão publicada no BID da CBF e não é mais jogador do Ceará",
+          "url": "https://mais.opovo.com.br/jornal/esportes/2026/12/30/melk-tem-rescisao-publicada-no-bid-da-cbf-e-nao-e-mais-jogador-do-ceara.html",
+          "source": "O POVO"
         }
       ]
     },
     {
-      "query": "manchester united x sunderland",
+      "query": "kevin",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Central Reg. girls basketball powers past Brick Memorial at Kevin Williams Christmas Classic",
+          "url": "https://www.nj.com/highschoolsports/2026/12/central-reg-girls-basketball-powers-past-brick-memorial-at-kevin-williams-christmas-classic.html",
+          "source": "NJ.com"
+        },
+        {
+          "title": "Jon Lindstrom Back To 'General Hospital' As Kevin Collins, Remains On Contract At 'Beyond The Gates'",
+          "url": "https://www.soapoperanetwork.com/2026/12/jon-lindstrom-general-hospital-kevin-collins",
+          "source": "Soap Opera Network"
+        },
+        {
+          "title": "Kevin and Laura Collins Face Crucial Decision About Their Marriage in New Year on 'General Hospital'",
+          "url": "https://www.yahoo.com/entertainment/tv/articles/kevin-laura-collins-face-crucial-160015837.html",
+          "source": "Yahoo"
+        }
+      ]
+    },
+    {
+      "query": "jogo do chelsea",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 12:50:00 -0800",
+      "news": [
+        {
+          "title": "Estevão não é nem relacionado para jogo do Chelsea por motivos técnicos: 'Decisões que temos que tomar'",
+          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17688922/estevao-nao-nem-relacionado-para-jogo-chelsea-motivos-tecnicos-decisoes-temos-que-tomar",
+          "source": "ESPN Brasil"
+        },
+        {
+          "title": "– Xabi Alonso deu o braço a torcer para um brasileiro?",
+          "url": "https://professorrafaelporcari.com/2026/12/29/xabi-alonso-deu-o-braco-a-torcer-para-um-brasileiro/",
+          "source": "DISCUTINDO CONTEMPORANEIDADES"
+        },
+        {
+          "title": "Atitude de Xabi Alonso com Estêvão repercute na Inglaterra: 'Ridículo'",
+          "url": "https://www.lance.com.br/fora-de-campo/atitude-de-xabi-alonso-com-estevao-repercute-na-inglaterra-ridiculo.html",
+          "source": "LANCE!"
+        }
+      ]
+    },
+    {
+      "query": "edital dpu",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 12:40:00 -0800",
+      "news": [
+        {
+          "title": "Concurso DPU: sai regulamento e nível médio é confirmado",
+          "url": "https://folha.qconcursos.com/n/concurso-dpu-servidores-2026-regulamento",
+          "source": "Qconcursos Folha Dirigida"
+        },
+        {
+          "title": "Concurso DPU: regulamento para servidores define provas e cotas; confira!",
+          "url": "https://www.direcaoconcursos.com.br/noticias/concurso-dpu-regulamento-servidores-provas-cotas",
+          "source": "Direção Concursos"
+        },
+        {
+          "title": "Concurso DPU 2027 terá novo edital para servidores",
+          "url": "https://concursos.estrategia.com/portal/concurso-dpu-2027-novo-edital-para-servidores/",
+          "source": "Estratégia Concursos"
+        }
+      ]
+    },
+    {
+      "query": "defesa civil",
       "traffic": "5000+",
-      "published": "Wed, 30 Dec 2026 10:30:00 -0800",
+      "published": "Wed, 30 Dec 2026 12:30:00 -0800",
       "news": [
         {
-          "title": "Transmissão ao vivo de Manchester United x Sunderland pelo Inglês: veja onde assistir",
-          "url": "https://www.uol.com.br/esporte/ultimas-noticias/2026/12/30/transmissao-ao-vivo-de-manchester-united-x-sunderland-pelo-ingles-veja-onde-assistir.ghtm",
-          "source": "UOL"
+          "title": "Ciclone deve provocar chuvas intensas no Sul nesta quarta, e onda de calor se estende até janeiro; veja a previsão",
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/30/ciclone-deve-provocar-chuvas-intensas-no-sul-nesta-quarta-e-onda-de-calor-se-estende-ate-janeiro-veja-a-previsao.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Manchester United x Sunderland: onde assistir, horário e escalações de jogo",
-          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17683430/manchester-united-sunderland-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-premier-league",
-          "source": "ESPN Brasil"
+          "title": "Centro de Monitoramento da Defesa Civil do Estado atualiza as condições meteorológicas para os próximos dias no RS",
+          "url": "https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-do-estado-atualiza-as-condicoes-meteorologicas-para-os-proximos-dias-no-rs",
+          "source": "Defesa Civil do Rio Grande do Sul"
         },
         {
-          "title": "Manchester United x Sunderland: veja prováveis escalações e onde assistir ao duelo",
-          "url": "https://www.gazetaesportiva.com/times/manchester-united/manchester-united-x-sunderland-veja-provaveis-escalacoes-e-onde-assistir-ao-duelo/",
-          "source": "Gazeta Esportiva"
-        }
-      ]
-    },
-    {
-      "query": "crystal palace x bournemouth",
-      "traffic": "2000+",
-      "published": "Wed, 30 Dec 2026 10:30:00 -0800",
-      "news": [
-        {
-          "title": "Crystal Palace x AFC Bournemouth ao vivo hoje: onde assistir na TV e online?",
-          "url": "https://www.goal.com/br/not%C3%ADcias/crystal-palace-x-afc-bournemouth-ao-vivo-hoje-onde-assistir-na-tv-e-online/bltad5ce7dee2c26a7c",
-          "source": "Goal.com"
-        },
-        {
-          "title": "No último compromisso do ano, Crystal Palace e Bournemouth duelam na Premier League",
-          "url": "https://www.vavel.com/br/futebol-internacional/2026/12/30/inglaterra/1285577-no-ultimo-compromisso-do-ano-crystal-palace-e-bournemouth-duelam-na-premier-league.html",
-          "source": "VAVEL.com"
-        },
-        {
-          "title": "Palpite Crystal Palace x AFC Bournemouth: análise, odds e apostas",
-          "url": "https://betmines.com/pt/analise-jogo/crystal-palace-x-afc-bournemouth-palpite-previa-e-analise-da-partida-premier-league-30-12-2026",
-          "source": "BetMines"
+          "title": "Defesa Civil estadual emite alerta Cell Broadcast para tempestades com rajadas de vento nas proximidades de Porto Alegre",
+          "url": "https://www.estado.rs.gov.br/defesa-civil-estadual-emite-alerta-cell-broadcast-para-tempestades-com-rajadas-de-vento-nas-proximidades-de-porto-alegre",
+          "source": "Portal do Estado do Rio Grande do Sul"
         }
       ]
     }

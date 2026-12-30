@@ -182,6 +182,51 @@
           "traffic": "2000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-30T21:45:41Z",
+      "trends": [
+        {
+          "query": "newcastle united football club",
+          "traffic": "500+"
+        },
+        {
+          "query": "bournemouth",
+          "traffic": "1000+"
+        },
+        {
+          "query": "analista tributário da receita federal do brasil",
+          "traffic": "200+"
+        },
+        {
+          "query": "six kings slam",
+          "traffic": "500+"
+        },
+        {
+          "query": "ibge concurso",
+          "traffic": "200+"
+        },
+        {
+          "query": "melk",
+          "traffic": "200+"
+        },
+        {
+          "query": "kevin",
+          "traffic": "100+"
+        },
+        {
+          "query": "jogo do chelsea",
+          "traffic": "200+"
+        },
+        {
+          "query": "edital dpu",
+          "traffic": "200+"
+        },
+        {
+          "query": "defesa civil",
+          "traffic": "5000+"
+        }
+      ]
     }
   ]
 }
