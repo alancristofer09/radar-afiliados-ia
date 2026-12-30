@@ -1,0 +1,34 @@
+name: Atualizar tendências do Google
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/google-trends.yml"
+      - "scripts/fetch_google_trends.py"
+  schedule:
+    - cron: "13 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: google-trends-feed
+  cancel-in-progress: false
+jobs:
+  update-trends:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Coletar tendências públicas do Google Trends
+        run: python scripts/fetch_google_trends.py
+      - name: Salvar snapshot atualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/google-trends-br.json data/google-trends-history-br.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança nos dados."
+          else
+            git commit -m "Atualiza sinais do Google Trends BR"
+            git push
+          fi
