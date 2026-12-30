@@ -33,7 +33,8 @@ const platformInfo={
  tiktok:{name:'TikTok',url:'https://www.tiktok.com/upload',tags:'#Achadinhos #TikTokMeFezComprar #DicaDeProduto'},
  shopee:{name:'Shopee Vídeo',url:'https://shopee.com.br/',tags:'#Shopee #AchadinhosShopee #Oferta'},
  pinterest:{name:'Pinterest',url:'https://www.pinterest.com/pin-creation-tool/',tags:'#Achadinhos #IdeiasDeCompra #Dicas'},
- facebook:{name:'Facebook',url:'https://www.facebook.com/',tags:'#Achadinhos #Dicas #Oferta'}
+ facebook:{name:'Facebook',url:'https://www.facebook.com/',tags:'#Achadinhos #Dicas #Compartilhe'},
+ youtube:{name:'YouTube Shorts',url:'https://www.youtube.com/upload',tags:'#Shorts #Achadinhos #Dicas'}
 };
 document.querySelectorAll('.platform-option').forEach(btn=>btn.addEventListener('click',()=>{
  selectedPlatform=btn.dataset.platform;
@@ -57,7 +58,8 @@ function makeDraft(){
  if(selectedPlatform==='tiktok')caption='Achei esse produto e vim mostrar pra vocês 👀\n\n'+name+' — veja os detalhes no anúncio e confira se faz sentido pra você.\n\nLink do produto: '+link;
  if(selectedPlatform==='shopee')caption=name+'\n\nConfira os detalhes, fotos, preço e avaliações diretamente no anúncio.\nProduto: '+link;
  if(selectedPlatform==='pinterest')caption=name+' | Ideia de achadinho para conhecer. Veja as fotos, detalhes e disponibilidade no anúncio: '+link;
- if(selectedPlatform==='facebook')caption='Olha esse achadinho! 👀\n\n'+name+'. Confira as informações e condições diretamente na página do produto.\n\nVeja aqui: '+link;
+ if(selectedPlatform==='facebook')caption='Olha isso! 👀\n\n'+name+'. Você usaria? Envie para alguém que precisa ver.\n\nConfira os detalhes: '+link;
+ if(selectedPlatform==='youtube')caption=name+' em poucos segundos! 👀\n\nO que você achou? Comente e compartilhe com alguém que gostaria de ver.\n\nDetalhes do produto: '+link;
  const tags=p.tags;
  $('#outputPlatform').textContent=p.name+' · '+(isShopee?'foco em compra fácil':'foco em alcance e compartilhamento');
  $('#outScript').value=script;
