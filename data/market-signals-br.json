@@ -1,9 +1,9 @@
 {
   "country": "BR",
-  "captured_at": "2026-12-30T13:34:52Z",
+  "captured_at": "2026-12-30T19:28:26Z",
   "window_days": 14,
   "history": {
-    "snapshots": 2,
+    "snapshots": 3,
     "retention_days": 90,
     "note": "Histórico de coletas; tendência só deve ser calculada após observações suficientes e comparáveis."
   },
@@ -33,11 +33,11 @@
         },
         {
           "query": "organizador de armário",
-          "message": "HTTP Error 429: Too Many Requests"
+          "message": "HTTP Error 503: Service Unavailable"
         },
         {
           "query": "utensílios de cozinha",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "potes herméticos",
@@ -45,7 +45,7 @@
         },
         {
           "query": "suporte para celular",
-          "message": "HTTP Error 429: Too Many Requests"
+          "message": "HTTP Error 503: Service Unavailable"
         },
         {
           "query": "carregador portátil",
@@ -53,11 +53,11 @@
         },
         {
           "query": "modelador sem calor",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "organizador maquiagem",
-          "message": "HTTP Error 429: Too Many Requests"
+          "message": "HTTP Error 503: Service Unavailable"
         },
         {
           "query": "bebedouro portátil pet",
@@ -81,11 +81,11 @@
         },
         {
           "query": "luminária de mesa",
-          "message": "HTTP Error 429: Too Many Requests"
+          "message": "HTTP Error 503: Service Unavailable"
         },
         {
           "query": "escova elétrica limpeza",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "mop compacto",
@@ -188,7 +188,7 @@
           },
           {
             "query": "organizador de armário",
-            "message": "HTTP Error 429: Too Many Requests"
+            "message": "HTTP Error 503: Service Unavailable"
           }
         ]
       },
@@ -230,7 +230,7 @@
         "errors": [
           {
             "query": "utensílios de cozinha",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "potes herméticos",
@@ -276,7 +276,7 @@
         "errors": [
           {
             "query": "suporte para celular",
-            "message": "HTTP Error 429: Too Many Requests"
+            "message": "HTTP Error 503: Service Unavailable"
           },
           {
             "query": "carregador portátil",
@@ -322,11 +322,11 @@
         "errors": [
           {
             "query": "modelador sem calor",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "organizador maquiagem",
-            "message": "HTTP Error 429: Too Many Requests"
+            "message": "HTTP Error 503: Service Unavailable"
           }
         ]
       },
@@ -464,7 +464,7 @@
           },
           {
             "query": "luminária de mesa",
-            "message": "HTTP Error 429: Too Many Requests"
+            "message": "HTTP Error 503: Service Unavailable"
           }
         ]
       },
@@ -506,7 +506,7 @@
         "errors": [
           {
             "query": "escova elétrica limpeza",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "mop compacto",
