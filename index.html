@@ -23,7 +23,7 @@
  <div class="market-disclaimer">Sem números simulados: os sinais precisam ser confirmados nas fontes.</div>
 </section>
 <section class="studio-section" id="estudio">
- <div class="studio-heading"><div><p class="eyebrow">DO PROMPT À PUBLICAÇÃO</p><h2>Estúdio de Publicação</h2><p>Cole seu link e o prompt do vídeo. Escolha uma rede por vez e receba o texto adaptado.</p></div><span class="studio-free">LOCAL · SEM IA</span></div>
+ <div class="studio-heading"><div><p class="eyebrow">DO PROMPT À PUBLICAÇÃO</p><h2>Estúdio de Publicação</h2><p>Um vídeo curto por vez. A estratégia muda conforme a plataforma: compra fácil na Shopee, alcance e compartilhamento nas redes.</p></div><span class="studio-free">LOCAL · SEM IA</span></div>
  <div class="studio-layout">
   <div class="studio-form">
    <label for="affiliateLink">Link de afiliado Shopee</label>
@@ -39,7 +39,7 @@
   </div>
   <div class="studio-platform">
    <b>Onde você vai publicar?</b>
-   <p>Selecione apenas uma plataforma por vez.</p>
+   <p>Uma plataforma por vez. O Radar adapta a publicação ao objetivo dela.</p>
    <div class="platform-options">
     <button type="button" class="platform-option selected" data-platform="instagram" aria-pressed="true"><span>◎</span> Instagram</button>
     <button type="button" class="platform-option" data-platform="tiktok" aria-pressed="false"><span>♪</span> TikTok</button>
@@ -53,6 +53,7 @@
  <div class="studio-output" id="studioOutput" hidden>
   <div class="studio-output-head"><div><p class="eyebrow">CONTEÚDO PRONTO PARA REVISAR</p><h3 id="outputPlatform">Instagram</h3></div><span class="studio-ready">Rascunho gerado</span></div>
   <div class="studio-output-grid">
+   <div><label for="outScript">Roteiro curto · 10–20s</label><textarea id="outScript" rows="5" readonly></textarea><button class="copy-field" data-copy="outScript">Copiar roteiro</button></div>
    <div><label for="outTitle">Título / abertura</label><textarea id="outTitle" rows="2" readonly></textarea><button class="copy-field" data-copy="outTitle">Copiar título</button></div>
    <div><label for="outCaption">Legenda / descrição</label><textarea id="outCaption" rows="6" readonly></textarea><button class="copy-field" data-copy="outCaption">Copiar legenda</button></div>
    <div><label for="outHashtags">Hashtags</label><textarea id="outHashtags" rows="3" readonly></textarea><button class="copy-field" data-copy="outHashtags">Copiar hashtags</button></div>
@@ -63,8 +64,9 @@
  </div>
 </section>
 <section class="live-section" id="radar-ao-vivo">
- <div class="live-heading"><div><p class="eyebrow">RADAR DE CONSUMO · BRASIL</p><h2>O que pode despertar vontade de comprar?</h2><p>Em vez de misturar notícias com produtos, o Radar organiza gatilhos de compra e transforma cada um em ideias concretas para garimpar.</p></div><div class="feed-status"><i></i><span>Mapa de oportunidades</span></div></div>
- <div class="trigger-intro"><b>Como ler:</b> são hipóteses de consumo e oportunidades para investigar, não rankings de vendas nem tendências medidas em tempo real. Abra as fontes e confira se o interesse está crescendo.</div>
+ <div class="live-heading"><div><p class="eyebrow">RADAR DE CONSUMO · BRASIL</p><h2>O que pode despertar vontade de comprar?</h2><p>Duas estratégias diferentes: achadinhos de compra fácil para Shopee Vídeo e ideias com potencial de viralizar para as redes.</p></div><div class="feed-status"><i></i><span>Mapa de oportunidades</span></div></div>
+ <div class="strategy-split"><article><span>🛍️ SHOPEE VÍDEO</span><b>Compra por impulso</b><p>Prioriza preço acessível, utilidade clara, demonstração simples, avaliações e facilidade de decisão.</p></article><article><span>🚀 REDES SOCIAIS</span><b>Potencial viral</b><p>Prioriza surpresa, transformação, curiosidade, humor, identificação e vontade de compartilhar. Preço não limita a descoberta.</p></article></div>
+ <div class="trigger-intro"><b>Como ler:</b> potencial viral é uma avaliação editorial do formato e do apelo do produto — não garantia de viralização. Sinais observados nas fontes aparecem separados de hipóteses.</div>
  <div id="productTrends" class="trigger-grid"></div>
  <div class="trigger-footer">Os gatilhos são classificados por contexto sazonal e comportamento de compra. A validação de tendência vem das fontes externas; não usamos assuntos de notícias como se fossem produtos.</div>
 </section>
