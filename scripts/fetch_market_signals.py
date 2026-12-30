@@ -13,7 +13,7 @@ from pathlib import Path
 
 OUT = Path("data/market-signals-br.json")
 GOOGLE = "https://trends.google.com/trending/rss?geo=BR"
-YT = "https://www.youtube.com/feeds/videos.xml?search_query="
+YT = "https://openrss.org/youtube.com/results?search_query="
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
 STAMP = NOW.isoformat().replace("+00:00", "Z")
 WINDOW_DAYS = 14
@@ -48,15 +48,22 @@ def parse_google():
 def parse_youtube(query):
  url=YT+urllib.parse.quote(query)
  root=ET.fromstring(fetch(url))
- ns={"a":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015"}
  rows=[]
- for entry in root.findall("a:entry",ns):
-  title=(entry.findtext("a:title",default="",namespaces=ns) or "").strip()
-  link=entry.find("a:link",ns)
-  published=(entry.findtext("a:published",default="",namespaces=ns) or "").strip()
-  author=entry.find("a:author/a:name",ns)
-  if title and link is not None:
-   rows.append({"title":title,"url":link.attrib.get("href",""),"published":published,"channel":author.text if author is not None else ""})
+ # OpenRSS search feeds may be Atom or RSS; accept both formats.
+ entries=list(root.findall(".//{http://www.w3.org/2005/Atom}entry"))+list(root.findall(".//item"))
+ for entry in entries:
+  def child_text(names):
+   for name in names:
+    el=entry.find(name)
+    if el is not None and el.text: return el.text.strip()
+   return ""
+  title=child_text(["{http://www.w3.org/2005/Atom}title","title"])
+  published=child_text(["{http://www.w3.org/2005/Atom}published","{http://purl.org/dc/terms/}created","pubDate"])
+  link_el=entry.find("{http://www.w3.org/2005/Atom}link")
+  link=link_el.attrib.get("href","") if link_el is not None else child_text(["link"])
+  author=entry.find("{http://www.w3.org/2005/Atom}author/{http://www.w3.org/2005/Atom}name")
+  channel=author.text.strip() if author is not None and author.text else ""
+  if title and link: rows.append({"title":title,"url":link,"published":published,"channel":channel})
  return rows
 
 def parse_date(value):
@@ -72,10 +79,13 @@ def main():
  for c in CLUSTERS:
   videos=[]; failed=0
   # 2 focused searches per cluster to reduce requests and avoid aggressive polling.
+  query_errors=[]
   for q in c["terms"][:2]:
    try:
-    videos.extend(parse_youtube(q)); time.sleep(0.35)
-   except Exception: failed+=1
+    found=parse_youtube(q); videos.extend(found); time.sleep(0.6)
+   except Exception as e:
+    failed+=1
+    query_errors.append({"query":q,"message":str(e)[:180]})
   unique={}
   for v in videos:
    unique[v["url"]]=v
@@ -116,22 +126,23 @@ def main():
    "viral_angle":c.get("viral_angle","Avaliar curiosidade, transformação, identificação e compartilhamento."),
    "viral_formats":c.get("viral_formats",[]),
    "google":{"matches":matched[:5],"count":len(matched),"status":"ok" if google else "unavailable"},
-   "youtube":{"videos":recent[:8],"count_14d":len(recent),"status":"partial" if failed and recent else ("unavailable" if failed and not recent else "ok")},
+   "youtube":{"videos":recent[:8],"count_14d":len(recent),"status":"partial" if failed and recent else ("unavailable" if failed and not recent else "ok"),"queries_attempted":c["terms"][:2],"errors":query_errors},
    "signal_score":score,
    "signal_label":"Sinais públicos observados" if (matched or recent) else "Sem sinal suficiente nesta coleta",
    "confidence":"média" if matched and len(recent)>=3 else ("baixa" if matched or recent else "insuficiente")
   })
  payload={
   "country":"BR","captured_at":STAMP,"window_days":WINDOW_DAYS,
-  "method":"Google Trending Now RSS + YouTube public search RSS; no private scraping, no login, no paid API.",
+  "method":"Google Trending Now RSS (only current trending topics) + OpenRSS YouTube search feeds (recent public uploads); no private scraping, no login, no paid API. This does not measure sales or absolute search volume.",
   "sources":{
-   "google":{"status":"ok" if google else "unavailable","items":len(google),"url":GOOGLE},
-   "youtube":{"status":"ok" if any(x["youtube"]["count_14d"] for x in results) else "unavailable","note":"Recent public video entries; RSS does not expose reliable view counts."},
+   "google":{"status":"ok" if google else "unavailable","items":len(google),"url":GOOGLE,"scope":"Trending Now: up to 10 current topics, not historical interest by product."},
+   "youtube":{"status":"ok" if any(x["youtube"]["status"]=="ok" and x["youtube"]["count_14d"] for x in results) else ("partial" if any(x["youtube"]["status"]=="ok" for x in results) else "unavailable"),"note":"OpenRSS search feeds; recent public uploads only. No reliable view counts or sales data.","errors":[e for x in results for e in x["youtube"].get("errors",[])]},
    "tiktok":{"status":"manual","url":"https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en"},
    "facebook":{"status":"manual","url":"https://www.facebook.com/ads/library/"}
   },
   "errors":errors,"clusters":results
  }
  OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print("Saved market signals:",len(results),"clusters; Google:",len(google),"YouTube entries:",sum(x["youtube"]["count_14d"] for x in results))
+ print("Saved market signals:",len(results),"clusters; Google Trending Now topics:",len(google),"YouTube entries:",sum(x["youtube"]["count_14d"] for x in results))
+ print("YouTube status:",payload["sources"]["youtube"]["status"],"errors:",len(payload["sources"]["youtube"]["errors"]))
 if __name__=="__main__": main()
