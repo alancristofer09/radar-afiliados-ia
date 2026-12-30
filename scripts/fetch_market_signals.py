@@ -89,7 +89,18 @@ def main():
   terms=[norm(x) for x in c["terms"]]
   for g in google:
    q=norm(g["query"])
-   if any(term in q or q in term for term in terms if len(term)>6):
+   # Ignore short/noisy queries (e.g. "dou") and require a meaningful
+   # product-term overlap; RSS items are not automatically product trends.
+   q_tokens={w for w in q.split() if len(w)>=4}
+   if len(q)<5 or not q_tokens:
+    continue
+   hit=False
+   for term in terms:
+    term_tokens={w for w in term.split() if len(w)>=4}
+    if term and (term in q or (q in term and len(q)>=7) or (q_tokens & term_tokens)):
+     hit=True
+     break
+   if hit:
     matched.append(g)
   # This is a transparent heuristic for observed public signals, NOT demand or sales.
   yt_points=min(40,len(recent)*5)
