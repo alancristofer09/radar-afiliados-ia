@@ -33,7 +33,8 @@ const platformInfo={
  tiktok:{name:'TikTok',url:'https://www.tiktok.com/upload',tags:'#Achadinhos #TikTokMeFezComprar #DicaDeProduto'},
  shopee:{name:'Shopee Vídeo',url:'https://shopee.com.br/',tags:'#Shopee #AchadinhosShopee #Oferta'},
  pinterest:{name:'Pinterest',url:'https://www.pinterest.com/pin-creation-tool/',tags:'#Achadinhos #IdeiasDeCompra #Dicas'},
- facebook:{name:'Facebook',url:'https://www.facebook.com/',tags:'#Achadinhos #Dicas #Oferta'}
+ facebook:{name:'Facebook',url:'https://www.facebook.com/',tags:'#Achadinhos #Dicas #Compartilhe'},
+ youtube:{name:'YouTube Shorts',url:'https://www.youtube.com/upload',tags:'#Shorts #Achadinhos #Dicas'}
 };
 document.querySelectorAll('.platform-option').forEach(btn=>btn.addEventListener('click',()=>{
  selectedPlatform=btn.dataset.platform;
@@ -49,15 +50,19 @@ function makeDraft(){
  const link=safeLink($('#affiliateLink').value),prompt=clean($('#videoPrompt').value),name=clean($('#productName').value)||inferName(prompt)||'esse achadinho';
  if(!link){alert('Cole um link válido do produto antes de preparar a publicação.');return}
  if(!prompt){alert('Cole o prompt do vídeo para o Radar aproveitar as informações disponíveis.');return}
- const p=platformInfo[selectedPlatform],title='Olha esse achadinho: '+name+' 👀';
+ const p=platformInfo[selectedPlatform],isShopee=selectedPlatform==='shopee';
+ const title=isShopee?'Olha esse achadinho que cabe no dia a dia 👀':'Você já tinha visto isso? 👀';
+ const script=isShopee?'0–3s: Mostre o produto em uso, sem enrolação.\n3–10s: Demonstre o benefício mais visível com um exemplo real.\n10–15s: Mostre o detalhe que ajuda a decidir e convide a conferir preço, avaliações e frete no anúncio.':'0–2s: Abra com a imagem mais surpreendente ou com o resultado final.\n2–7s: Mostre o produto resolvendo a situação em uma demonstração visual.\n7–12s: Revele o detalhe inesperado ou a transformação.\n12–15s: Termine com uma pergunta curta que incentive comentários e compartilhamentos.';
  let caption='';
  if(selectedPlatform==='instagram')caption='Sabe aquele produto que chama atenção pela praticidade? 👀\n\nConheça '+name+'. Confira as informações, fotos e condições direto no anúncio.\n\n🔗 Acesse pelo link: '+link;
  if(selectedPlatform==='tiktok')caption='Achei esse produto e vim mostrar pra vocês 👀\n\n'+name+' — veja os detalhes no anúncio e confira se faz sentido pra você.\n\nLink do produto: '+link;
  if(selectedPlatform==='shopee')caption=name+'\n\nConfira os detalhes, fotos, preço e avaliações diretamente no anúncio.\nProduto: '+link;
  if(selectedPlatform==='pinterest')caption=name+' | Ideia de achadinho para conhecer. Veja as fotos, detalhes e disponibilidade no anúncio: '+link;
- if(selectedPlatform==='facebook')caption='Olha esse achadinho! 👀\n\n'+name+'. Confira as informações e condições diretamente na página do produto.\n\nVeja aqui: '+link;
+ if(selectedPlatform==='facebook')caption='Olha isso! 👀\n\n'+name+'. Você usaria? Envie para alguém que precisa ver.\n\nConfira os detalhes: '+link;
+ if(selectedPlatform==='youtube')caption=name+' em poucos segundos! 👀\n\nO que você achou? Comente e compartilhe com alguém que gostaria de ver.\n\nDetalhes do produto: '+link;
  const tags=p.tags;
- $('#outputPlatform').textContent=p.name;
+ $('#outputPlatform').textContent=p.name+' · '+(isShopee?'foco em compra fácil':'foco em alcance e compartilhamento');
+ $('#outScript').value=script;
  $('#outTitle').value=title;
  $('#outCaption').value=caption;
  $('#outHashtags').value=tags;
@@ -71,7 +76,7 @@ document.querySelectorAll('.copy-field').forEach(btn=>btn.addEventListener('clic
  const el=$('#'+btn.dataset.copy);try{await navigator.clipboard.writeText(el.value);const old=btn.textContent;btn.textContent='Copiado!';setTimeout(()=>btn.textContent=old,1400)}catch{el.select();document.execCommand('copy')}
 }));
 $('#copyAll').addEventListener('click',async()=>{
- const text='TÍTULO\n'+$('#outTitle').value+'\n\nLEGENDA\n'+$('#outCaption').value+'\n\nHASHTAGS\n'+$('#outHashtags').value+'\n\nPROMPT DE VÍDEO\n'+$('#outVideo').value;
+ const text='ROTEIRO CURTO\n'+$('#outScript').value+'\n\nTÍTULO\n'+$('#outTitle').value+'\n\nLEGENDA\n'+$('#outCaption').value+'\n\nHASHTAGS\n'+$('#outHashtags').value+'\n\nPROMPT DE VÍDEO\n'+$('#outVideo').value;
  try{await navigator.clipboard.writeText(text);$('#copyAll').textContent='Tudo copiado!';setTimeout(()=>$('#copyAll').textContent='Copiar conteúdo completo',1500)}catch{alert('Não foi possível copiar automaticamente neste navegador.')}
 });
 $('#productPhoto').addEventListener('change',e=>{
