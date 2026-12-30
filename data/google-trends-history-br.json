@@ -47,6 +47,51 @@
           "traffic": "2000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-30T12:59:21Z",
+      "trends": [
+        {
+          "query": "novas regras pix",
+          "traffic": "1000+"
+        },
+        {
+          "query": "hacker",
+          "traffic": "100+"
+        },
+        {
+          "query": "gabriel pec",
+          "traffic": "100+"
+        },
+        {
+          "query": "pis pasep",
+          "traffic": "500+"
+        },
+        {
+          "query": "concurso ufmg",
+          "traffic": "200+"
+        },
+        {
+          "query": "previsão do tempo feira de santana",
+          "traffic": "100+"
+        },
+        {
+          "query": "água mineral anvisa",
+          "traffic": "5000+"
+        },
+        {
+          "query": "dia 31 de dezembro é feriado",
+          "traffic": "200+"
+        },
+        {
+          "query": "situação de inundação próxima ao rio vacacaí",
+          "traffic": "100+"
+        },
+        {
+          "query": "helena rizzo",
+          "traffic": "1000+"
+        }
+      ]
     }
   ]
 }

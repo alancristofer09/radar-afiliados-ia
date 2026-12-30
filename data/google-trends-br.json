@@ -1,221 +1,200 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-30T11:07:18Z",
+  "captured_at": "2026-12-30T12:59:21Z",
   "count": 10,
   "trends": [
     {
-      "query": "sistema cantareira",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 02:50:00 -0800",
+      "query": "novas regras pix",
+      "traffic": "1000+",
+      "published": "Wed, 30 Dec 2026 04:40:00 -0800",
       "news": [
         {
-          "title": "Cantareira e outros mananciais recebem dobro de água prevista para dezembro",
-          "url": "https://www.metropoles.com/sao-paulo/cantareira-e-outros-mananciais-recebem-dobro-de-agua-prevista-para-dezembro",
-          "source": "Metrópoles"
+          "title": "Pix terá novas regras; veja o que muda para empréstimos e pagamentos",
+          "url": "https://www.gazetadopovo.com.br/economia/pix-tera-novas-regras-veja-o-que-muda-para-emprestimos-e-pagamentos/",
+          "source": "Gazeta do Povo"
         },
         {
-          "title": "Cantareira sobe a 76,4% após Natal com falta de água",
-          "url": "https://girosa.com.br/cantareira-sobe-764-apos-natal-falta-de-agua/",
-          "source": "Giro S/A"
-        },
-        {
-          "title": "Cantareira tem melhor primavera no século e começa verão em alta com chuva",
-          "url": "https://capitalpolitica.com.br/cantareira-tem-melhor-primavera-no-seculo-e-comeca-verao-em-alta-com-chuva/",
-          "source": "Capital Política"
-        }
-      ]
-    },
-    {
-      "query": "aberto da austrália",
-      "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 02:40:00 -0800",
-      "news": [
-        {
-          "title": "Neto de brasileira, italiano ex-top 6 da ATP aproveita férias no Rio: \"Camarão que dorme, a onda leva\"",
-          "url": "https://ge.globo.com/tenis/noticia/2026/12/28/neto-de-brasileira-italiano-ex-top-6-da-atp-aproveita-ferias-no-rio-camarao-que-dorme-a-onda-leva.ghtml",
-          "source": "ge"
-        },
-        {
-          "title": "Fora do Australian Open, Berrettini curte as férias no Rio de Janeiro",
-          "url": "https://tenisbrasil.uol.com.br/fora-do-australian-open-berrettini-curte-as-ferias-no-rio-de-janeiro.html",
-          "source": "TenisBrasil"
-        },
-        {
-          "title": "Berrettini aproveita o Rio de Janeiro em pleno recorde de calor",
-          "url": "https://www.tenisnews.com.br/berrettini-aproveita-rio-de-janeiro-recorde-calor/",
-          "source": "Tenis News"
-        }
-      ]
-    },
-    {
-      "query": "superior tribunal de justiça",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 02:30:00 -0800",
-      "news": [
-        {
-          "title": "STJ: 78 desembargadores estaduais disputam três vagas para ministros do tribunal",
-          "url": "https://noticias.uol.com.br/ultimas-noticias/agencia-estado/2026/12/28/stj-78-desembargadores-estaduais-disputam-tres-vagas-para-ministros-do-tribunal.htm",
-          "source": "UOL Notícias"
-        },
-        {
-          "title": "Saiba quem é o desembargador do Acre que disputa vaga no STJ com outros 77 magistrados",
-          "url": "https://g1.globo.com/ac/acre/noticia/2026/12/30/saiba-quem-e-o-desembargador-do-acre-que-disputa-vaga-no-stj-com-outros-77-magistrados.ghtml",
+          "title": "Banco Central vai exigir autorização prévia para oferecer empréstimo no PIX",
+          "url": "https://g1.globo.com/economia/noticia/2026/12/29/banco-central-vai-exigir-autorizacao-previa-para-oferecer-emprestimo-no-pix.ghtml",
           "source": "G1"
         },
         {
-          "title": "78 desembargadores disputam três vagas para ministro do STJ; veja nomes",
-          "url": "https://www.migalhas.com.br/quentes/471221/78-desembargadores-disputam-3-vagas-para-ministro-do-stj-veja-nomes",
-          "source": "Migalhas"
+          "title": "Pix terá novas regras em 2027 para empréstimos, boletos e contas-salário",
+          "url": "https://istoedinheiro.com.br/novas-regras-pix-2027-emprestimos-boletos-conta-salario",
+          "source": "ISTOÉ DINHEIRO"
         }
       ]
     },
     {
-      "query": "dou",
-      "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 02:30:00 -0800",
-      "news": [
-        {
-          "title": "Portaria MEC 888/2026 (DOU): Altera a Portaria MEC nº 381, de 20 de maio de 2025, para disciplinar…",
-          "url": "https://atlaspublico.com.br/regulacao/dou/portaria-mec-n-888-de-29-de-dezembro-de-2026-1079093",
-          "source": "atlaspublico.com.br"
-        },
-        {
-          "title": "Deliberação 1.328/2026 — DOU",
-          "url": "https://atlaspublico.com.br/regulacao/dou/deliberacao-n-1-328-de-29-de-outubro-de-2026-1078987",
-          "source": "atlaspublico.com.br"
-        },
-        {
-          "title": "Instrução normativa BCB 803/2026 — DOU",
-          "url": "https://atlaspublico.com.br/regulacao/dou/instrucao-normativa-bcb-n-803-de-29-de-dezembro-de-2026-1079021",
-          "source": "atlaspublico.com.br"
-        }
-      ]
-    },
-    {
-      "query": "polymarket",
+      "query": "hacker",
       "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 02:00:00 -0800",
+      "published": "Wed, 30 Dec 2026 04:40:00 -0800",
       "news": [
         {
-          "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
-          "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
-          "source": "The Guardian"
+          "title": "Google afirma que hacker acessou códigos de dois modelos de IA",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/30/google-hacker-modelos-ia-gemini.ghtml",
+          "source": "G1"
         },
         {
-          "title": "A trader just placed a $14K bet against the Cuban regime falling by December 31, 2027",
-          "url": "https://www.quiverquant.com/news/A+trader+just+placed+a+%2414K+bet+against+the+Cuban+regime+falling+by+December+31%2C+2027",
-          "source": "Quiver Quantitative"
+          "title": "Vítima da própria criação: Google é alvo de roubo de dados da plataforma de IA Gemini",
+          "url": "https://neofeed.com.br/negocios/vitima-da-propria-criacao-google-e-alvo-de-roubo-de-dados-da-plataforma-de-ia-gemini/",
+          "source": "NeoFeed"
         },
         {
-          "title": "Betting on Bombs? Suspicious Wagers Before Cuba Strikes",
-          "url": "https://www.yahoo.com/news/videos/betting-bombs-suspicious-wagers-cuba-200734838.html",
-          "source": "Yahoo"
+          "title": "Códigos do Gemini 4 são vazados em ciberataque contra o Google",
+          "url": "https://www.estadao.com.br/tecmundo/ciberseguranca/codigos-do-gemini-4-sao-vazados-em-ciberataque-contra-o-google/",
+          "source": "Estadão"
         }
       ]
     },
     {
-      "query": "rafaela silva",
-      "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 01:50:00 -0800",
+      "query": "gabriel pec",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 04:20:00 -0800",
       "news": [
         {
-          "title": "Campeã olímpica de judô, Rafaela Silva anuncia chegada do primeiro filho; veja fotos",
-          "url": "https://ge.globo.com/olimpiadas/noticia/2026/12/29/campea-olimpica-de-judo-rafaela-silva-anuncia-chegada-do-primeiro-filho-veja-fotos.ghtml",
+          "title": "Cruzeiro aposta em \"reforços caseiros\" de R$ 100 milhões e deixa ataque em último plano na janela",
+          "url": "https://ge.globo.com/futebol/times/cruzeiro/noticia/2026/12/30/cruzeiro-aposta-em-reforcos-caseiros-de-r-100-milhoes-e-deixa-ataque-em-ultimo-plano-na-janela.ghtml",
           "source": "ge"
         },
         {
-          "title": "Rafaela Silva anuncia nascimento do primeiro filho com Eleudis Valentim",
-          "url": "https://agoralitoral.com.br/2026/12/29/campea-olimpica-de-judo-rafaela-silva-anuncia-chegada-do-primeiro-filho-veja-fotos/",
-          "source": "Agora Litoral"
+          "title": "Cruzeiro acelera reformulação e tenta negociar quatro jogadores",
+          "url": "https://esporte.ig.com.br/colunas/rtiesportes/2026-12-29/cruzeiro-acelera-reformulacao-e-tenta-negociar-quatro-jogadores.html",
+          "source": "iG Esportes"
+        },
+        {
+          "title": "Kaio Jorge, do Cruzeiro, supera Yuri Alberto para substituir Lukaku, diz jornalista",
+          "url": "https://noataque.com.br/futebol/time/cruzeiro/noticia/2026/12/29/kaio-jorge-do-cruzeiro-supera-yuri-alberto-para-substituir-lukaku-diz-jornalista/",
+          "source": "No Ataque"
         }
       ]
     },
     {
-      "query": "ipva 2027 rs",
-      "traffic": "100+",
-      "published": "Wed, 30 Dec 2026 01:50:00 -0800",
+      "query": "pis pasep",
+      "traffic": "500+",
+      "published": "Wed, 30 Dec 2026 04:00:00 -0800",
       "news": [
         {
-          "title": "Peugeot 206 tem IPVA de R$ 384,80 em SP; veja os menores valores de 2027",
-          "url": "https://www1.folha.uol.com.br/mercado/2026/12/peugeot-206-tem-ipva-de-r-38480-em-sp-veja-os-menores-valores-de-2027.shtml",
+          "title": "Prazo do PIS/Pasep termina nesta quarta com 239 mil saques pendentes; veja como consultar e receber",
+          "url": "https://www1.folha.uol.com.br/mercado/2026/12/prazo-do-pispasep-termina-nesta-quarta-com-239-mil-saques-pendentes-veja-como-consultar-e-receber.shtml",
           "source": "Folha de S.Paulo"
         },
         {
-          "title": "IPVA 2027 poderá ser pago com desconto ou parcelado em até oito vezes",
-          "url": "https://www.secom.mt.gov.br/web/sefaz/w/ipva-2027-poder%C3%A1-ser-pago-com-desconto-ou-parcelado-em-at%C3%A9-oito-vezes",
-          "source": "www.secom.mt.gov.br"
-        },
-        {
-          "title": "IPVA 2027 poderá ser pago via Pix; consulta de valores já está disponível",
-          "url": "https://g1.globo.com/sp/sorocaba-jundiai/videos-tem-noticias-1-edicao/video/ipva-2027-podera-ser-pago-via-pix-consulta-de-valores-ja-esta-disponivel-15369902.ghtml",
+          "title": "Prazo para sacar abono salarial termina nesta quarta para quase 240 mil trabalhadores",
+          "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/videos-bom-dia-cidade/video/prazo-para-sacar-abono-salarial-termina-nesta-quarta-para-quase-240-mil-trabalhadores-15371671.ghtml",
           "source": "G1"
+        },
+        {
+          "title": "Abono salarial: prazo para saque termina nesta quarta-feira",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/abono-salarial-prazo-para-saque-termina-nesta-quarta-feira",
+          "source": "Agência Brasil"
         }
       ]
     },
     {
-      "query": "brisbane roar x perth glory",
+      "query": "concurso ufmg",
       "traffic": "200+",
-      "published": "Wed, 30 Dec 2026 01:40:00 -0800",
+      "published": "Wed, 30 Dec 2026 03:50:00 -0800",
       "news": [
         {
-          "title": "ALW Match Report: Late Lincoln winner sends relentless Glory back into top spot",
-          "url": "https://perthglory.com.au/news/alw-match-report-late-lincoln-winner-sends-relentless-glory-back-into-top-spot/",
-          "source": "Perth Glory"
+          "title": "Edital UFMG publicado! 108 vagas e ganhos de até R$ 6,4 mil",
+          "url": "https://blog.grancursosonline.com.br/concurso-ufmg-edital-publicado-2026/",
+          "source": "Blog Gran Cursos Online"
         },
         {
-          "title": "Ella Lincoln | Post-Match Interview | Brisbane Roar v Perth Glory | A-League Men | 31 Dec 2026",
-          "url": "https://aleagues.com.au/videos/id/ella-lincoln-post-match-interview-brisbane-roar-v-perth-glory/6410308156112/",
-          "source": "A-Leagues"
+          "title": "Concurso UFMG 2027 abre 108 vagas para Técnicos Administrativos",
+          "url": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ufmg-2027-abre-108-vagas-para-tecnicos-administrativos-95705",
+          "source": "Ache Concursos"
         },
         {
-          "title": "Late strike takes Perth Glory to top of ALW ladder",
-          "url": "https://www.canberratimes.com.au/story/9415487/late-strike-takes-perth-glory-to-top-of-alw-ladder/",
-          "source": "The Canberra Times"
+          "title": "Concurso UFMG: edital com 108 vagas",
+          "url": "https://www.monsterconcursos.com.br/blog/concurso-ufmg-mg-2027",
+          "source": "Monster Concursos"
         }
       ]
     },
     {
-      "query": "internacional",
+      "query": "previsão do tempo feira de santana",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 03:50:00 -0800",
+      "news": [
+        {
+          "title": "Previsão do tempo hoje para Santo Estevão (BA): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
+          "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/29/previsao-do-tempo-hoje-para-santo-estevao-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Defesa Civil prevê altas temperaturas para Feira até o final de janeiro de 2027",
+          "url": "https://www.deolhonacidade.net/defesa-civil-preve-altas-temperaturas-para-feira-ate-o-final-de-janeiro-de-2027",
+          "source": "deolhonacidade.net"
+        },
+        {
+          "title": "Defesa Civil de Feira de Santana prevê altas temperaturas até o final de janeiro de 2027",
+          "url": "https://www.acordacidade.com.br/feira-de-santana/defesa-civil-de-feira-de-santana-preve-altas-temperaturas-ate-o-final-de-janeiro-de-2027/",
+          "source": "Acorda Cidade"
+        }
+      ]
+    },
+    {
+      "query": "água mineral anvisa",
+      "traffic": "5000+",
+      "published": "Wed, 30 Dec 2026 03:30:00 -0800",
+      "news": [
+        {
+          "title": "Anvisa determina recolhimento de lote de água Indaiá",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-determina-recolhimento-de-lote-de-agua-indaia",
+          "source": "Governo Federal"
+        },
+        {
+          "title": "Água Indaiá: saiba o que fazer se comprou garrafas de 500 ml do lote barrado pela Anvisa",
+          "url": "https://veja.abril.com.br/saude/agua-indaia-saiba-o-que-fazer-se-comprou-garrafas-de-500-ml-do-lote-barrado-pela-anvisa/",
+          "source": "VEJA"
+        },
+        {
+          "title": "Anvisa determina recolhimento de lote de água mineral da marca Indaiá",
+          "url": "https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/29/anvisa-determina-recolhimento-de-lote-de-agua-mineral-da-marca-indaia.htm",
+          "source": "UOL Economia"
+        }
+      ]
+    },
+    {
+      "query": "dia 31 de dezembro é feriado",
+      "traffic": "200+",
+      "published": "Wed, 30 Dec 2026 03:20:00 -0800",
+      "news": [
+        {
+          "title": "Dia 31 de dezembro é feriado? Entenda o que diz a lei",
+          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/dia-31-de-dezembro-e-feriado-entenda-o-que-diz-a-lei.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Ano-Novo: empresas podem exigir expediente sem pagar a mais?",
+          "url": "https://www.itatiaia.com.br/emprego-e-concursos/ano-novo-empresas-podem-exigir-expediente-sem-pagar-a-mais/",
+          "source": "Rádio Itatiaia"
+        },
+        {
+          "title": "Dia 31 de dezembro é feriado ou ponto facultativo? Entenda seus direitos",
+          "url": "https://www.horabrasil.com.br/2026/12/29/dia-31-de-dezembro-e-feriado-ou-ponto-facultativo-entenda-seus-direitos/",
+          "source": "Hora Brasil"
+        }
+      ]
+    },
+    {
+      "query": "situação de inundação próxima ao rio vacacaí",
+      "traffic": "100+",
+      "published": "Wed, 30 Dec 2026 03:10:00 -0800",
+      "news": []
+    },
+    {
+      "query": "helena rizzo",
       "traffic": "1000+",
-      "published": "Wed, 30 Dec 2026 01:20:00 -0800",
+      "published": "Wed, 30 Dec 2026 03:00:00 -0800",
       "news": [
         {
-          "title": "Inter notifica jogadores que ainda não se apresentaram: \"Serão descontados\"",
-          "url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/12/29/inter-notifica-jogadores-que-ainda-nao-se-apresentaram-serao-descontados.ghtml",
-          "source": "ge"
-        },
-        {
-          "title": "Aporte de Sonda, situação da Alan Patrick e transfer bans: o que o novo vice de futebol do Inter falou em coletiva",
-          "url": "https://gauchazh.clicrbs.com.br/esportes/inter/noticia/2026/12/aporte-de-sonda-situacao-da-alan-patrick-e-transfer-bans-o-que-o-novo-vice-de-futebol-do-inter-falou-em-coletiva-cmy7tui8800dn015rligskokd.html",
-          "source": "GZH"
-        },
-        {
-          "title": "Internacional desconta salários de quarteto que não se apresentou para pré-temporada",
-          "url": "https://www.cnnbrasil.com.br/esportes/futebol/internacional-futebol/internacional-desconta-salarios-de-quarteto-que-nao-se-apresentou-para-pre-temporada/",
-          "source": "CNN Brasil"
-        }
-      ]
-    },
-    {
-      "query": "dallas mavericks x miami heat",
-      "traffic": "2000+",
-      "published": "Wed, 30 Dec 2026 01:00:00 -0800",
-      "news": [
-        {
-          "title": "Mavericks’ Risacher Says Heat ‘Did Throw The First Punch’",
-          "url": "https://dallassportsjournal.com/zaccharie-risacher-mavericks-heat-first-punch-halftime/",
-          "source": "Dallas Hoops Journal"
-        },
-        {
-          "title": "Cooper Flagg's one-armed play secures 2nd triple-double as Mavs await word on biceps injury",
-          "url": "https://abcnews.com/Sports/wireStory/cooper-flaggs-armed-play-secures-2nd-triple-double-139254884",
-          "source": "ABC News - Breaking News, Latest News and Videos"
-        },
-        {
-          "title": "NBA roundup: Cooper Flagg completes historic month with triple-double",
-          "url": "https://www.reuters.com/sports/nba-roundup-cooper-flagg-completes-historic-month-with-triple-double--flm-2026-12-30/",
-          "source": "Reuters"
+          "title": "Will é criticado por Helena Rizzo no MasterChef e rebate: \"Não concordo\"",
+          "url": "https://www.band.com.br/entretenimento/realities/masterchef/will-e-criticado-por-helena-rizzo-no-masterchef-e-rebate-nao-concordo-2",
+          "source": "Band"
         }
       ]
     }
