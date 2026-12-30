@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
-const clean=s=>String(s||'').trim().replace(/\\s+/g,' ');
+const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
 const enc=s=>encodeURIComponent(clean(s));
 function investigate(raw){
  const q=clean(raw);if(!q)return;
@@ -40,8 +40,8 @@ document.querySelectorAll('.platform-option').forEach(btn=>btn.addEventListener(
  document.querySelectorAll('.platform-option').forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});
 }));
 function inferName(prompt){
- const rules=[/(?:produto|item)\\s*[:—-]\\s*([^\\n.!?]{3,75})/i,/(?:mostrando|demonstrando|apresentando)\\s+(?:o|a|um|uma)\\s+([^\\n,.!?]{3,65})/i];
- for(const re of rules){const m=prompt.match(re);if(m)return clean(m[1]).replace(/\\s+(?:sendo utilizado|em uso).*$/i,'')}
+ const rules=[/(?:produto|item)\s*[:—-]\s*([^\n.!?]{3,75})/i,/(?:mostrando|demonstrando|apresentando)\s+(?:o|a|um|uma)\s+([^\n,.!?]{3,65})/i];
+ for(const re of rules){const m=prompt.match(re);if(m)return clean(m[1]).replace(/\s+(?:sendo utilizado|em uso).*$/i,'')}
  return '';
 }
 function safeLink(raw){try{const u=new URL(raw);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
@@ -51,11 +51,11 @@ function makeDraft(){
  if(!prompt){alert('Cole o prompt do vídeo para o Radar aproveitar as informações disponíveis.');return}
  const p=platformInfo[selectedPlatform],title='Olha esse achadinho: '+name+' 👀';
  let caption='';
- if(selectedPlatform==='instagram')caption='Sabe aquele produto que chama atenção pela praticidade? 👀\\n\\nConheça '+name+'. Confira as informações, fotos e condições direto no anúncio.\\n\\n🔗 Acesse pelo link: '+link;
- if(selectedPlatform==='tiktok')caption='Achei esse produto e vim mostrar pra vocês 👀\\n\\n'+name+' — veja os detalhes no anúncio e confira se faz sentido pra você.\\n\\nLink do produto: '+link;
- if(selectedPlatform==='shopee')caption=name+'\\n\\nConfira os detalhes, fotos, preço e avaliações diretamente no anúncio.\\nProduto: '+link;
+ if(selectedPlatform==='instagram')caption='Sabe aquele produto que chama atenção pela praticidade? 👀\n\nConheça '+name+'. Confira as informações, fotos e condições direto no anúncio.\n\n🔗 Acesse pelo link: '+link;
+ if(selectedPlatform==='tiktok')caption='Achei esse produto e vim mostrar pra vocês 👀\n\n'+name+' — veja os detalhes no anúncio e confira se faz sentido pra você.\n\nLink do produto: '+link;
+ if(selectedPlatform==='shopee')caption=name+'\n\nConfira os detalhes, fotos, preço e avaliações diretamente no anúncio.\nProduto: '+link;
  if(selectedPlatform==='pinterest')caption=name+' | Ideia de achadinho para conhecer. Veja as fotos, detalhes e disponibilidade no anúncio: '+link;
- if(selectedPlatform==='facebook')caption='Olha esse achadinho! 👀\\n\\n'+name+'. Confira as informações e condições diretamente na página do produto.\\n\\nVeja aqui: '+link;
+ if(selectedPlatform==='facebook')caption='Olha esse achadinho! 👀\n\n'+name+'. Confira as informações e condições diretamente na página do produto.\n\nVeja aqui: '+link;
  const tags=p.tags;
  $('#outputPlatform').textContent=p.name;
  $('#outTitle').value=title;
@@ -71,7 +71,7 @@ document.querySelectorAll('.copy-field').forEach(btn=>btn.addEventListener('clic
  const el=$('#'+btn.dataset.copy);try{await navigator.clipboard.writeText(el.value);const old=btn.textContent;btn.textContent='Copiado!';setTimeout(()=>btn.textContent=old,1400)}catch{el.select();document.execCommand('copy')}
 }));
 $('#copyAll').addEventListener('click',async()=>{
- const text='TÍTULO\\n'+$('#outTitle').value+'\\n\\nLEGENDA\\n'+$('#outCaption').value+'\\n\\nHASHTAGS\\n'+$('#outHashtags').value+'\\n\\nPROMPT DE VÍDEO\\n'+$('#outVideo').value;
+ const text='TÍTULO\n'+$('#outTitle').value+'\n\nLEGENDA\n'+$('#outCaption').value+'\n\nHASHTAGS\n'+$('#outHashtags').value+'\n\nPROMPT DE VÍDEO\n'+$('#outVideo').value;
  try{await navigator.clipboard.writeText(text);$('#copyAll').textContent='Tudo copiado!';setTimeout(()=>$('#copyAll').textContent='Copiar conteúdo completo',1500)}catch{alert('Não foi possível copiar automaticamente neste navegador.')}
 });
 $('#productPhoto').addEventListener('change',e=>{
