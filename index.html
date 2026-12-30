@@ -9,18 +9,70 @@
 <body>
 <header class="top">
  <a class="brand" href="#" aria-label="Radar de Achadinhos"><span class="brand-icon">✦</span><span>chega aqui <b>achadinhos</b><small>RADAR DE OPORTUNIDADES</small></span></a>
- <a class="source-live" href="https://trends.google.com/trending?geo=BR" target="_blank" rel="noopener"><i></i> Fontes públicas</a>
+ <nav class="main-nav" aria-label="Navegação principal"><a href="#top-produtos">Produtos</a><a href="#demanda">Sinais</a><a href="#oportunidades">Garimpo</a><a href="#estudio">Estúdio</a><a href="#fontes">Fontes</a></nav><a class="source-live" href="https://trends.google.com/trending?geo=BR" target="_blank" rel="noopener"><i></i> Fontes públicas</a>
 </header>
 <main>
 <section class="hero">
- <div><p class="eyebrow">INTELIGÊNCIA DE MERCADO PARA AFILIADOS</p><h1>Encontre o próximo<br><em>produto que vai bombar.</em></h1><p>Descubra sinais, investigue tendências e aumente seu arsenal de achadinhos.</p>
- <div class="hero-actions"><a class="btn primary" href="#oportunidades">Explorar oportunidades ↓</a><a class="btn light" href="#estudio">Criar publicação ↗</a><a class="btn light" href="#fontes">Ver fontes do mercado</a></div></div>
+ <div><p class="eyebrow">INTELIGÊNCIA DE MERCADO PARA AFILIADOS</p><h1>Descubra o próximo<br><em>achadinho para apostar.</em></h1><p>Encontre ideias promissoras, confira os sinais e escolha o que vale testar.</p>
+ <div class="hero-actions"><a class="btn primary" href="#top-produtos">Ver Top 10 produtos ↓</a><a class="btn light" href="#demanda">Conferir sinais do mercado ↗</a></div></div>
  <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">✦<small>RADAR</small></div><span class="orbit-tag tag-a">TENDÊNCIAS</span><span class="orbit-tag tag-b">PRODUTOS</span><span class="orbit-tag tag-c">SINAIS</span></div>
 </section>
 <section class="market-strip">
  <div><small>VISÃO DO MERCADO</small><b>Brasil · Dezembro / 2026</b></div>
  <div class="market-note"><span class="pulse"></span><span>Radar de pesquisa e descoberta</span></div>
  <div class="market-disclaimer">Sem números simulados: os sinais precisam ser confirmados nas fontes.</div>
+</section>
+
+<section class="product-rankings" id="top-produtos">
+ <div class="ranking-heading"><div><p class="eyebrow">SELEÇÃO DO RADAR · TOP 10</p><h2>10 produtos para colocar no seu arsenal</h2><p>Comece por aqui: 10 ideias priorizadas para investigar, com motivos, pontos de atenção e links de pesquisa.</p></div><span class="ranking-updated" id="rankingUpdated">Carregando sinais…</span></div>
+ <div class="ranking-switch" role="group" aria-label="Estratégia do ranking">
+  <button type="button" class="ranking-tab active" data-ranking-mode="shopee" aria-pressed="true">🛍️ Shopee · compra fácil</button>
+  <button type="button" class="ranking-tab" data-ranking-mode="viral" aria-pressed="false">🚀 Redes · potencial viral</button>
+ </div>
+ <div class="ranking-explainer" id="rankingExplainer">Prioridade para itens de preço acessível, utilidade clara e demonstração rápida. O ranking é uma triagem editorial, não uma lista oficial de mais vendidos.</div>
+ <div class="ranking-grid" id="productRankingGrid"><p class="ranking-empty">Preparando os produtos…</p></div>
+ <p class="ranking-foot">A nota é uma avaliação heurística de oportunidade do Radar. Sinais do Google Trends e YouTube só aparecem quando a coleta encontra correspondências; não representam vendas. Os produtos são ideias para garimpar, não anúncios individuais verificados.</p>
+</section>
+<section class="market-radar" id="demanda">
+ <div class="market-radar-heading"><div><p class="eyebrow">INTELIGÊNCIA DE MERCADO · DADOS PÚBLICOS</p><h2>Radar de sinais de procura</h2><p>Cruzamos buscas relacionadas no Google com vídeos públicos recentes do YouTube. TikTok e Facebook entram como confirmação manual, sem números inventados.</p></div><span class="market-refresh" id="marketCaptured">Carregando coleta…</span></div>
+ <div class="market-safety-note"><b>Importante:</b> isto mede sinais de pesquisa e publicação, não vendas. Um vídeo pode viralizar sem gerar compras. O índice é exploratório e só combina fontes observadas; não é previsão de faturamento.</div>
+ <div class="market-signal-summary" id="marketSignalSummary"><div class="signal-metric"><b>—</b><span>correspondências no Google Trends</span></div><div class="signal-metric"><b>—</b><span>vídeos recentes no YouTube</span></div><div class="signal-metric"><b>—</b><span>nichos com sinais cruzados</span></div></div>
+ <div class="market-source-status" id="marketSourceStatus"><span class="source-pill">Verificando fontes públicas…</span></div>
+ <div class="market-signal-grid" id="marketSignalCards"><p class="market-empty">Carregando os sinais públicos mais recentes…</p></div>
+ <p class="market-radar-foot">Coleta automática a cada 6 horas. Se Google ou YouTube limitarem o acesso, a fonte será marcada como indisponível e o Radar continuará sem ela. TikTok e Facebook não são raspados: use os links para validar os assuntos dentro das ferramentas públicas.</p>
+</section>
+<section class="section-head" id="oportunidades"><div><p class="eyebrow">GARIMPO INTELIGENTE</p><h2>O que vale investigar agora?</h2><p>Ideias de produtos para pesquisar. Não são rankings de vendas confirmados.</p></div></section>
+<section class="search-panel">
+ <div class="search-title"><span class="search-icon">⌕</span><div><b>Garimpar um produto ou assunto</b><small>Pesquise o interesse no Google e encontre anúncios na Shopee.</small></div></div>
+ <form id="searchForm"><input id="topicSearch" maxlength="100" placeholder="Ex.: ventilador portátil, organizador, bolsa térmica..." aria-label="Produto ou assunto"><button class="btn primary" type="submit">Pesquisar oportunidade ↗</button></form>
+ <div class="quick-search"><span>Buscas rápidas:</span><button data-query="ventilador portátil">Ventilador portátil</button><button data-query="organizador de cozinha">Organização</button><button data-query="acessórios para celular">Acessórios tech</button><button data-query="cuidados com pets">Pets</button></div>
+</section>
+<section class="opportunity-grid" id="opportunityGrid">
+ <article class="opportunity-card featured" data-topic="verão praia piscina">
+  <div class="op-top"><span class="category">SAZONAL · VERÃO</span><span class="signal">Janela de temporada</span></div><div class="op-emoji">☀️</div><h3>Verão, praia e dias quentes</h3><p>Itens portáteis, refrescantes e fáceis de demonstrar em vídeo.</p><div class="idea-list"><span>Ventilador portátil</span><span>Garrafa térmica</span><span>Bolsa térmica</span><span>Itens para piscina</span></div><div class="op-bottom"><small>Hipótese sazonal · validar procura</small><button data-investigate="verão praia piscina">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="organização casa cozinha">
+  <div class="op-top"><span class="category">CASA E COZINHA</span><span class="signal neutral">Demanda recorrente</span></div><div class="op-emoji">🏠</div><h3>Casa mais prática</h3><p>Produtos que resolvem pequenos incômodos e mostram resultado rápido.</p><div class="idea-list"><span>Organizadores</span><span>Potes herméticos</span><span>Utensílios úteis</span><span>Limpeza prática</span></div><div class="op-bottom"><small>Ideias de garimpo · sem ranking</small><button data-investigate="organização casa cozinha">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="beleza autocuidado">
+  <div class="op-top"><span class="category">BELEZA E AUTOCUIDADO</span><span class="signal neutral">Conteúdo demonstrável</span></div><div class="op-emoji">✨</div><h3>Beleza prática</h3><p>Acessórios e ferramentas com demonstração visual clara, sem promessas milagrosas.</p><div class="idea-list"><span>Acessórios de cabelo</span><span>Organizadores de maquiagem</span><span>Necessaires</span><span>Ferramentas de beleza</span></div><div class="op-bottom"><small>Ideias de garimpo · validar interesse</small><button data-investigate="beleza autocuidado acessórios">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="acessórios tecnologia celular">
+  <div class="op-top"><span class="category">TECNOLOGIA ACESSÍVEL</span><span class="signal neutral">Apelo visual</span></div><div class="op-emoji">📱</div><h3>Pequenas soluções tech</h3><p>Acessórios baratos que resolvem algo e podem ser explicados em poucos segundos.</p><div class="idea-list"><span>Suportes para celular</span><span>Luzes LED</span><span>Cabos e adaptadores</span><span>Acessórios de mesa</span></div><div class="op-bottom"><small>Ideias de garimpo · comparar anúncios</small><button data-investigate="acessórios tecnologia celular">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="produtos para pets">
+  <div class="op-top"><span class="category">PETS</span><span class="signal neutral">Nicho recorrente</span></div><div class="op-emoji">🐾</div><h3>Facilidades para pets</h3><p>Itens úteis para passeio, alimentação, higiene e enriquecimento.</p><div class="idea-list"><span>Bebedouros portáteis</span><span>Brinquedos interativos</span><span>Escovas</span><span>Acessórios de passeio</span></div><div class="op-bottom"><small>Ideias de garimpo · validar procura</small><button data-investigate="produtos para pets">Investigar ↗</button></div>
+ </article>
+ <article class="opportunity-card" data-topic="volta às aulas organização estudos">
+  <div class="op-top"><span class="category">PRÓXIMA TEMPORADA</span><span class="signal">Janela se aproximando</span></div><div class="op-emoji">🎒</div><h3>Organização e volta à rotina</h3><p>Produtos para estudo, trabalho e organização pessoal para o começo do ano.</p><div class="idea-list"><span>Estojos e bolsas</span><span>Organizadores de mesa</span><span>Garrafas</span><span>Acessórios de estudo</span></div><div class="op-bottom"><small>Hipótese sazonal · acompanhar buscas</small><button data-investigate="volta às aulas organização estudos">Investigar ↗</button></div>
+ </article>
+</section>
+<section class="live-section" id="radar-ao-vivo">
+ <div class="live-heading"><div><p class="eyebrow">RADAR DE CONSUMO · BRASIL</p><h2>O que pode despertar vontade de comprar?</h2><p>Duas estratégias diferentes: achadinhos de compra fácil para Shopee Vídeo e ideias com potencial de viralizar para as redes.</p></div><div class="feed-status"><i></i><span>Mapa de oportunidades</span></div></div>
+ <div class="strategy-split"><article><span>🛍️ SHOPEE VÍDEO</span><b>Compra por impulso</b><p>Prioriza preço acessível, utilidade clara, demonstração simples, avaliações e facilidade de decisão.</p></article><article><span>🚀 REDES SOCIAIS</span><b>Potencial viral</b><p>Prioriza surpresa, transformação, curiosidade, humor, identificação e vontade de compartilhar. Preço não limita a descoberta.</p></article></div>
+ <div class="trigger-intro"><b>Como ler:</b> potencial viral é uma avaliação editorial do formato e do apelo do produto — não garantia de viralização. Sinais observados nas fontes aparecem separados de hipóteses.</div>
+ <div id="productTrends" class="trigger-grid"></div>
+ <div class="trigger-footer">Os gatilhos são classificados por contexto sazonal e comportamento de compra. A validação de tendência vem das fontes externas; não usamos assuntos de notícias como se fossem produtos.</div>
 </section>
 <section class="studio-section" id="estudio">
  <div class="studio-heading"><div><p class="eyebrow">DO PROMPT À PUBLICAÇÃO</p><h2>Estúdio de Publicação</h2><p>Um vídeo curto por vez. A estratégia muda conforme a plataforma: compra fácil na Shopee, alcance e compartilhamento nas redes.</p></div><span class="studio-free">LOCAL · SEM IA</span></div>
@@ -63,58 +115,6 @@
   <div class="studio-output-actions"><button type="button" class="btn primary" id="copyAll">Copiar conteúdo completo</button><a class="btn light" id="openPlatform" href="https://www.instagram.com/" target="_blank" rel="noopener">Abrir Instagram ↗</a></div>
   <p class="studio-hint">O Radar prepara o rascunho, não publica automaticamente. Revise o conteúdo e confira o link antes de postar.</p>
  </div>
-</section>
-<section class="live-section" id="radar-ao-vivo">
- <div class="live-heading"><div><p class="eyebrow">RADAR DE CONSUMO · BRASIL</p><h2>O que pode despertar vontade de comprar?</h2><p>Duas estratégias diferentes: achadinhos de compra fácil para Shopee Vídeo e ideias com potencial de viralizar para as redes.</p></div><div class="feed-status"><i></i><span>Mapa de oportunidades</span></div></div>
- <div class="strategy-split"><article><span>🛍️ SHOPEE VÍDEO</span><b>Compra por impulso</b><p>Prioriza preço acessível, utilidade clara, demonstração simples, avaliações e facilidade de decisão.</p></article><article><span>🚀 REDES SOCIAIS</span><b>Potencial viral</b><p>Prioriza surpresa, transformação, curiosidade, humor, identificação e vontade de compartilhar. Preço não limita a descoberta.</p></article></div>
- <div class="trigger-intro"><b>Como ler:</b> potencial viral é uma avaliação editorial do formato e do apelo do produto — não garantia de viralização. Sinais observados nas fontes aparecem separados de hipóteses.</div>
- <div id="productTrends" class="trigger-grid"></div>
- <div class="trigger-footer">Os gatilhos são classificados por contexto sazonal e comportamento de compra. A validação de tendência vem das fontes externas; não usamos assuntos de notícias como se fossem produtos.</div>
-</section>
-<section class="market-radar" id="demanda">
- <div class="market-radar-heading"><div><p class="eyebrow">INTELIGÊNCIA DE MERCADO · DADOS PÚBLICOS</p><h2>Radar de sinais de procura</h2><p>Cruzamos buscas relacionadas no Google com vídeos públicos recentes do YouTube. TikTok e Facebook entram como confirmação manual, sem números inventados.</p></div><span class="market-refresh" id="marketCaptured">Carregando coleta…</span></div>
- <div class="market-safety-note"><b>Importante:</b> isto mede sinais de pesquisa e publicação, não vendas. Um vídeo pode viralizar sem gerar compras. O índice é exploratório e só combina fontes observadas; não é previsão de faturamento.</div>
- <div class="market-signal-summary" id="marketSignalSummary"><div class="signal-metric"><b>—</b><span>correspondências no Google Trends</span></div><div class="signal-metric"><b>—</b><span>vídeos recentes no YouTube</span></div><div class="signal-metric"><b>—</b><span>nichos com sinais cruzados</span></div></div>
- <div class="market-source-status" id="marketSourceStatus"><span class="source-pill">Verificando fontes públicas…</span></div>
- <div class="market-signal-grid" id="marketSignalCards"><p class="market-empty">Carregando os sinais públicos mais recentes…</p></div>
- <p class="market-radar-foot">Coleta automática a cada 6 horas. Se Google ou YouTube limitarem o acesso, a fonte será marcada como indisponível e o Radar continuará sem ela. TikTok e Facebook não são raspados: use os links para validar os assuntos dentro das ferramentas públicas.</p>
-</section>
-
-<section class="product-rankings" id="top-produtos">
- <div class="ranking-heading"><div><p class="eyebrow">SELEÇÃO DO RADAR · TOP 10</p><h2>10 produtos para colocar no seu arsenal</h2><p>Uma lista priorizada para você saber o que investigar primeiro — com justificativa e sinais separados da avaliação editorial.</p></div><span class="ranking-updated" id="rankingUpdated">Carregando sinais…</span></div>
- <div class="ranking-switch" role="group" aria-label="Estratégia do ranking">
-  <button type="button" class="ranking-tab active" data-ranking-mode="shopee" aria-pressed="true">🛍️ Shopee · compra fácil</button>
-  <button type="button" class="ranking-tab" data-ranking-mode="viral" aria-pressed="false">🚀 Redes · potencial viral</button>
- </div>
- <div class="ranking-explainer" id="rankingExplainer">Prioridade para itens de preço acessível, utilidade clara e demonstração rápida. O ranking é uma triagem editorial, não uma lista oficial de mais vendidos.</div>
- <div class="ranking-grid" id="productRankingGrid"><p class="ranking-empty">Preparando os produtos…</p></div>
- <p class="ranking-foot">A nota é uma avaliação heurística de oportunidade do Radar. Sinais do Google Trends e YouTube só aparecem quando a coleta encontra correspondências; não representam vendas. Os produtos são ideias para garimpar, não anúncios individuais verificados.</p>
-</section>
-<section class="section-head" id="oportunidades"><div><p class="eyebrow">GARIMPO INTELIGENTE</p><h2>O que vale investigar agora?</h2><p>Ideias de produtos para pesquisar. Não são rankings de vendas confirmados.</p></div></section>
-<section class="search-panel">
- <div class="search-title"><span class="search-icon">⌕</span><div><b>Garimpar um produto ou assunto</b><small>Pesquise o interesse no Google e encontre anúncios na Shopee.</small></div></div>
- <form id="searchForm"><input id="topicSearch" maxlength="100" placeholder="Ex.: ventilador portátil, organizador, bolsa térmica..." aria-label="Produto ou assunto"><button class="btn primary" type="submit">Pesquisar oportunidade ↗</button></form>
- <div class="quick-search"><span>Buscas rápidas:</span><button data-query="ventilador portátil">Ventilador portátil</button><button data-query="organizador de cozinha">Organização</button><button data-query="acessórios para celular">Acessórios tech</button><button data-query="cuidados com pets">Pets</button></div>
-</section>
-<section class="opportunity-grid" id="opportunityGrid">
- <article class="opportunity-card featured" data-topic="verão praia piscina">
-  <div class="op-top"><span class="category">SAZONAL · VERÃO</span><span class="signal">Janela de temporada</span></div><div class="op-emoji">☀️</div><h3>Verão, praia e dias quentes</h3><p>Itens portáteis, refrescantes e fáceis de demonstrar em vídeo.</p><div class="idea-list"><span>Ventilador portátil</span><span>Garrafa térmica</span><span>Bolsa térmica</span><span>Itens para piscina</span></div><div class="op-bottom"><small>Hipótese sazonal · validar procura</small><button data-investigate="verão praia piscina">Investigar ↗</button></div>
- </article>
- <article class="opportunity-card" data-topic="organização casa cozinha">
-  <div class="op-top"><span class="category">CASA E COZINHA</span><span class="signal neutral">Demanda recorrente</span></div><div class="op-emoji">🏠</div><h3>Casa mais prática</h3><p>Produtos que resolvem pequenos incômodos e mostram resultado rápido.</p><div class="idea-list"><span>Organizadores</span><span>Potes herméticos</span><span>Utensílios úteis</span><span>Limpeza prática</span></div><div class="op-bottom"><small>Ideias de garimpo · sem ranking</small><button data-investigate="organização casa cozinha">Investigar ↗</button></div>
- </article>
- <article class="opportunity-card" data-topic="beleza autocuidado">
-  <div class="op-top"><span class="category">BELEZA E AUTOCUIDADO</span><span class="signal neutral">Conteúdo demonstrável</span></div><div class="op-emoji">✨</div><h3>Beleza prática</h3><p>Acessórios e ferramentas com demonstração visual clara, sem promessas milagrosas.</p><div class="idea-list"><span>Acessórios de cabelo</span><span>Organizadores de maquiagem</span><span>Necessaires</span><span>Ferramentas de beleza</span></div><div class="op-bottom"><small>Ideias de garimpo · validar interesse</small><button data-investigate="beleza autocuidado acessórios">Investigar ↗</button></div>
- </article>
- <article class="opportunity-card" data-topic="acessórios tecnologia celular">
-  <div class="op-top"><span class="category">TECNOLOGIA ACESSÍVEL</span><span class="signal neutral">Apelo visual</span></div><div class="op-emoji">📱</div><h3>Pequenas soluções tech</h3><p>Acessórios baratos que resolvem algo e podem ser explicados em poucos segundos.</p><div class="idea-list"><span>Suportes para celular</span><span>Luzes LED</span><span>Cabos e adaptadores</span><span>Acessórios de mesa</span></div><div class="op-bottom"><small>Ideias de garimpo · comparar anúncios</small><button data-investigate="acessórios tecnologia celular">Investigar ↗</button></div>
- </article>
- <article class="opportunity-card" data-topic="produtos para pets">
-  <div class="op-top"><span class="category">PETS</span><span class="signal neutral">Nicho recorrente</span></div><div class="op-emoji">🐾</div><h3>Facilidades para pets</h3><p>Itens úteis para passeio, alimentação, higiene e enriquecimento.</p><div class="idea-list"><span>Bebedouros portáteis</span><span>Brinquedos interativos</span><span>Escovas</span><span>Acessórios de passeio</span></div><div class="op-bottom"><small>Ideias de garimpo · validar procura</small><button data-investigate="produtos para pets">Investigar ↗</button></div>
- </article>
- <article class="opportunity-card" data-topic="volta às aulas organização estudos">
-  <div class="op-top"><span class="category">PRÓXIMA TEMPORADA</span><span class="signal">Janela se aproximando</span></div><div class="op-emoji">🎒</div><h3>Organização e volta à rotina</h3><p>Produtos para estudo, trabalho e organização pessoal para o começo do ano.</p><div class="idea-list"><span>Estojos e bolsas</span><span>Organizadores de mesa</span><span>Garrafas</span><span>Acessórios de estudo</span></div><div class="op-bottom"><small>Hipótese sazonal · acompanhar buscas</small><button data-investigate="volta às aulas organização estudos">Investigar ↗</button></div>
- </article>
 </section>
 <section class="section-head source-heading" id="fontes"><div><p class="eyebrow">TERMÔMETRO DO MERCADO</p><h2>Confira os sinais nas fontes</h2><p>Abra as ferramentas gratuitas e compare o que está crescendo em cada plataforma.</p></div></section>
 <section class="sources-grid">
