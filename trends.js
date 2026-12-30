@@ -1,85 +1,29 @@
 (()=>{'use strict';
-const $=s=>document.querySelector(s);
-const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}};
-const fmtDate=value=>{if(!value)return 'Horário não informado';const d=new Date(value);return Number.isNaN(d.getTime())?'Horário não informado':new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(d)};
-const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-function searchLink(label,url,cls){const a=el('a',cls,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-const productPatterns=[
- ['Casa e cozinha',/air fryer|fritadeira|panela|liquidificador|triturador|cafeteira|garrafa|copo térmico|pote|organizador|utensílio|cozinha|aspirador|limpeza|ventilador|umidificador|luminária|lâmpada|torneira|chuveiro|varal|mop|escova elétrica/i],
- ['Tecnologia e acessórios',/fone|headphone|bluetooth|carregador|power bank|suporte para celular|capinha|smartwatch|relógio inteligente|teclado|mouse|led|câmera|microfone|projetor|tablet|celular|acessório tech/i],
- ['Beleza e cuidados',/maquiagem|skincare|perfume|secador|chapinha|modelador|escova secadora|unha|cabelo|barbeador|depilador|hidratante|necessaire/i],
- ['Moda e acessórios',/bolsa|mochila|tênis|sapato|sandália|roupa|vestido|óculos|relógio|carteira|bijuteria|joia/i],
- ['Pets',/pet|cachorro|gato|ração|bebedouro|coleira|brinquedo para cão|arranhador/i],
- ['Fitness e lazer',/academia|fitness|musculação|garrafa esportiva| bicicleta|bike|camping|praia|piscina|malhação/i],
- ['Bebês e crianças',/bebê|infantil|brinquedo|mamadeira|carrinho de bebê|fralda|lancheira/i]
+const root=document.querySelector('#productTrends');
+if(!root)return;
+const triggers=[
+ {name:'Calor, verão e férias',kind:'SAZONAL · DEZ–FEV',state:'Janela sazonal atual',why:'Calor, praia, piscina e viagens criam necessidades imediatas e produtos fáceis de demonstrar.',need:'Refrescar · transportar · proteger · aproveitar o tempo livre',products:['Ventilador portátil','Garrafa térmica','Bolsa térmica','Capa à prova d’água para celular','Organizador de mala','Acessórios para piscina'],hook:'“3 coisas pequenas que salvam um dia de calor”',terms:'ventilador portátil, garrafa térmica, bolsa térmica, organizador de mala'},
+ {name:'Volta às aulas e rotina',kind:'SAZONAL · JAN–FEV',state:'Temporada se aproximando',why:'A retomada de estudos e trabalho aumenta a busca por organização, praticidade e itens de uso diário.',need:'Organizar · economizar tempo · preparar a rotina',products:['Mochila e estojo organizador','Garrafa e copo térmico','Luminária de mesa','Organizador de cabos','Suporte para notebook','Etiquetadora portátil'],hook:'“Deixe sua rotina mais organizada gastando pouco”',terms:'mochila, estojo organizador, luminária de mesa, etiquetadora'},
+ {name:'Casa prática e pequenos problemas',kind:'GATILHO · CONVENIÊNCIA',state:'Demanda de necessidade recorrente',why:'Produtos que resolvem uma irritação cotidiana têm demonstração visual clara: antes e depois, economia de espaço ou menos esforço.',need:'Resolver incômodo · ganhar espaço · facilitar limpeza',products:['Organizador de armário',' vedação para portas e janelas','Escova elétrica de limpeza','Mop compacto','Prateleira sem furar','Organizador de pia'],hook:'“Eu não sabia que precisava disso até testar”',terms:'organizador de armário, escova elétrica limpeza, mop, organizador de pia'},
+ {name:'Economia e compra inteligente',kind:'GATILHO · CUSTO-BENEFÍCIO',state:'Sempre relevante',why:'A procura por alternativas acessíveis cresce quando o consumidor quer resolver algo sem gastar muito. O preço precisa ser comparado com qualidade e avaliações.',need:'Pagar menos · reutilizar · substituir algo caro',products:['Kit de potes herméticos','Acessórios multiuso','Luzes LED recarregáveis','Mini seladora de embalagens','Kit de ferramentas domésticas','Itens reutilizáveis'],hook:'“Será que esse achadinho realmente vale o preço?”',terms:'mini seladora, luz led recarregável, potes herméticos, kit ferramentas'},
+ {name:'Pets dentro da rotina',kind:'GATILHO · CUIDADO',state:'Nicho recorrente',why:'Quem tem pet procura soluções para passeio, higiene, alimentação e enriquecimento. Vídeos de uso real ajudam a mostrar utilidade.',need:'Cuidar · entreter · transportar · limpar',products:['Bebedouro portátil para pets','Tapete coletor de areia','Escova removedora de pelos','Brinquedo interativo','Capa protetora para banco','Comedouro lento'],hook:'“Quem tem pet vai entender por que isso ajuda”',terms:'bebedouro portátil pet, escova tira pelos, brinquedo interativo cachorro, comedouro lento'},
+ {name:'Beleza prática e autocuidado',kind:'GATILHO · TRANSFORMAÇÃO',state:'Conteúdo demonstrável',why:'Acessórios com resultado visual e uso simples rendem tutoriais curtos. Evitar promessas milagrosas e alegações sem prova.',need:'Arrumar · cuidar · simplificar · levar na bolsa',products:['Necessaire organizadora','Escova massageadora de couro cabeludo','Organizador de maquiagem','Faixa de skincare','Modelador sem calor','Espelho com iluminação'],hook:'“Um detalhe simples que facilita a rotina”',terms:'necessaire organizadora, organizador maquiagem, modelador sem calor, espelho led'},
+ {name:'Viagem, passeio e organização',kind:'GATILHO · MOBILIDADE',state:'Férias e feriados',why:'A preparação para sair de casa favorece itens compactos, dobráveis e que evitam bagunça ou imprevistos.',need:'Ocupar menos espaço · transportar · proteger',products:['Organizador de mala','Frascos de viagem','Necessaire suspensa','Balança portátil de bagagem','Bolsa dobrável','Porta-documentos'],hook:'“Pequenos itens que deixam a mala mais inteligente”',terms:'organizador mala viagem, frascos viagem, necessaire suspensa, bolsa dobrável'}
 ];
-function trafficPoints(v){const n=parseInt(String(v||'').replace(/[^0-9]/g,''),10)||0;return n>=100000?25:n>=50000?22:n>=20000?19:n>=10000?16:n>=5000?13:n>=2000?10:n>=1000?8:n>=500?6:n>=200?4:n>=100?2:0}
-function makeStats(history){
- const now=Date.now(),snaps=(history&&Array.isArray(history.snapshots)?history.snapshots:[]).filter(s=>{const t=Date.parse(s.captured_at||'');return Number.isFinite(t)&&now-t<=30*86400000});
- const map=new Map();
- for(const s of snaps){const t=Date.parse(s.captured_at);for(const item of (s.trends||[])){const q=String(item.query||'').trim(),k=q.toLocaleLowerCase('pt-BR');if(!k)continue;let v=map.get(k);if(!v){v={query:q,all:0,recent:0,previous:0};map.set(k,v)}v.all++;const age=(now-t)/86400000;if(age<=7)v.recent++;else if(age<=14)v.previous++}}
- return {map,snapshotCount:snaps.length};
-}
-function scoreCandidate(item,stats){
- const q=String(item.query||'').trim(),match=productPatterns.find(x=>x[1].test(q));if(!match)return null;
- const v=stats.map.get(q.toLocaleLowerCase('pt-BR'))||{all:0,recent:0,previous:0};
- const repeat=Math.min(35,v.all*2);
- const volume=trafficPoints(item.traffic);
- const score=Math.min(100,35+repeat+volume);
- let movement='Sem histórico suficiente',movementClass='flat';
- if(v.recent>=2&&v.previous===0){movement='Apareceu nesta semana';movementClass='up'}
- else if(v.recent>=2&&v.previous>0&&v.recent>v.previous*1.2){movement='Recorrência acelerando';movementClass='up'}
- else if(v.previous>=2&&v.recent<v.previous*.8){movement='Menos recorrente';movementClass='down'}
- else if(v.recent>=2){movement='Recorrência estável';movementClass='flat'}
- const confidence=v.all>=8?'Média':v.all>=3?'Inicial':'Baixa';
- return {...item,category:match[0],score,repeat:v.all,recent:v.recent,previous:v.previous,movement,movementClass,confidence};
-}
-function renderProducts(data,stats){
- const root=$('#productTrends');root.replaceChildren();
- const items=(data.trends||[]).map(x=>scoreCandidate(x,stats)).filter(Boolean).sort((a,b)=>b.score-a.score);
- if(!items.length){root.append(el('div','feed-empty','Nenhum assunto claramente ligado a produtos apareceu no feed atual. O Radar não vai inventar achadinhos: use as fontes sociais abaixo para encontrar sinais adicionais e volte a conferir na próxima coleta.'));return}
- items.slice(0,6).forEach((item,i)=>{
-  const card=el('article','product-trend-card');
-  const top=el('div','product-trend-top');top.append(el('span','product-category',item.category));top.append(el('span','product-rank','#'+(i+1)));card.append(top);
-  card.append(el('h4','',item.query));
-  const score=el('div','signal-score');score.append(el('strong','',String(item.score)));score.append(el('span','','/ 100 · índice de sinal'));card.append(score);
-  const movement=el('span','movement '+item.movementClass,item.movement);card.append(movement);
-  const details=el('p','product-evidence',(item.traffic?'Volume aprox. '+item.traffic+' · ':'')+item.repeat+' capturas em 30 dias · confiança '+item.confidence.toLowerCase()+'.');card.append(details);
-  const actions=el('div','product-actions');actions.append(searchLink('Pesquisar na Shopee ↗','https://shopee.com.br/search?keyword='+encodeURIComponent(item.query),'product-link'));actions.append(searchLink('Ver interesse ↗','https://trends.google.com/trends/explore?geo=BR&q='+encodeURIComponent(item.query),'trend-link'));card.append(actions);
-  root.append(card);
- });
-}
-function renderTrends(data,stats){
- const list=$('#liveTrends'),status=$('#feedStatus'),updated=$('#feedUpdated');list.replaceChildren();
- if(!data||!Array.isArray(data.trends)||!data.trends.length){status.classList.add('waiting');status.querySelector('span').textContent='Aguardando primeira coleta';list.append(el('div','feed-empty','O coletor ainda não publicou a primeira captura.'));return}
- status.classList.remove('waiting');status.querySelector('span').textContent='Feed atualizado';
- updated.textContent='Última coleta: '+fmtDate(data.captured_at)+' · '+data.count+' assuntos encontrados';
- data.trends.forEach((item,index)=>{
-  const q=String(item.query||'').trim();if(!q)return;
-  const card=el('article','live-card');const top=el('div','live-card-top');top.append(el('span','live-chip','SINAL DE BUSCA'));top.append(el('span','live-position','Google · '+(index+1)));card.append(top);card.append(el('h3','',q));
-  const meta=el('div','live-statline');if(item.traffic)meta.append(el('span','traffic-pill','Volume aprox. '+item.traffic));meta.append(el('span','trend-date',fmtDate(item.published)));card.append(meta);
-  const v=stats.map.get(q.toLocaleLowerCase('pt-BR'));if(v&&v.recent>1)card.append(el('p','repeat-note','Presente em '+v.recent+' capturas nos últimos 7 dias'));
-  const actions=el('div','live-actions');actions.append(searchLink('Ver no Trends ↗','https://trends.google.com/trends/explore?geo=BR&q='+encodeURIComponent(q),'trend-link'));actions.append(searchLink('Buscar produtos ↗','https://shopee.com.br/search?keyword='+encodeURIComponent(q),'product-link'));card.append(actions);
-  (Array.isArray(item.news)?item.news:[]).filter(n=>n&&n.title&&safeUrl(n.url)).slice(0,2).forEach(n=>card.append(searchLink('Notícia: '+n.title,safeUrl(n.url),'news-link')));
-  list.append(card);
- });
- const recurring=$('#recurringTrends');recurring.replaceChildren();
- const ranked=[...stats.map.values()].filter(x=>x.all>1).sort((a,b)=>b.recent-a.recent||b.all-a.all).slice(0,6);
- if(!ranked.length){recurring.append(el('span','recurring-empty','O histórico ainda está sendo formado.'));return}
- ranked.forEach(item=>{const row=el('div','recurring-row');row.append(el('b','',item.query));row.append(el('span','',item.all+' capturas em 30 dias · '+item.recent+' nos últimos 7 dias'));recurring.append(row)});
-}
-async function load(){
- const bust='?v='+Date.now();
- try{
-  const responses=await Promise.all([fetch('./data/google-trends-br.json'+bust,{cache:'no-store'}),fetch('./data/google-trends-history-br.json'+bust,{cache:'no-store'})]);
-  if(!responses[0].ok)throw new Error('feed indisponível');
-  const data=await responses[0].json();let history={snapshots:[]};if(responses[1].ok)history=await responses[1].json();
-  const stats=makeStats(history);renderProducts(data,stats);renderTrends(data,stats);
- }catch(e){
-  const status=$('#feedStatus');status.classList.add('waiting');status.querySelector('span').textContent='Coleta indisponível';
-  $('#liveTrends').replaceChildren(el('div','feed-empty','Não foi possível carregar a última coleta. Consulte as fontes públicas enquanto o feed é atualizado.'));
-  $('#productTrends').replaceChildren(el('div','feed-empty','Sem dados suficientes para classificar oportunidades neste momento.'));
- }
-}
-load();
+const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+const link=(label,url,cls)=>{const a=make('a',cls,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+triggers.forEach((t,i)=>{
+ const card=make('article','trigger-card');
+ const top=make('div','trigger-top');top.append(make('span','trigger-kind',t.kind));top.append(make('span','trigger-state',t.state));card.append(top);
+ card.append(make('h3','',t.name));card.append(make('p','trigger-why',t.why));
+ card.append(make('div','trigger-need',t.need));
+ card.append(make('h4','','Produtos para garimpar'));
+ const list=make('div','trigger-products');t.products.forEach(p=>list.append(make('span','',p)));card.append(list);
+ const hook=make('div','trigger-hook');hook.append(make('small','','GANCHO PARA VÍDEO'));hook.append(make('b','',t.hook));card.append(hook);
+ const actions=make('div','trigger-actions');
+ actions.append(link('Ver interesse no Google ↗','https://trends.google.com/trends/explore?geo=BR&cat=0&q='+encodeURIComponent(t.terms),'trend-link'));
+ actions.append(link('Buscar no TikTok ↗','https://www.tiktok.com/search?q='+encodeURIComponent(t.terms.split(',')[0]),'social-link'));
+ actions.append(link('Garimpar na Shopee ↗','https://shopee.com.br/search?keyword='+encodeURIComponent(t.products[0]),'product-link'));
+ card.append(actions);root.append(card);
+});
 })();
