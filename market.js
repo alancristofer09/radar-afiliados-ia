@@ -9,12 +9,12 @@ function render(data){
  const stamp=$('#marketCaptured');if(stamp)stamp.textContent='Última coleta: '+fmtDate(data.captured_at);
  const status=$('#marketSourceStatus');if(status){
   status.replaceChildren();
-  [['Google',data.sources.google.status==='ok'?'Coletado':'Indisponível'],['YouTube',data.sources.youtube.status==='ok'?'Coletado':'Sem dados'],['TikTok','Confirmação manual'],['Facebook','Confirmação manual']].forEach(([a,b])=>{const x=node('span','source-pill',a+' · '+b);status.append(x)});
+  [['Google',data.sources.google.status==='ok'?'Coletado':'Indisponível'],['YouTube',data.sources.youtube.status==='ok'?'Coletado':(data.sources.youtube.status==='partial'?'Parcial':'Falhou / indisponível')],['TikTok','Confirmação manual'],['Facebook','Confirmação manual']].forEach(([a,b])=>{const x=node('span','source-pill',a+' · '+b);status.append(x)});
  }
  const summary=$('#marketSignalSummary');
  const totalGoogle=(data.clusters||[]).reduce((n,c)=>n+(c.google?.count||0),0);
  const totalYoutube=(data.clusters||[]).reduce((n,c)=>n+(c.youtube?.count_14d||0),0);
- if(summary){summary.replaceChildren();[[totalGoogle,'correspondências no Google Trends'],[totalYoutube,'vídeos recentes no YouTube'],[(data.clusters||[]).filter(c=>c.confidence==='média').length,'nichos com sinais cruzados']].forEach(([v,l])=>{const box=node('div','signal-metric');box.append(node('b','',String(v)),node('span','',l));summary.append(box)})}
+ if(summary){summary.replaceChildren();[[totalGoogle,'tópicos Trending Now relacionados'],[totalYoutube,'vídeos recentes no YouTube'],[(data.clusters||[]).filter(c=>c.confidence==='média').length,'nichos com sinais cruzados']].forEach(([v,l])=>{const box=node('div','signal-metric');box.append(node('b','',String(v)),node('span','',l));summary.append(box)})}
  root.replaceChildren();
  const sorted=[...(data.clusters||[])].sort((a,b)=>b.signal_score-a.signal_score);
  sorted.forEach(c=>{
@@ -27,12 +27,12 @@ function render(data){
   const vr=node('div','');vr.append(node('b','','🚀 Redes sociais'),node('span','',c.viral_angle||'Avaliar surpresa, transformação e compartilhamento'));
   strategy.append(sh,vr);card.append(strategy);
   const metrics=node('div','signal-metrics');
-  const g=node('div','');g.append(node('b','',String(c.google?.count||0)),node('span','','buscas em alta relacionadas'));
+  const g=node('div','');g.append(node('b','',String(c.google?.count||0)),node('span','','tópicos em alta relacionados'));
   const y=node('div','');y.append(node('b','',String(c.youtube?.count_14d||0)),node('span','','vídeos recentes · 14 dias'));
   metrics.append(g,y);card.append(metrics);
   const bar=node('div','signal-bar');const fill=node('span','');fill.style.width=(c.signal_score||0)+'%';bar.append(fill);card.append(bar);
   if(c.viral_formats?.length){const formats=node('div','viral-format-tags');formats.append(node('b','','Ganchos com potencial social'));c.viral_formats.forEach(x=>formats.append(node('span','',x)));card.append(formats)}
-  card.append(node('p','signal-explain','Índice exploratório de sinais públicos, não é volume de procura, vendas ou previsão. '+(c.google?.count?'Há correspondência em buscas do Google. ':'')+(c.youtube?.count_14d?'Há vídeos recentes relacionados. ':'')+(!c.google?.count&&!c.youtube?.count_14d?'Esta coleta não encontrou sinais suficientes.':'')));
+  card.append(node('p','signal-explain','Índice exploratório de sinais públicos; não representa volume de procura, vendas ou previsão. '+(c.google?.count?'Há correspondência em buscas do Google. ':'')+(c.youtube?.count_14d?'Há vídeos recentes relacionados. ':'')+(!c.google?.count&&!c.youtube?.count_14d?'Esta coleta não encontrou sinais suficientes.':'')));
   const actions=node('div','market-signal-links');
   actions.append(link('Google Trends ↗','https://trends.google.com/trends/explore?geo=BR&q='+encodeURIComponent(c.query),''));
   actions.append(link('YouTube ↗','https://www.youtube.com/results?search_query='+encodeURIComponent(c.query),''));
@@ -48,6 +48,12 @@ function render(data){
    trends.forEach(t=>list.append(node('span','',t.query+' · '+(t.traffic||'trending'))));card.append(list)}
   root.append(card);
  });
+ if(data.errors?.length || data.sources?.youtube?.errors?.length){
+  const errors=[...(data.errors||[]),...(data.sources.youtube.errors||[])];
+  const note=node('details','market-collection-errors');note.append(node('summary','','Detalhes técnicos da coleta ('+errors.length+')'));
+  errors.slice(0,8).forEach(e=>note.append(node('p','',String(e.source||e.query||'Fonte')+': '+String(e.message||'Falha sem detalhe'))));
+  root.append(note);
+ }
  if(!data.clusters?.length)root.append(node('p','market-empty','Ainda não há coleta disponível. O Radar tentará novamente na próxima execução.'));
 }
 fetch('./data/market-signals-br.json',{cache:'no-store'})
