@@ -22,11 +22,16 @@ function render(data){
   const head=node('div','market-signal-head');head.append(node('span','market-emoji',c.emoji||'✦'));
   const name=node('div','');name.append(node('h3','',c.name),node('small','',c.signal_label));head.append(name);
   const conf=node('span','confidence confidence-'+(c.confidence||'insuficiente'), 'Confiança '+(c.confidence||'insuficiente'));head.append(conf);card.append(head);
+  const strategy=node('div','market-strategy-pair');
+  const sh=node('div','');sh.append(node('b','','🛍️ Shopee Vídeo'),node('span','',c.shopee_fit||'Priorizar produto acessível e fácil de demonstrar'));
+  const vr=node('div','');vr.append(node('b','','🚀 Redes sociais'),node('span','',c.viral_angle||'Avaliar surpresa, transformação e compartilhamento'));
+  strategy.append(sh,vr);card.append(strategy);
   const metrics=node('div','signal-metrics');
   const g=node('div','');g.append(node('b','',String(c.google?.count||0)),node('span','','buscas em alta relacionadas'));
   const y=node('div','');y.append(node('b','',String(c.youtube?.count_14d||0)),node('span','','vídeos recentes · 14 dias'));
   metrics.append(g,y);card.append(metrics);
   const bar=node('div','signal-bar');const fill=node('span','');fill.style.width=(c.signal_score||0)+'%';bar.append(fill);card.append(bar);
+  if(c.viral_formats?.length){const formats=node('div','viral-format-tags');formats.append(node('b','','Ganchos com potencial social'));c.viral_formats.forEach(x=>formats.append(node('span','',x)));card.append(formats)}
   card.append(node('p','signal-explain','Índice exploratório de sinais públicos, não é volume de procura, vendas ou previsão. '+(c.google?.count?'Há correspondência em buscas do Google. ':'')+(c.youtube?.count_14d?'Há vídeos recentes relacionados. ':'')+(!c.google?.count&&!c.youtube?.count_14d?'Esta coleta não encontrou sinais suficientes.':'')));
   const actions=node('div','market-signal-links');
   actions.append(link('Google Trends ↗','https://trends.google.com/trends/explore?geo=BR&q='+encodeURIComponent(c.query),''));
