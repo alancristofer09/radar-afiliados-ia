@@ -22,6 +22,13 @@
  <div class="market-note"><span class="pulse"></span><span>Radar de pesquisa e descoberta</span></div>
  <div class="market-disclaimer">Sem números simulados: os sinais precisam ser confirmados nas fontes.</div>
 </section>
+<section class="live-section" id="radar-ao-vivo">
+ <div class="live-heading"><div><p class="eyebrow">DADOS REAIS · GOOGLE TRENDS BRASIL</p><h2>O que está chamando atenção agora?</h2><p>Buscas que entraram no radar do Google. Nem todo assunto é produto: investigue antes de escolher.</p></div><div class="feed-status" id="feedStatus"><i></i><span>Conectando ao radar...</span></div></div>
+ <div class="live-meta"><span id="feedUpdated">Aguardando primeira coleta automática</span><a href="https://trends.google.com/trending?geo=BR" target="_blank" rel="noopener">Abrir painel completo do Google ↗</a></div>
+ <div class="live-grid" id="liveTrends"><div class="feed-empty">A primeira coleta será feita pelo atualizador gratuito do Radar. Assim que terminar, os assuntos reais aparecem aqui.</div></div>
+ <div class="recurring-panel"><div><p class="eyebrow">MEMÓRIA DO RADAR · 30 DIAS</p><h3>Assuntos que mais reaparecem</h3><p>Frequência de aparição nas capturas do feed. Não representa crescimento de vendas nem procura por produtos.</p></div><div id="recurringTrends" class="recurring-list"><span class="recurring-empty">O histórico começa a ser formado nas próximas coletas.</span></div></div>
+ <p class="live-footnote">Fonte: Google Trends Trending Now, Brasil. O volume é aproximado e fornecido pelo Google. A lista acompanha pesquisas em alta, não um ranking de produtos vendidos.</p>
+</section>
 <section class="section-head" id="oportunidades"><div><p class="eyebrow">GARIMPO INTELIGENTE</p><h2>O que vale investigar agora?</h2><p>Ideias de produtos para pesquisar. Não são rankings de vendas confirmados.</p></div></section>
 <section class="search-panel">
  <div class="search-title"><span class="search-icon">⌕</span><div><b>Garimpar um produto ou assunto</b><small>Pesquise o interesse no Google e encontre anúncios na Shopee.</small></div></div>
@@ -62,5 +69,5 @@
 <footer>Radar de Achadinhos <span>·</span> Ferramenta de descoberta para afiliados</footer>
 </main>
 <div class="modal-backdrop" id="resultsModal" hidden><section class="results-modal" role="dialog" aria-modal="true" aria-labelledby="resultsTitle"><button class="modal-close" id="closeModal" aria-label="Fechar">×</button><p class="eyebrow">INVESTIGAR OPORTUNIDADE</p><h2 id="resultsTitle">Sua pesquisa</h2><p class="modal-copy">Abra as fontes para conferir se o interesse está crescendo e encontre produtos reais para avaliar.</p><div class="result-links" id="resultLinks"></div><p class="modal-foot">Confira preço, avaliações, vendas exibidas e qualidade do anúncio antes de escolher. O Radar não estima vendas sem dados.</p></section></div>
-<script src="./app.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script src="./app.js"></script><script src="./trends.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>

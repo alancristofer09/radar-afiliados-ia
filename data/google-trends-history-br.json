@@ -1,0 +1,6 @@
+{
+  "country": "BR",
+  "source": "https://trends.google.com/trending/rss?geo=BR",
+  "retention_days": 30,
+  "snapshots": []
+}
