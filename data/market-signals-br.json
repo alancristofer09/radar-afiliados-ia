@@ -1,9 +1,9 @@
 {
   "country": "BR",
-  "captured_at": "2026-12-30T11:59:45Z",
+  "captured_at": "2026-12-30T13:34:52Z",
   "window_days": 14,
   "history": {
-    "snapshots": 1,
+    "snapshots": 2,
     "retention_days": 90,
     "note": "Histórico de coletas; tendência só deve ser calculada após observações suficientes e comparáveis."
   },
