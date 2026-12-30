@@ -1,23 +1,260 @@
 {
   "country": "BR",
-  "captured_at": null,
+  "captured_at": "2026-12-30T11:29:41Z",
   "window_days": 14,
-  "method": "Aguardando primeira coleta. Google Trends RSS + YouTube public search RSS; TikTok e Facebook com confirmação manual.",
+  "method": "Google Trending Now RSS + YouTube public search RSS; no private scraping, no login, no paid API.",
   "sources": {
     "google": {
-      "status": "pending",
-      "items": 0
+      "status": "ok",
+      "items": 10,
+      "url": "https://trends.google.com/trending/rss?geo=BR"
     },
     "youtube": {
-      "status": "pending"
+      "status": "unavailable",
+      "note": "Recent public video entries; RSS does not expose reliable view counts."
     },
     "tiktok": {
-      "status": "manual"
+      "status": "manual",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en"
     },
     "facebook": {
-      "status": "manual"
+      "status": "manual",
+      "url": "https://www.facebook.com/ads/library/"
     }
   },
   "errors": [],
-  "clusters": []
+  "clusters": [
+    {
+      "id": "ventilacao",
+      "name": "Ventilação e calor",
+      "query": "ventilador portátil",
+      "emoji": "🌬️",
+      "terms": [
+        "ventilador portátil",
+        "mini ventilador",
+        "climatizador portátil",
+        "ventilador de mesa"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "organizacao",
+      "name": "Organização da casa",
+      "query": "organizador de cozinha",
+      "emoji": "🏠",
+      "terms": [
+        "organizador de cozinha",
+        "organizador de armário",
+        "organizador de gaveta",
+        "organizador de pia"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "cozinha",
+      "name": "Utilidades de cozinha",
+      "query": "utensílios de cozinha úteis",
+      "emoji": "🍳",
+      "terms": [
+        "utensílios de cozinha",
+        "potes herméticos",
+        "mini seladora",
+        "escorredor retrátil"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "celular",
+      "name": "Acessórios para celular",
+      "query": "acessórios para celular",
+      "emoji": "📱",
+      "terms": [
+        "suporte para celular",
+        "carregador portátil",
+        "luz led celular",
+        "acessórios para celular"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "beleza",
+      "name": "Beleza prática",
+      "query": "acessórios de beleza",
+      "emoji": "✨",
+      "terms": [
+        "modelador sem calor",
+        "organizador maquiagem",
+        "escova secadora",
+        "acessórios de beleza"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "pets",
+      "name": "Produtos para pets",
+      "query": "acessórios para pets",
+      "emoji": "🐾",
+      "terms": [
+        "bebedouro portátil pet",
+        "escova tira pelos",
+        "brinquedo interativo cachorro",
+        "acessórios para pets"
+      ],
+      "google": {
+        "matches": [
+          {
+            "query": "dou",
+            "traffic": "200+",
+            "published": "Wed, 30 Dec 2026 02:30:00 -0800",
+            "url": "https://trends.google.com/trending/rss?geo=BR"
+          }
+        ],
+        "count": 1,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 15,
+      "signal_label": "Sinais públicos observados",
+      "confidence": "baixa"
+    },
+    {
+      "id": "viagem",
+      "name": "Viagem e mobilidade",
+      "query": "organizador de mala",
+      "emoji": "🧳",
+      "terms": [
+        "organizador de mala",
+        "necessaire viagem",
+        "bolsa dobrável",
+        "frascos de viagem"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "estudo",
+      "name": "Estudo e rotina",
+      "query": "organização de estudos",
+      "emoji": "🎒",
+      "terms": [
+        "organizador de mesa",
+        "luminária de mesa",
+        "mochila escolar",
+        "etiquetadora portátil"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    },
+    {
+      "id": "limpeza",
+      "name": "Limpeza prática",
+      "query": "escova elétrica limpeza",
+      "emoji": "🧽",
+      "terms": [
+        "escova elétrica limpeza",
+        "mop compacto",
+        "removedor de pelos",
+        "limpeza doméstica"
+      ],
+      "google": {
+        "matches": [],
+        "count": 0,
+        "status": "ok"
+      },
+      "youtube": {
+        "videos": [],
+        "count_14d": 0,
+        "status": "unavailable"
+      },
+      "signal_score": 0,
+      "signal_label": "Sem sinal suficiente nesta coleta",
+      "confidence": "insuficiente"
+    }
+  ]
 }
