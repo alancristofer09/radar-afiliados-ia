@@ -1,17 +1,97 @@
 {
   "country": "BR",
-  "captured_at": "2026-12-30T11:34:07Z",
+  "captured_at": "2026-12-30T11:59:45Z",
   "window_days": 14,
-  "method": "Google Trending Now RSS + YouTube public search RSS; no private scraping, no login, no paid API.",
+  "history": {
+    "snapshots": 1,
+    "retention_days": 90,
+    "note": "Histórico de coletas; tendência só deve ser calculada após observações suficientes e comparáveis."
+  },
+  "method": "Google Trending Now RSS (only current trending topics) + OpenRSS YouTube search feeds (recent public uploads); no private scraping, no login, no paid API. This does not measure sales or absolute search volume.",
   "sources": {
     "google": {
       "status": "ok",
       "items": 10,
-      "url": "https://trends.google.com/trending/rss?geo=BR"
+      "url": "https://trends.google.com/trending/rss?geo=BR",
+      "scope": "Trending Now: up to 10 current topics, not historical interest by product."
     },
     "youtube": {
       "status": "unavailable",
-      "note": "Recent public video entries; RSS does not expose reliable view counts."
+      "note": "OpenRSS search feeds; recent public uploads only. No reliable view counts or sales data.",
+      "errors": [
+        {
+          "query": "ventilador portátil",
+          "message": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "query": "mini ventilador",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "organizador de cozinha",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "organizador de armário",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "utensílios de cozinha",
+          "message": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "query": "potes herméticos",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "suporte para celular",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "carregador portátil",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "modelador sem calor",
+          "message": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "query": "organizador maquiagem",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "bebedouro portátil pet",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "escova tira pelos",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "organizador de mala",
+          "message": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "query": "necessaire viagem",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "organizador de mesa",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "luminária de mesa",
+          "message": "HTTP Error 429: Too Many Requests"
+        },
+        {
+          "query": "escova elétrica limpeza",
+          "message": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "query": "mop compacto",
+          "message": "HTTP Error 429: Too Many Requests"
+        }
+      ]
     },
     "tiktok": {
       "status": "manual",
@@ -50,7 +130,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "ventilador portátil",
+          "mini ventilador"
+        ],
+        "errors": [
+          {
+            "query": "ventilador portátil",
+            "message": "HTTP Error 503: Service Unavailable"
+          },
+          {
+            "query": "mini ventilador",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -82,7 +176,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "organizador de cozinha",
+          "organizador de armário"
+        ],
+        "errors": [
+          {
+            "query": "organizador de cozinha",
+            "message": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "query": "organizador de armário",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -114,7 +222,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "utensílios de cozinha",
+          "potes herméticos"
+        ],
+        "errors": [
+          {
+            "query": "utensílios de cozinha",
+            "message": "HTTP Error 503: Service Unavailable"
+          },
+          {
+            "query": "potes herméticos",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -146,7 +268,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "suporte para celular",
+          "carregador portátil"
+        ],
+        "errors": [
+          {
+            "query": "suporte para celular",
+            "message": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "query": "carregador portátil",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -178,7 +314,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "modelador sem calor",
+          "organizador maquiagem"
+        ],
+        "errors": [
+          {
+            "query": "modelador sem calor",
+            "message": "HTTP Error 503: Service Unavailable"
+          },
+          {
+            "query": "organizador maquiagem",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -210,7 +360,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "bebedouro portátil pet",
+          "escova tira pelos"
+        ],
+        "errors": [
+          {
+            "query": "bebedouro portátil pet",
+            "message": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "query": "escova tira pelos",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -242,7 +406,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "organizador de mala",
+          "necessaire viagem"
+        ],
+        "errors": [
+          {
+            "query": "organizador de mala",
+            "message": "HTTP Error 503: Service Unavailable"
+          },
+          {
+            "query": "necessaire viagem",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -274,7 +452,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "organizador de mesa",
+          "luminária de mesa"
+        ],
+        "errors": [
+          {
+            "query": "organizador de mesa",
+            "message": "HTTP Error 429: Too Many Requests"
+          },
+          {
+            "query": "luminária de mesa",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
@@ -306,7 +498,21 @@
       "youtube": {
         "videos": [],
         "count_14d": 0,
-        "status": "unavailable"
+        "status": "unavailable",
+        "queries_attempted": [
+          "escova elétrica limpeza",
+          "mop compacto"
+        ],
+        "errors": [
+          {
+            "query": "escova elétrica limpeza",
+            "message": "HTTP Error 503: Service Unavailable"
+          },
+          {
+            "query": "mop compacto",
+            "message": "HTTP Error 429: Too Many Requests"
+          }
+        ]
       },
       "signal_score": 0,
       "signal_label": "Sem sinal suficiente nesta coleta",
