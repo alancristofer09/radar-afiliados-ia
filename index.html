@@ -1,353 +1,46 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Seu radar pessoal de oportunidades para afiliados.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css">
-  <title>Radar Afiliados IA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7ed"><meta name="description" content="Organize, compare e acompanhe oportunidades de achadinhos para afiliados.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css">
+<title>Radar de Achadinhos</title>
 </head>
 <body>
-  <div id="authView" class="auth-wrap">
-    <section class="auth-card">
-      <div class="brand-mark">R</div>
-      <p class="eyebrow">SEU PAINEL PARTICULAR</p>
-      <h1>Radar <span>Afiliados IA</span></h1>
-      <p class="muted">Encontre oportunidades, organize seus produtos e prepare campanhas.</p>
-      <div id="configNotice" class="notice hidden" role="alert"></div>
-      <form id="authForm">
-        <label>E-mail<input id="email" type="email" autocomplete="username" required placeholder="voce@email.com"></label>
-        <label>Senha<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha"></label>
-        <div class="auth-actions">
-          <button class="primary" type="submit" id="loginBtn">Entrar</button>
-          <button class="secondary hidden" type="button" id="signupBtn">Criar conta</button>
-        </div>
-      </form>
-      <p class="tiny muted">Acesso particular. A chave publishable pode ficar no navegador; nunca compartilhe uma chave secreta ou service_role.</p>
-    </section>
-  </div>
-
-  <div id="appView" class="app hidden">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-mark small">R</div><div><b>Radar</b><small>AFILIADOS IA</small></div></div>
-      <nav aria-label="Navegação principal">
-        <button class="nav-item active" data-page="overview">▦ <span>Visão geral</span></button>
-        <button class="nav-item" data-page="products">◇ <span>Meus produtos</span></button>
-        <button class="nav-item" data-page="campaigns">▤ <span>Campanhas</span></button>
-        <button class="nav-item" data-page="radar">⌁ <span>Radar</span></button>
-        <button class="nav-item" data-page="results">▥ <span>Resultados</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <span class="connection-dot"></span>
-        <span id="connectionText">Conectando…</span>
-        <button id="logoutBtn" class="logout">Sair da conta</button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">SEU NEGÓCIO, SEU RADAR</p>
-          <h2 id="pageTitle">Visão geral</h2>
-        </div>
-        <div class="top-actions">
-          <span id="userEmail" class="muted"></span>
-          <button id="installBtn" class="secondary hidden">Instalar aplicativo</button>
-        </div>
-      </header>
-
-      <section id="page-overview" class="page">
-        <div class="hero">
-          <div>
-            <p class="eyebrow light">RADAR PESSOAL</p>
-            <h1>Boas oportunidades<br>começam com uma descoberta.</h1>
-            <p>Descubra oportunidades, transforme produtos em vídeos sem rosto e organize campanhas prontas para publicar.</p>
-            <button class="primary light-button" data-go="campaigns">Abrir Estúdio de criação</button>
-          </div>
-          <div class="hero-orbit" aria-hidden="true">
-            <div class="orbit-ring"></div>
-            <div class="orbit-core">⌁</div>
-            <i></i><i></i><i></i>
-          </div>
-        </div>
-
-        <div class="stats">
-          <article class="stat-card"><span>Produtos salvos</span><strong id="statProducts">0</strong><small>No seu catálogo</small></article>
-          <article class="stat-card"><span>Campanhas</span><strong id="statCampaigns">0</strong><small>Materiais organizados</small></article>
-          <article class="stat-card"><span>Em observação</span><strong id="statWatch">0</strong><small>Oportunidades para avaliar</small></article>
-        </div>
-
-        <div class="section-heading">
-          <div><p class="eyebrow">PRODUÇÃO</p><h3>Últimos produtos adicionados</h3></div>
-          <button class="text-button" data-go="products">Ver todos →</button>
-        </div>
-        <div id="recentProducts" class="product-grid empty-state">Seus produtos salvos aparecerão aqui.</div>
-
-        <div class="callout">
-          <b>Como o Radar funciona</b>
-          <p>O Radar consulta sinais públicos de tendências e utiliza inteligência artificial para sugerir oportunidades. Os produtos e suas condições comerciais devem ser conferidos antes da divulgação.</p>
-        </div>
-      </section>
-
-      <section id="page-products" class="page hidden">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">SEU CATÁLOGO</p>
-            <h3>Produtos acompanhados</h3>
-            <p class="muted">Guarde produtos que merecem sua atenção.</p>
-          </div>
-          <button class="primary" id="addProductBtn">+ Adicionar produto</button>
-        </div>
-        <div id="productsList" class="product-grid empty-state">Ainda não há produtos cadastrados.</div>
-      </section>
-
-      <section id="page-campaigns" class="page hidden">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">CONTEÚDO E DIVULGAÇÃO</p>
-            <h3>Estúdio de criação</h3>
-            <p class="muted">Envie uma foto ou informe um produto pelo link para receber dois roteiros e textos prontos para publicar.</p>
-          </div>
-          <button class="primary" id="addCampaignBtn">+ Criar campanha</button>
-        </div>
-        <div class="callout">
-          <b>Fluxo simples</b>
-          <p>Escolha um produto ou digite o nome, selecione uma abordagem e gere um pacote de conteúdo. Você pode copiar tudo, baixar em TXT ou salvar na biblioteca.</p>
-        </div>
-        <div class="section-heading compact">
-          <div><p class="eyebrow">SUA BIBLIOTECA</p><h3>Campanhas salvas</h3></div>
-        </div>
-        <div id="campaignsList" class="campaign-list empty-state">Nenhuma campanha criada ainda.</div>
-      </section>
-
-      <section id="page-radar" class="page hidden">
-        <div class="radar-intro">
-          <div>
-            <p class="eyebrow">OPORTUNIDADES COM POTENCIAL</p>
-            <h3>Radar de produtos</h3>
-            <p class="muted">Anúncios públicos encontrados nas plataformas, avaliados pelo potencial de chamar atenção e gerar cliques.</p>
-          </div>
-          <div class="radar-symbol">⌁</div>
-        </div>
-
-        <div class="radar-sources">
-          <span><b>Instagram</b> Fonte futura — sem coleta automática</span>
-          <span><b>Shopee</b> busca de produtos</span>
-          <span><b>Mercado Livre</b> busca de produtos</span>
-          <span><b>Google Trends</b> Não integrado — tendência não confirmada</span>
-        </div>
-
-        <div class="radar-settings">
-          <label>Categoria
-            <select id="radarCategory">
-              <option value="Todas">Todas as categorias</option>
-              <option>Casa e cozinha</option>
-              <option>Beleza e cuidados</option>
-              <option>Eletrônicos e acessórios</option>
-              <option>Organização</option>
-              <option>Pets</option>
-              <option>Ferramentas</option>
-              <option>Moda e acessórios</option>
-              <option>Outras</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="radar-link-analyzer">
-          <h3>Analisar um produto</h3>
-          <label for="shopeeProductUrl">1. Cole o link do anúncio da Shopee</label>
-          <div class="radar-link-row">
-            <input id="shopeeProductUrl" type="url" placeholder="Cole aqui o link do produto">
-            <button id="analyzeShopeeLinkBtn" class="primary" type="button">Analisar link</button>
-          </div>
-          <p class="tiny muted">Ou, se preferir, envie uma foto ou print do produto:</p>
-          <label for="radarProductPhoto">2. Escolha a foto do produto</label>
-          <input id="radarProductPhoto" type="file" accept="image/png,image/jpeg,image/webp">
-          <p id="radarPhotoName" class="tiny muted">Nenhuma foto selecionada · máximo 4 MB</p>
-          <button id="useRadarPhotoBtn" class="secondary" type="button">Criar conteúdo com esta foto</button>
-          <div id="shopeeLinkResult" class="shopee-link-result" aria-live="polite"></div>
-        </div>
-        <div class="radar-controls">
-          <button id="runRadarBtn" class="primary" type="button">⌁ Encontrar oportunidades</button>
-          <button id="saveRadarBtn" class="secondary" type="button">Salvar categoria</button>
-        </div>
-
-        <div class="radar-note">
-          O Radar prioriza curiosidade, utilidade e potencial de demonstração em vídeo. A pontuação é uma avaliação editorial inicial, não previsão de vendas. A busca consulta páginas públicas da Shopee e do Mercado Livre sem API. As plataformas podem limitar ou bloquear consultas; só exibimos anúncios que conseguirmos identificar. Confira os dados no anúncio antes de divulgar.
-        </div>
-
-        <div id="radarStatus" class="radar-status" role="status" aria-live="polite">
-          Escolha uma categoria ou deixe em Todas e clique em Encontrar oportunidades.
-        </div>
-
-        <div id="radarResults" class="radar-results">
-          <div class="empty-state"><p>As oportunidades vão aparecer aqui.</p></div>
-        </div>
-      </section>
-
-      <section id="page-results" class="page hidden">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">APRENDIZADO OPCIONAL</p>
-            <h3>Resultados das campanhas</h3>
-            <p class="muted">Registre números quando tiver. Não é obrigatório para usar o Radar.</p>
-          </div>
-        </div>
-
-        <div class="stats results-stats">
-          <article class="stat-card"><span>Visualizações</span><strong id="totalViews">0</strong><small>Somatório informado</small></article>
-          <article class="stat-card"><span>Cliques</span><strong id="totalClicks">0</strong><small>Interesse no link</small></article>
-          <article class="stat-card"><span>Vendas</span><strong id="totalSales">0</strong><small>Conversões registradas</small></article>
-          <article class="stat-card"><span>Taxa de clique</span><strong id="clickRate">—</strong><small>Cliques ÷ visualizações</small></article>
-        </div>
-
-        <div class="results-layout">
-          <form id="metricForm" class="metric-form">
-            <h3>Registrar resultado</h3>
-            <label>Campanha<select name="campaign_id" id="metricCampaign" required><option value="">Selecione uma campanha</option></select></label>
-            <label>Data<input id="recordedAt" name="recorded_at" type="date" required></label>
-            <div class="form-row">
-              <label>Visualizações<input name="views" type="number" min="0" placeholder="Opcional"></label>
-              <label>Cliques<input name="clicks" type="number" min="0" placeholder="Opcional"></label>
-            </div>
-            <label>Vendas<input name="sales" type="number" min="0" placeholder="Opcional"></label>
-            <label>Observações<textarea name="notes" rows="2" placeholder="Ex.: vídeo publicado no Reels"></textarea></label>
-            <button class="primary" type="submit">Salvar resultado</button>
-          </form>
-
-          <div class="learning-card">
-            <p class="eyebrow">LEITURA DO RADAR</p>
-            <h3>O que estamos aprendendo</h3>
-            <p id="learningInsight">Ainda não há dados suficientes para aprender. Registre resultados quando quiser.</p>
-            <span class="confidence" id="confidenceLabel">Confiança inicial — poucos registros</span>
-          </div>
-        </div>
-
-        <div class="section-heading compact">
-          <div><p class="eyebrow">HISTÓRICO</p><h3>Registros recentes</h3></div>
-        </div>
-        <div id="resultsList" class="metric-list"><p class="muted">Nenhum resultado registrado.</p></div>
-      </section>
-
-      <footer>Radar Afiliados IA <span>•</span> Ferramenta pessoal de organização e análise</footer>
-    </main>
-  </div>
-
-  <dialog id="productDialog">
-    <form id="productForm" class="dialog-form">
-      <div class="dialog-head">
-        <div><p class="eyebrow">CATÁLOGO PESSOAL</p><h3>Adicionar produto</h3></div>
-        <button class="icon-button" type="button" data-close="productDialog" aria-label="Fechar">×</button>
-      </div>
-      <label>Nome do produto<input name="name" required maxlength="140" placeholder="Ex.: Mini triturador portátil"></label>
-      <label>Link do produto<input name="product_url" type="url" placeholder="https://..."></label>
-      <label>Seu link de afiliado<input name="affiliate_url" type="url" placeholder="Cole seu link de afiliado"></label>
-      <div class="form-row">
-        <label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label>
-        <label>Comissão (%)<input name="commission_percent" type="number" min="0" max="100" step="0.1"></label>
-      </div>
-      <label>Categoria<input name="category" placeholder="Ex.: Casa e cozinha"></label>
-      <label>Observações<textarea name="notes" rows="3" placeholder="Avaliações, diferencial, ideia de vídeo..."></textarea></label>
-      <button class="primary" type="submit">Salvar produto</button>
-    </form>
-  </dialog>
-
-  <dialog id="campaignDialog">
-    <form id="campaignForm" class="dialog-form">
-      <div class="dialog-head">
-        <div><p class="eyebrow">ESTÚDIO DE CAMPANHAS</p><h3>Nova campanha</h3></div>
-        <button class="icon-button" type="button" data-close="campaignDialog" aria-label="Fechar">×</button>
-      </div>
-      <label>Nome da campanha<input name="title" required maxlength="160" placeholder="Ex.: Demonstração do organizador"></label>
-      <label>Produto relacionado<select name="product_id" id="campaignProduct"><option value="">Sem produto vinculado</option></select></label>
-      <label>Gancho inicial<textarea name="hook" rows="2" placeholder="Ex.: Olha como isso resolve um problema comum..."></textarea></label>
-      <label>Estilo do vídeo<select name="style"><option>Demonstração com mãos</option><option>Unboxing sem rosto</option><option>Antes e depois</option><option>Detalhes em close</option><option>Comercial premium</option></select></label>
-      <label>Texto / legenda<textarea name="caption" rows="3" placeholder="Escreva ou cole a legenda da publicação"></textarea></label>
-      <button class="primary" type="submit">Salvar campanha</button>
-    </form>
-  </dialog>
-
-  <dialog id="studioDialog">
-    <div class="dialog-form studio-form">
-      <div class="dialog-head">
-        <div><p class="eyebrow">DIRETOR CRIATIVO · ESTÚDIO DE CRIAÇÃO</p><h3>Criador de conteúdo para Shopee Vídeo</h3></div>
-        <button class="icon-button" type="button" data-close="studioDialog" aria-label="Fechar">×</button>
-      </div>
-
-      <div class="studio-input-grid shopee-studio-grid">
-        <label class="wide upload-product-photo">📸 Envie uma foto ou print do produto
-          <input id="studioReferenceImage" type="file" accept="image/png,image/jpeg,image/webp">
-          <span class="tiny muted">Selecione a foto. A análise e a criação começam automaticamente. Até 4 MB.</span>
-        </label>
-        <div id="studioPhotoPreview" class="studio-photo-preview hidden" aria-live="polite"></div>
-        <label class="wide">Estilo (opcional)
-          <select id="studioStrategy"><option value="auto">✨ A IA escolhe a melhor estratégia</option><option value="persuasive">Persuasivo</option><option value="curiosity">Curiosidade</option><option value="demo">Demonstração</option><option value="desire">Desejo / aspiracional</option><option value="offer">Oferta / oportunidade</option><option value="creative">Criativo / inesperado</option><option value="premium">Premium / sofisticado</option></select>
-        </label>
-        <div class="hidden"><select id="studioProduct"><option value="">Sem produto vinculado</option></select><input id="freeProductName" maxlength="140"><textarea id="studioDetail"></textarea><select id="studioGoal"><option value="clicks">Gerar cliques</option></select><select id="studioTone"><option value="balanced">Equilibrado</option></select><select id="studioPlatform"><option value="Shopee Video">Shopee Video</option></select><select id="studioAngle"><option value="hands">Demonstração com mãos</option></select><input id="studioIntensity" type="range" min="1" max="5" value="4"><output id="persuasionValue">4/5</output></div>
-      </div>
-
-      <div class="ai-provider-row">
-        <label for="aiProvider">Como deseja gerar os textos?</label>
-        <select id="aiProvider">
-          <option value="chatgpt" selected>ChatGPT daqui — sem API externa</option>
-          <option value="local">Ollama no seu computador (offline)</option>
-          <option value="online">API online configurada (pode ter custos)</option>
-        </select>
-        <small>No modo ChatGPT, a IA local primeiro descreve a foto do produto. O Radar inclui essa análise no pedido para esta conversa; depois você cola a campanha JSON para importar. Sem API externa.</small>
-      </div>
-
-      <div class="studio-toolbar">
-        <button id="regenerateStudio" class="secondary" type="button">Nova ideia rápida</button>
-        <button id="generateContentAI" class="primary" type="button">✦ Criar pacote Shopee Video</button>
-        <button id="generateImageBtn" class="primary" type="button">Criar imagem promocional</button>
-      </div>
-
-      <div id="studioPreview" class="studio-preview"></div>
-
-      <section id="chatgptHandoff" class="chatgpt-handoff hidden">
-        <h4>Usar o ChatGPT desta conversa</h4>
-        <p>1. A IA local analisa a foto e inclui a descrição no pedido. Copie-o, envie nesta conversa e anexe a mesma foto para conferência.</p>
-        <button id="copyChatGPTPrompt" class="secondary" type="button">Copiar pedido para o ChatGPT</button>
-        <label for="chatgptResponse">2. Cole aqui a resposta JSON completa que eu devolver</label>
-        <textarea id="chatgptResponse" rows="9" spellcheck="false" placeholder="Cole aqui o JSON da campanha..."></textarea>
-        <button id="importChatGPTResponse" class="primary" type="button">Importar campanha para o Radar</button>
-        <p class="tiny muted">A geração acontece nesta conversa, não dentro do aplicativo. O Radar não envia dados para serviços externos nesse modo.</p>
-      </section>
-
-      <div id="imageResult" class="image-result hidden">
-        <div class="image-result-head"><b>Imagem da campanha</b><span id="imageStatus" class="muted">Pronta para gerar</span></div>
-        <img id="generatedCampaignImage" alt="Imagem publicitária gerada para a campanha">
-        <div class="studio-actions"><button id="downloadGeneratedImage" class="secondary" type="button">Baixar imagem</button></div>
-      </div>
-
-      <div class="studio-actions">
-        <button id="copyStudio" class="secondary" type="button">Copiar campanha</button>
-        <button id="downloadStudio" class="secondary" type="button">Baixar roteiro TXT</button>
-        <button id="saveStudio" class="primary" type="button">Salvar campanha</button>
-      </div>
-      <p class="tiny muted">O Diretor Criativo recomenda estratégias com base nas informações disponíveis. A imagem gerada deve ser conferida antes da publicação; envie uma foto real do produto para aumentar a fidelidade.</p>
-    </div>
-  </dialog>
-
-  <dialog id="savedCampaignDialog">
-    <div class="dialog-form">
-      <div class="dialog-head">
-        <h3>Material da campanha</h3>
-        <button class="icon-button" type="button" data-close="savedCampaignDialog">×</button>
-      </div>
-      <div id="savedCampaignContent"></div>
-    </div>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
-</body>
-</html>
+<header class="top">
+ <a class="brand" href="#" aria-label="Radar de Achadinhos"><span class="brand-icon">✦</span><span>chega aqui <b>achadinhos</b><small>RADAR DE OPORTUNIDADES</small></span></a>
+ <div class="top-right"><span class="local-pill"><i></i> Seus dados neste aparelho</span><button id="exportBtn" class="btn ghost">Exportar dados</button></div>
+</header>
+<main>
+<section class="welcome"><div><p class="eyebrow">ESCOLHA COM CRITÉRIO. DIVULGUE COM INTENÇÃO.</p><h1>Encontre o próximo <em>achadinho.</em></h1><p>Compare produtos, avalie o potencial e acompanhe o que merece virar vídeo.</p></div><div class="welcome-art" aria-hidden="true"><span>✦</span><b>BOA<br>ESCOLHA</b></div></section>
+<section class="stats">
+ <article><small>Produtos analisados</small><strong id="totalProducts">0</strong><span>no seu radar</span></article>
+ <article><small>Boas oportunidades</small><strong id="goodProducts">0</strong><span>nota geral a partir de 70</span></article>
+ <article><small>Para testar</small><strong id="testProducts">0</strong><span>em observação</span></article>
+</section>
+<section class="toolbar"><div><p class="eyebrow">SEU PAINEL</p><h2>Radar de produtos</h2></div><button id="addBtn" class="btn primary">＋ Cadastrar produto</button></section>
+<section class="filters">
+ <label class="search">⌕ <input id="search" placeholder="Buscar produto ou loja..."></label>
+ <select id="categoryFilter"><option value="">Todas as categorias</option><option>Casa e cozinha</option><option>Beleza</option><option>Eletrônicos</option><option>Organização</option><option>Moda</option><option>Pets</option><option>Ferramentas</option><option>Outros</option></select>
+ <select id="sort"><option value="score">Maior oportunidade</option><option value="commission">Maior comissão</option><option value="priceLow">Menor preço</option><option value="recent">Mais recentes</option></select>
+</section>
+<section id="productList" class="product-list"><div class="empty"><span>✦</span><h3>Seu radar começa aqui</h3><p>Cadastre um produto que encontrou na Shopee e avalie se vale seu tempo de divulgação.</p><button class="btn primary" data-add>Adicionar primeiro produto</button></div></section>
+<section class="guide"><div class="guide-icon">ⓘ</div><div><b>Como usar as notas</b><p>As pontuações são uma avaliação orientativa baseada nos dados que você informar — não são dados oficiais da Shopee nem previsão de vendas. Registre novas observações ao longo do tempo para comparar mudanças. Não sabe um dado? Deixe em branco.</p></div></section>
+<footer>Radar de Achadinhos <span>·</span> Ferramenta pessoal para organizar suas escolhas</footer>
+</main>
+<dialog id="productDialog"><form id="productForm" method="dialog">
+<div class="dialog-head"><div><p class="eyebrow">ADICIONAR AO RADAR</p><h2 id="dialogTitle">Cadastrar produto</h2></div><button type="button" class="close" data-close>×</button></div>
+<label>Nome do produto *<input name="name" required maxlength="140" placeholder="Ex.: Pote hermético de vidro"></label>
+<div class="two"><label>Categoria<select name="category"><option>Casa e cozinha</option><option>Beleza</option><option>Eletrônicos</option><option>Organização</option><option>Moda</option><option>Pets</option><option>Ferramentas</option><option>Outros</option></select></label><label>Loja / plataforma<input name="store" value="Shopee" placeholder="Shopee"></label></div>
+<label>Link do produto<input name="url" type="url" placeholder="https://..."></label>
+<label>Seu link de afiliado<input name="affiliate" type="url" placeholder="Cole seu link de afiliado"></label>
+<div class="two"><label>Preço (R$)<input name="price" type="number" min="0" step=".01" placeholder="Ex.: 39,90"></label><label>Comissão (%)<input name="commission" type="number" min="0" max="100" step=".1" placeholder="Se souber"></label></div>
+<div class="two"><label>Avaliação (0 a 5)<input name="rating" type="number" min="0" max="5" step=".1" placeholder="Ex.: 4,8"></label><label>Vendas exibidas<input name="sales" type="number" min="0" placeholder="Se informado"></label></div>
+<div class="two"><label>Concorrência percebida<select name="competition"><option value="2">Baixa</option><option value="1" selected>Média</option><option value="0">Alta</option></select></label><label>Apelo em vídeo<select name="video"><option value="2">Forte — demonstra bem</option><option value="1" selected>Médio</option><option value="0">Fraco / difícil mostrar</option></select></label></div>
+<label>Observações / diferenciais<textarea name="notes" rows="3" placeholder="O que chamou sua atenção? Algum detalhe real do anúncio?"></textarea></label>
+<p class="form-note">Os campos de avaliação são opcionais. A nota será calculada apenas como referência, sem inventar dados ausentes.</p>
+<div class="dialog-actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" type="submit">Salvar produto</button></div>
+</form></dialog>
+<dialog id="detailDialog"><div id="detailContent"></div></dialog>
+<script src="./app.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>
