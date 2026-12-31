@@ -317,6 +317,51 @@
           "traffic": "500+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T07:14:15Z",
+      "trends": [
+        {
+          "query": "brandin podziemski",
+          "traffic": "1000+"
+        },
+        {
+          "query": "yaxel lendeborg",
+          "traffic": "200+"
+        },
+        {
+          "query": "gui santos",
+          "traffic": "500+"
+        },
+        {
+          "query": "knicks",
+          "traffic": "500+"
+        },
+        {
+          "query": "reed sheppard",
+          "traffic": "100+"
+        },
+        {
+          "query": "eric dane",
+          "traffic": "100+"
+        },
+        {
+          "query": "previsão do tempo pelotas",
+          "traffic": "100+"
+        },
+        {
+          "query": "malevy leons",
+          "traffic": "500+"
+        },
+        {
+          "query": "golden state warriors",
+          "traffic": "2000+"
+        },
+        {
+          "query": "miles bridges",
+          "traffic": "2000+"
+        }
+      ]
     }
   ]
 }
