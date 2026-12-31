@@ -272,6 +272,51 @@
           "traffic": "2000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T03:57:09Z",
+      "trends": [
+        {
+          "query": "malevy leons",
+          "traffic": "200+"
+        },
+        {
+          "query": "miles bridges",
+          "traffic": "100+"
+        },
+        {
+          "query": "jaylen brown",
+          "traffic": "100+"
+        },
+        {
+          "query": "jabari smith jr.",
+          "traffic": "100+"
+        },
+        {
+          "query": "amen thompson",
+          "traffic": "100+"
+        },
+        {
+          "query": "alperen şengün",
+          "traffic": "100+"
+        },
+        {
+          "query": "chuck norris",
+          "traffic": "100+"
+        },
+        {
+          "query": "qual lua estamos hoje",
+          "traffic": "100+"
+        },
+        {
+          "query": "warriors vs rockets",
+          "traffic": "500+"
+        },
+        {
+          "query": "devin booker",
+          "traffic": "500+"
+        }
+      ]
     }
   ]
 }
