@@ -1,226 +1,210 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-31T09:54:53Z",
+  "captured_at": "2026-12-31T12:58:05Z",
   "count": 10,
   "trends": [
     {
-      "query": "previsão do tempo salvador",
+      "query": "receita de lentilha",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 01:30:00 -0800",
+      "published": "Thu, 31 Dec 2026 04:40:00 -0800",
+      "news": []
+    },
+    {
+      "query": "pablo escobar",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 04:30:00 -0800",
       "news": [
         {
-          "title": "Confira previsão do tempo para a virada do ano em Salvador e outras regiões da Bahia",
-          "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/30/confira-previsao-do-tempo-para-a-virada-do-ano-em-salvador-e-outras-regioes-da-bahia.ghtml",
+          "title": "Na prisão federal, Pablo Escobar de GO usa fralda e não se alimenta sozinho",
+          "url": "https://www.metropoles.com/distrito-federal/na-prisao-federal-pablo-escobar-de-go-usa-fralda-e-nao-se-alimenta-sozinho",
+          "source": "Metrópoles"
+        },
+        {
+          "title": "VÍDEOS: Bom Dia Goiás desta quarta-feira, 30 de dezembro de 2026",
+          "url": "https://g1.globo.com/go/goias/edicao/2026/12/30/videos-bom-dia-goias-desta-quarta-feira-30-de-dezembro-de-2026.ghtml",
           "source": "G1"
         },
         {
-          "title": "Calor de até 39°C e possibilidade de temporais marcam a chegada de 2027 na Bahia",
-          "url": "https://www.correio24horas.com.br/minha-bahia/calor-de-ate-39c-e-possibilidade-de-temporais-marcam-a-chegada-de-2027-na-bahia-1226",
-          "source": "Jornal Correio"
-        },
-        {
-          "title": "Calor continua em Salvador, mas chuva marca a chegada de 2027; veja a previsão",
-          "url": "https://www.metro1.com.br/noticias/cidade/193594,calor-continua-em-salvador-mas-chuva-marca-a-chegada-de-2027-veja-a-previsao",
-          "source": "Rádio Metrópole"
+          "title": "Juiz da Justiça Federal determina retorno de Engri Júnior a presídio em Goiás",
+          "url": "https://www.diariogoianiense.com.br/noticia/juiz-da-justica-federal-determina-retorno-de-engri-junior-a-presidio-em-goias",
+          "source": "Diário Goianiense"
         }
       ]
     },
     {
-      "query": "assai",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 01:10:00 -0800",
-      "news": [
-        {
-          "title": "Dono do Pão de Açúcar obtém desconto de R$ 7,8 bi em dívidas com a União",
-          "url": "https://economia.uol.com.br/noticias/reuters/2026/12/30/gpa-faz-acordo-que-garante-desconto-de-76-em-dividas-federais-de-r103-bi.htm",
-          "source": "UOL Economia"
-        },
-        {
-          "title": "Grupo Pão de Açúcar fecha acordo de R$ 10,2 bi e terá desconto de 61% em dívida com a União",
-          "url": "https://www.cnnbrasil.com.br/economia/money/negocios/grupo-pao-de-acucar-fecha-acordo-de-r-102-bi-e-tera-desconto-de-61-em-divida-com-a-uniao/",
-          "source": "CNN Brasil"
-        },
-        {
-          "title": "Assaí diz que aceitou ser fiador do GPA para evitar anos de incerteza jurídica",
-          "url": "https://valor.globo.com/empresas/noticia/2026/12/30/assa-diz-que-aceitou-ser-fiador-do-gpa-para-evitar-anos-de-incerteza-jurdica.ghtml",
-          "source": "Valor Econômico"
-        }
-      ]
-    },
-    {
-      "query": "central coast mariners x melbourne city",
+      "query": "al ettifaq",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 01:10:00 -0800",
+      "published": "Thu, 31 Dec 2026 04:30:00 -0800",
       "news": [
         {
-          "title": "ALW REPORT: Central Coast 0-1 City",
-          "url": "https://melbournecityfc.com.au/news/20261231-alw-report/",
-          "source": "Melbourne City"
+          "title": "How to get Al Nassr FC vs Al-Ettifaq tickets: Saudi Pro League prices, fixture information, last-minute sales & more",
+          "url": "https://www.goal.com/en-za/tickets-travel/match/al-nassr-fc-al-ettifaq-tickets/A~blt19ba96cd659a8298",
+          "source": "Goal.com"
         },
         {
-          "title": "Alexia Karrys-Stahl | Post-Match Interview | Central Coast Mariners v Melbourne City | A-League Women | 1 Jan 2027",
-          "url": "https://aleagues.com.au/videos/id/alexia-karrys-stahl-post-match-interview-central-coast-mariners-v-melbourne-city/6410345732112/",
-          "source": "A-Leagues"
-        },
-        {
-          "title": "City prevail over Mariners thanks to ALW super sub",
-          "url": "https://www.portnews.com.au/story/9415879/city-prevail-over-mariners-thanks-to-alw-super-sub/",
-          "source": "Port Macquarie News"
-        }
-      ]
-    },
-    {
-      "query": "tornado",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 01:10:00 -0800",
-      "news": [
-        {
-          "title": "Defesa Civil de Chapecó teve sua melhor estrutura e maior desafio em 2026",
-          "url": "https://www.chapeco.sc.gov.br/noticia/13355/defesa-civil-de-chapeco-teve-sua-melhor-estrutura-e-maior-desafio-em-2026",
-          "source": "Prefeitura de Chapecó"
-        },
-        {
-          "title": "Considerado o maior evento climático em 50 anos, tornado F2 deixa R$ 39 milhões em prejuízos e afeta mais de 7 mil pessoas em SC",
-          "url": "https://ndmais.com.br/tempo/considerado-o-maior-evento-climatico-em-50-anos-tornado-f2-deixa-r-39-milhoes-em-prejuizos-e-afeta-mais-de-7-mil-pessoas-em-chapeco/",
-          "source": "ND Mais"
-        },
-        {
-          "title": "Entre investimentos e tornado histórico, Defesa Civil de Chapecó encerra ano com mais de 2,5 mil atendimentos",
-          "url": "https://clicrdc.com.br/chapeco/entre-investimentos-e-tornado-historico-defesa-civil-de-chapeco-encerra-ano-com-mais-de-25-mil-atendimentos/",
-          "source": "ClicRDC"
-        }
-      ]
-    },
-    {
-      "query": "botafogo de futebol e regatas",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 01:10:00 -0800",
-      "news": [
-        {
-          "title": "Ziyech pode deixar o Botafogo e retornar ao Marrocos",
-          "url": "https://odia.ig.com.br/esporte/botafogo/2026/12/7335714-ziyech-pode-deixar-o-botafogo-e-retornar-ao-marrocos.html",
-          "source": "O Dia"
-        },
-        {
-          "title": "Ziyech recebe sondagens da Rússia e do Oriente Médio para deixar o Botafogo",
-          "url": "https://www.fogaonet.com/noticias-do-botafogo/ziyech-recebe-sondagens-russia-oriente-medio-deixar-botafogo/",
-          "source": "FogãoNET"
-        },
-        {
-          "title": "Ziyech pode deixar o Botafogo e voltar ao futebol marroquino, diz portal",
-          "url": "https://www.fogaonet.com/noticias-do-botafogo/ziyech-pode-deixar-o-botafogo-e-voltar-ao-futebol-marroquino-diz-portal/",
-          "source": "FogãoNET"
-        }
-      ]
-    },
-    {
-      "query": "globo ao vivo",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 01:00:00 -0800",
-      "news": [
-        {
-          "title": "Novas temporadas de Arcanjo Renegado e Emergência 53, Paraíso Perdido e mais: as novidades do Globoplay para 2027",
-          "url": "https://gshow.globo.com/globoplay/noticia/novas-temporadas-de-arcanjo-renegado-e-emergencia-53-paraiso-perdido-e-mais-as-novidades-do-globoplay-para-2027.ghtml",
-          "source": "Gshow"
-        },
-        {
-          "title": "Globo desengaveta em janeiro novela esquecida com Murilo Benício nunca reprisada",
-          "url": "https://resumodasnovelas.ig.com.br/globo-desengaveta-em-janeiro-novela-esquecida-com-murilo-benicio-nunca-reprisada/",
-          "source": "Portal iG"
-        },
-        {
-          "title": "Globoplay abre 2027 com grandes novidades",
-          "url": "https://www.bastidoresdatv.com.br/televisao/globoplay-abre-2027-com-grandes-novidades",
-          "source": "Bastidores da TV"
-        }
-      ]
-    },
-    {
-      "query": "oswaldo eustáquio",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 01:00:00 -0800",
-      "news": [
-        {
-          "title": "Lulinha sofre derrota na Justiça da Espanha em ação contra Oswaldo Eustáquio",
-          "url": "https://www.gazetadopovo.com.br/republica/lulinha-sofre-derrota-na-justica-da-espanha-em-acao-contra-oswaldo-eustaquio/",
-          "source": "Gazeta do Povo"
-        },
-        {
-          "title": "Juíza espanhola arquiva queixa-crime de Lulinha contra Oswaldo Eustáquio",
-          "url": "https://sentidohorario.com.br/juiza-espanhola-arquiva-queixa-crime-de-lulinha-contra-oswaldo-eustaquio/",
-          "source": "sentidohorario.com.br"
-        },
-        {
-          "title": "Justiça da Espanha arquiva ação de Lulinha contra Oswaldo Eustáquio",
-          "url": "https://www.poder360.com.br/poder-internacional/justica-da-espanha-arquiva-acao-de-lulinha-contra-oswaldo-eustaquio/",
-          "source": "Poder360"
-        }
-      ]
-    },
-    {
-      "query": "dalai-lama",
-      "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 00:50:00 -0800",
-      "news": [
-        {
-          "title": "New Dune film to be released in China despite cancellation of premiere",
-          "url": "https://www.bbc.com/news/articles/cvzeede52dldo",
-          "source": "BBC"
-        },
-        {
-          "title": "'Dune: Part Three' opens in China with contentious robe inspired by Dalai Lama intact",
-          "url": "https://www.reuters.com/lifestyle/dune-part-three-opens-china-with-contentious-robe-inspired-by-dalai-lama-intact-2026-12-31/",
-          "source": "Reuters"
-        },
-        {
-          "title": "‘Dune: Part Three’ set to hit Chinese theaters despite backlash over Dalai Lama comment",
-          "url": "https://www.nbcnews.com/world/asia/dune-part-three-set-release-china-previews-canceled-dalai-lama-rcna617008",
-          "source": "NBC News"
-        }
-      ]
-    },
-    {
-      "query": "inteligência artificial",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 00:30:00 -0800",
-      "news": [
-        {
-          "title": "Chefe de IA da Meta pede desculpas após chamar humanos de 'retardados' que serão substituídos pela IA",
-          "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/30/chefe-de-ia-da-meta-pede-desculpas-apos-chamar-humanos-de-retardados-que-serao-substituidos-pela-ia.ghtml",
-          "source": "O GLOBO"
-        },
-        {
-          "title": "Aline Sordili: Áudio vazado de chefe da Meta expõe o risco de delegar decisões à IA",
-          "url": "https://economia.uol.com.br/colunas/aline-sordili/2026/12/30/audio-vazado-de-chefe-da-meta-expoe-o-risco-de-delegar-decisoes-a-ia.htm",
-          "source": "UOL Economia"
-        },
-        {
-          "title": "Quem é Alexandr Wang? Entenda a polêmica envolvendo o chefe de IA da Meta",
-          "url": "https://veja.abril.com.br/tecnologia/quem-e-alexandr-wang-entenda-a-polemica-envolvendo-o-chefe-de-ia-da-meta/",
+          "title": "Jogos de hoje, quinta-feira, 31 de dezembro: onde assistir futebol ao vivo e horários",
+          "url": "https://veja.abril.com.br/esporte/jogos-de-hoje-quinta-feira-31-de-dezembro-onde-assistir-futebol-ao-vivo-e-horarios/",
           "source": "VEJA"
+        },
+        {
+          "title": "Youssef En-Nesyri leva a melhor na disputa com Ilenikhena por decisão do técnico do Al-Ittihad",
+          "url": "https://www.goal.com/br/not%C3%ADcias/youssef-en-nesyri-leva-a-melhor-na-disputa-com-ilenikhena-por-decisao-do-tecnico-do-al-ittihad/bltbe8dce9c8d0c45ba",
+          "source": "Goal.com"
         }
       ]
     },
     {
-      "query": "cubanos",
-      "traffic": "1000+",
-      "published": "Thu, 31 Dec 2026 00:20:00 -0800",
+      "query": "al-ettifaq x al feiha",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
       "news": [
         {
-          "title": "Por que Trump terá dificuldade para replicar em Cuba o que fez na Venezuela",
-          "url": "https://g1.globo.com/mundo/noticia/2026/12/31/por-que-trump-tera-dificuldade-para-replicar-em-cuba-o-que-fez-na-venezuela.ghtml",
-          "source": "G1"
+          "title": "Jogos de hoje, quinta-feira, 31 de dezembro: onde assistir futebol ao vivo e horários",
+          "url": "https://veja.abril.com.br/esporte/jogos-de-hoje-quinta-feira-31-de-dezembro-onde-assistir-futebol-ao-vivo-e-horarios/",
+          "source": "VEJA"
         },
         {
-          "title": "CIA avalia que drones cubanos não alcançam território dos EUA",
-          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/31/cia-avalia-que-drones-cubanos-nao-alcancam-territorio-dos-eua.ghtm",
+          "title": "Youssef En-Nesyri leva a melhor na disputa com Ilenikhena por decisão do técnico do Al-Ittihad",
+          "url": "https://www.goal.com/br/not%C3%ADcias/youssef-en-nesyri-leva-a-melhor-na-disputa-com-ilenikhena-por-decisao-do-tecnico-do-al-ittihad/bltbe8dce9c8d0c45ba",
+          "source": "Goal.com"
+        },
+        {
+          "title": "Futebol Hoje na TV (31/12): Jogos Ao Vivo – Quinta – Onde Assistir e Horários",
+          "url": "https://mantosdofutebol.com.br/2026/12/futebol-hoje-na-tv-31-12-jogos-ao-vivo-quinta-onde-assistir-e-horarios/",
+          "source": "Mantos do Futebol"
+        }
+      ]
+    },
+    {
+      "query": "kaio césar",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Vasco pode assinar com queridinho da torcida do Corinthians",
+          "url": "https://www.terra.com.br/esportes/vasco/vasco-pode-assinar-com-queridinho-da-torcida-do-corinthians,5dfd83c62ca36f28a29d708dec3fd3167a7cn66s.html",
+          "source": "Terra"
+        },
+        {
+          "title": "Vasco segue tentando contratar Kaio César e Matheus Gonçalves",
+          "url": "https://www.netvasco.com.br/n/399011/vasco-segue-tentando-contratar-kaio-cesar-e-matheus-goncalves",
+          "source": "netvasco"
+        },
+        {
+          "title": "Rennes sonda Kaio César: Al-Hilal pede 6 milhões e 50%",
+          "url": "https://www.tufutbolero.com/pt/noticias/rennes-sonda-kaio-cesar-al-hilal-pede-6-milhoes-e-50-20d950",
+          "source": "Tu Futbolero"
+        }
+      ]
+    },
+    {
+      "query": "rei da america 2026",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; veja lista",
+          "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/paredes-supera-messi-e-dupla-do-palmeiras-e-e-eleito-rei-da-america-veja-lista.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Palmeiras põe 6 em time ideal do Rei da América e fica a um de recorde do Botafogo; veja a seleção do ano",
+          "url": "https://www.espn.com.br/futebol/palmeiras/artigo/_/id/17690105/palmeiras-poe-6-em-time-ideal-do-rei-da-america-e-fica-a-um-de-recorde-do-botafogo-veja-a-selecao-do-ano",
+          "source": "ESPN Brasil"
+        },
+        {
+          "title": "Paredes supera palmeirenses e leva prêmio de Rei da América",
+          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/31/paredes-supera-messi-e-leva-premio-de-rei-da-america.ghtm",
+          "source": "UOL"
+        }
+      ]
+    },
+    {
+      "query": "posse do lula",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
+      "news": [
+        {
+          "title": "PF mobiliza agentes em todo o País para evitar ameaças e atos violentos na posse de Lula",
+          "url": "https://noticias.uol.com.br/ultimas-noticias/agencia-estado/2026/12/30/pf-mobiliza-agentes-em-todo-o-pais-para-evitar-ameacas-e-atos-violentos-na-posse-de-lula.htm",
           "source": "UOL Notícias"
         },
         {
-          "title": "Marcello D'Angelo | EUA bombardeiam Havana e implodem o multilateralismo",
-          "url": "https://www.poder360.com.br/opiniao/eua-bombardeiam-havana-e-implodem-o-multilateralismo/",
-          "source": "Poder360"
+          "title": "Lula Tetra: uma multidão a caminho de Brasília para celebrar a posse",
+          "url": "https://pt.org.br/lula-tetra-uma-multidao-a-caminho-de-brasilia-para-celebrar-a-posse/",
+          "source": "Partido dos Trabalhadores"
+        },
+        {
+          "title": "Posse: PRF fará operação para acompanhar 2 mil caravanas que chegam ao DF",
+          "url": "https://www.metropoles.com/distrito-federal/posse-de-lula-prf-fara-operacao-para-acompanhar-caravanas-que-chegam-ao-df",
+          "source": "Metrópoles"
+        }
+      ]
+    },
+    {
+      "query": "nova zelandia",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 04:10:00 -0800",
+      "news": [
+        {
+          "title": "Já é 2027 na Nova Zelândia: Oceania comemora a chegada do Ano Novo",
+          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/31/ja-e-2027-na-oceania-kiribati-e-primeira-nacao-a-receber-o-ano-novo.ghtm",
+          "source": "UOL Notícias"
+        },
+        {
+          "title": "Já é 2027 na Austrália! Veja imagens de queima de fogos na Oceania",
+          "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/12/31/ja-e-2027-na-australia-veja-imagens-de-queima-de-fogos-na-oceania.ghtml",
+          "source": "O GLOBO"
+        },
+        {
+          "title": "Kiribati é o primeiro país a celebrar chegada de 2027",
+          "url": "https://www.cnnbrasil.com.br/internacional/kiribati-e-o-primeiro-pais-a-celebrar-chegada-de-2027/",
+          "source": "CNN Brasil"
+        }
+      ]
+    },
+    {
+      "query": "concurso unificado mg",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 04:10:00 -0800",
+      "news": [
+        {
+          "title": "Edital Unificado MG SAIU! 307 vagas para níveis médio e superior",
+          "url": "https://blog.grancursosonline.com.br/concurso-unificado-mg-edital-publicado-2026/",
+          "source": "Blog Gran Cursos Online"
+        },
+        {
+          "title": "Concurso Unificado MG: 307 vagas com edital publicado",
+          "url": "https://www.monsterconcursos.com.br/blog/concurso-concurso-unificado-mg-mg-2027",
+          "source": "Monster Concursos"
+        },
+        {
+          "title": "Edital Unificado MG 2027: 307 vagas na área ambiental!",
+          "url": "https://concursos.estrategia.com/portal/concurso-unificado-mg-2027-edital-publicado/",
+          "source": "Estratégia Concursos"
+        }
+      ]
+    },
+    {
+      "query": "acougue",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 04:00:00 -0800",
+      "news": [
+        {
+          "title": "Painel S.A.: Ofertas de Carnaval caíram e de açougue subiram em 2026",
+          "url": "https://www1.folha.uol.com.br/colunas/painelsa/2026/12/ofertas-de-carnaval-cairam-e-de-acougue-subiram-em-2026.shtml",
+          "source": "Folha de S.Paulo"
+        },
+        {
+          "title": "Varejo amplia ofertas em 27,2% em 2026, aponta Shopping Brasil",
+          "url": "https://gironews.com/negocios/varejo-amplia-ofertas-em-272-em-2026-aponta-shopping-brasil/",
+          "source": "Giro News"
+        },
+        {
+          "title": "A carne que muita gente pede para moer inteira no açougue, mas que também rende cortes para fazer na churrasqueira, segundo açougueiro",
+          "url": "https://portal6.com.br/2026/12/30/a-carne-que-muita-gente-pede-para-moer-inteira-no-acougue-mas-que-tambem-rende-cortes-para-fazer-na-churrasqueira-segundo-acougueiro/",
+          "source": "Portal 6"
         }
       ]
     }

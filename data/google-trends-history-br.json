@@ -407,6 +407,51 @@
           "traffic": "1000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T12:58:05Z",
+      "trends": [
+        {
+          "query": "receita de lentilha",
+          "traffic": "100+"
+        },
+        {
+          "query": "pablo escobar",
+          "traffic": "100+"
+        },
+        {
+          "query": "al ettifaq",
+          "traffic": "100+"
+        },
+        {
+          "query": "al-ettifaq x al feiha",
+          "traffic": "500+"
+        },
+        {
+          "query": "kaio césar",
+          "traffic": "200+"
+        },
+        {
+          "query": "rei da america 2026",
+          "traffic": "200+"
+        },
+        {
+          "query": "posse do lula",
+          "traffic": "100+"
+        },
+        {
+          "query": "nova zelandia",
+          "traffic": "500+"
+        },
+        {
+          "query": "concurso unificado mg",
+          "traffic": "100+"
+        },
+        {
+          "query": "acougue",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }
