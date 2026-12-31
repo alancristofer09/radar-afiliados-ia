@@ -362,6 +362,51 @@
           "traffic": "2000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T09:54:53Z",
+      "trends": [
+        {
+          "query": "previsão do tempo salvador",
+          "traffic": "100+"
+        },
+        {
+          "query": "assai",
+          "traffic": "200+"
+        },
+        {
+          "query": "central coast mariners x melbourne city",
+          "traffic": "100+"
+        },
+        {
+          "query": "tornado",
+          "traffic": "100+"
+        },
+        {
+          "query": "botafogo de futebol e regatas",
+          "traffic": "100+"
+        },
+        {
+          "query": "globo ao vivo",
+          "traffic": "100+"
+        },
+        {
+          "query": "oswaldo eustáquio",
+          "traffic": "100+"
+        },
+        {
+          "query": "dalai-lama",
+          "traffic": "500+"
+        },
+        {
+          "query": "inteligência artificial",
+          "traffic": "200+"
+        },
+        {
+          "query": "cubanos",
+          "traffic": "1000+"
+        }
+      ]
     }
   ]
 }
