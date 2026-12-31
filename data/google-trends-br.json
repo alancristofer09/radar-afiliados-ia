@@ -1,201 +1,226 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-31T15:53:32Z",
+  "captured_at": "2026-12-31T18:52:02Z",
   "count": 10,
   "trends": [
     {
-      "query": "jj gabriel",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 07:30:00 -0800",
-      "news": [
-        {
-          "title": "JJ Gabriel: Real Madrid ‘Finalize’ First January Transfer With Man Utd for Unexpected Fee",
-          "url": "https://www.si.com/soccer/jj-gabriel-real-madrid-transfer-man-utd-unexpected-fee",
-          "source": "Sports Illustrated"
-        },
-        {
-          "title": "No early spotlight: Mourinho maps out a different path for Real Madrid's new signing",
-          "url": "https://www.goal.com/en-in/news/no-early-spotlight-mourinho-maps-out-a-different-path-for-real-madrid-s-new-signing/bltafed60b50c35ffe7",
-          "source": "Goal.com"
-        },
-        {
-          "title": "Real Madrid willing to pay above standard compensation for Man United talent",
-          "url": "https://www.caughtoffside.com/2026/12/27/real-madrid-willing-to-pay-compensation-man-united-talent/",
-          "source": "CaughtOffside"
-        }
-      ]
-    },
-    {
-      "query": "ice",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 07:30:00 -0800",
-      "news": [
-        {
-          "title": "Mortes sob custódia do ICE chegam a 33 em 2026 e geram preocupação",
-          "url": "https://braziliantimes.com/imigracao/mortes-sob-custodia-do-ice-chegam-a-33-em-2026-e-geram-preocupacao",
-          "source": "Brazilian Times"
-        }
-      ]
-    },
-    {
-      "query": "réveillon de copacabana",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
-      "news": [
-        {
-          "title": "Réveillon 2027 em Copacabana: veja como chegar, onde assistir aos shows, o que é proibido e as mudanças no trânsito",
-          "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/reveillon-2027-em-copacabana-veja-como-chegar-onde-assistir-aos-shows-o-que-e-proibido-e-as-mudancas-no-transito.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Maior do mundo, Réveillon de Copacabana mobiliza cerca de 3 mil trabalhadores",
-          "url": "https://veja.abril.com.br/brasil/maior-do-mundo-reveillon-de-copacabana-mobiliza-cerca-de-3-mil-trabalhadores/",
-          "source": "VEJA"
-        },
-        {
-          "title": "Operação de transportes para o Réveillon inclui reforço da frota de ônibus, entre outras ações",
-          "url": "https://prefeitura.rio/noticias/operacao-de-transportes-para-o-reveillon-inclui-reforco-da-frota-de-onibus-entre-outras-acoes/",
-          "source": "Prefeitura da Cidade do Rio de Janeiro"
-        }
-      ]
-    },
-    {
-      "query": "manuel cuesta morúa",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
-      "news": [
-        {
-          "title": "Regime de Cuba muda detenção de líder opositor para prisão domiciliar após ataques dos EUA",
-          "url": "https://www1.folha.uol.com.br/mundo/2026/12/regime-de-cuba-muda-detencao-de-lider-opositor-para-prisao-domiciliar-apos-ataques-dos-eua.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Cuba solta líder opositor detido após ataque dos EUA; ONG diz que ele seguirá em prisão domiciliar",
-          "url": "https://g1.globo.com/mundo/noticia/2026/12/31/cuba-liberta-lider-opositor.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Filho de opositor cubano diz que ainda não tem ‘provas de vida’ do pai após prisão",
-          "url": "https://www.estadao.com.br/internacional/filho-de-opositor-cubano-diz-que-ainda-nao-tem-provas-de-vida-do-pai-apos-prisao/",
-          "source": "Estadão"
-        }
-      ]
-    },
-    {
-      "query": "iván angulo",
+      "query": "luca",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 10:30:00 -0800",
       "news": [
         {
-          "title": "Jogador com apenas uma partida pelo Cruzeiro fecha com time russo",
-          "url": "https://noataque.com.br/noticia/2026/12/31/jogador-com-apenas-uma-partida-pelo-cruzeiro-fecha-com-time-russo/",
-          "source": "No Ataque"
-        }
-      ]
-    },
-    {
-      "query": "ana de armas",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
-      "news": [
-        {
-          "title": "Ana de Armas and Keanu Reeves’ (Very) R-Rated Thriller Officially Hits Free Streaming",
-          "url": "https://collider.com/ana-de-armas-exposed-free-streaming-plex-january-2027/",
-          "source": "Collider"
+          "title": "Luca de Meo, Kering CEO, Apologizes for Saying Clients Were Milked ‘Like Cows’",
+          "url": "https://www.nytimes.com/2026/12/30/style/luca-de-meo-kering-gucci-customers.html",
+          "source": "The New York Times"
         },
         {
-          "title": "Ana de Armas and Keanu Reeves’ R-Rated 99-Minute Erotic Thriller Is Free to Stream",
-          "url": "https://www.polygon.com/ana-de-armas-keanu-reeves-movies-knock-knock-free-stream-pluto-tv-december-2026/",
-          "source": "Polygon.com"
+          "title": "Some loyal Gucci customers shun brand as company stands by CEO",
+          "url": "https://www.reuters.com/business/retail-consumer/some-loyal-gucci-customers-shun-brand-company-stands-by-ceo-2026-12-31/",
+          "source": "Reuters"
+        },
+        {
+          "title": "Kering CEO's 'milk like cows' comment exposes the luxury industry's biggest problem",
+          "url": "https://finance.yahoo.com/markets/article/kering-ceos-milk-like-cows-comment-exposes-the-luxury-industrys-biggest-problem-133603622.html",
+          "source": "Yahoo Finance"
         }
       ]
     },
     {
-      "query": "fogos",
+      "query": "stablecoin",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 10:30:00 -0800",
       "news": [
         {
-          "title": "Fogos de artifício com barulho são proibidos no Alto Tietê; veja regras e multas",
-          "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/31/fogos-de-artificio-com-barulho-sao-proibidos-no-alto-tiete-veja-regras-e-multas.ghtml",
+          "title": "New York State Department of Financial Services Adopts Regulations Building on Nation-Leading Stablecoin Regulatory Framework",
+          "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261230",
+          "source": "DFS.NY.gov"
+        },
+        {
+          "title": "New York Finalizes Stablecoin Rules Under GENIUS Act, Effective January 18",
+          "url": "https://finance.biggo.com/news/a01140f2-af73-48a3-a3e4-f4a71ffdd3e2",
+          "source": "BigGo Finance"
+        },
+        {
+          "title": "120th Congress to Convene, Treasury Issues GENIUS Act Final Rule, OCC Considers Revising Operational Backstop Requirement and SEC Rescinds Trade-Through Rule",
+          "url": "https://www.jdsupra.com/legalnews/120th-congress-to-convene-treasury-3714322/",
+          "source": "JD Supra"
+        }
+      ]
+    },
+    {
+      "query": "sargento",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 10:20:00 -0800",
+      "news": [
+        {
+          "title": "Sargento da PM é morto a tiros após discussão em bar em Maceió; dois são presos",
+          "url": "https://g1.globo.com/al/alagoas/noticia/2026/12/31/sargento-da-pm-e-morto-a-tiros-apos-discussao-em-bar-em-maceio-dois-sao-presos.ghtml",
           "source": "G1"
         },
         {
-          "title": "Prefeitura reforça proibição de fogos com estampido e orienta população sobre a legislação",
-          "url": "https://www.cuiaba.mt.gov.br/noticias/prefeitura-reforca-proibicao-de-fogos-com-estampido-e-orienta-populacao-sobre-a-legislacao",
-          "source": "Prefeitura de Cuiabá"
-        },
-        {
-          "title": "Celebrar com respeito - Folha de Londrina",
-          "url": "https://www.folhadelondrina.com.br/opiniao/celebrar-com-respeito-3330751e.html",
-          "source": "Folha de Londrina"
-        }
-      ]
-    },
-    {
-      "query": "suspeito",
-      "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 07:10:00 -0800",
-      "news": [
-        {
-          "title": "Polícia faz força-tarefa para prender suspeito de matar empresário em Itumbiara",
-          "url": "https://g1.globo.com/go/goias/videos-bom-dia-go/video/policia-faz-forca-tarefa-para-prender-suspeito-de-matar-empresario-em-itumbiara-15374720.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Empresário citado no caso do secretário que matou os próprios filhos é assassinado em Itumbiara",
-          "url": "https://www.jornalopcao.com.br/ultimas-noticias/empresario-citado-no-caso-do-secretario-que-matou-os-proprios-filhos-e-assassinado-em-itumbiara-908871/",
-          "source": "Jornal Opção"
-        },
-        {
-          "title": "Empresário citado em homicídio de netos de prefeito é morto a tiros",
-          "url": "https://www.metropoles.com/distrito-federal/na-mira/empresario-citado-em-homicidio-de-netos-de-prefeito-e-morto-a-tiros",
+          "title": "Sargento da PM é assassinado a tiros após discussão em bar de Alagoas",
+          "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/sargento-da-pm-e-assassinado-a-tiros-apos-discussao-em-bar-de-alagoas",
           "source": "Metrópoles"
+        },
+        {
+          "title": "Dois homens são presos suspeitos de matar sargento da polícia militar com a própria arma",
+          "url": "https://www.tnh1.com.br/videos/single-de-video/vid/dois-homens-sao-presos-suspeitos-de-matar-sargento-da-policia-militar-com-a-propria-arma-jWdGoaF5AI8/",
+          "source": "TNH1"
         }
       ]
     },
     {
-      "query": "delação premiada",
-      "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 07:00:00 -0800",
+      "query": "farmnews",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 10:10:00 -0800",
       "news": [
         {
-          "title": "Josmar Jozino: Preso do alto escalão do PCC faz delação e pode virar o 'novo Gritzbach'",
-          "url": "https://noticias.uol.com.br/colunas/josmar-jozino/2026/12/31/preso-do-alto-escalao-do-pcc-faz-delacao-e-pode-virar-o-novo-gritzbach.htm",
+          "title": "Preço do boi gordo, bezerro, milho e soja em 2026",
+          "url": "https://farmnews.com.br/mercado/preco-do-boi-gordo-bezerro-milho-e-soja-em-2026/",
+          "source": "Farmnews"
+        },
+        {
+          "title": "Sessão de quarta-feira na plataforma Agrobrazil apontou para avanço na cotação média de São Paulo e do Pará",
+          "url": "https://www.noticiasagricolas.com.br/analises/boi-agrobrazil/433736-sessao-de-quarta-feira-na-plataforma-agrobrazil-apontou-para-avanco-na-cotacao-media-de-sao-paulo-e-do-para.html",
+          "source": "Notícias Agrícolas"
+        },
+        {
+          "title": "2027 de cotações elevadas para boi gordo e animais de reposição",
+          "url": "https://www.correiodopovo.com.br/not%C3%ADcias/rural/2027-de-cotacoes-elevadas-para-boi-gordo-e-animais-de-reposicao-1.1776841",
+          "source": "Correio do Povo"
+        }
+      ]
+    },
+    {
+      "query": "hornets vs spurs",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 10:10:00 -0800",
+      "news": [
+        {
+          "title": "Spurs vs Hornets — 𝗟𝗶𝘃𝗲 NBA Streaming Coverage",
+          "url": "https://steady.page/en/san-antonio-spurs-charlotte-hornets/posts/84237a0d-66a5-49f8-b29f-a8dab8f3684a",
+          "source": "Steady"
+        },
+        {
+          "title": "Stephon Castle Reveals Secret to Spurs' Winning Streak",
+          "url": "https://sports.yahoo.com/nba/articles/stephon-castle-reveals-secret-spurs-135020307.html",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "It’s time for Basketball: San Antonio Spurs at Charlotte Hornets",
+          "url": "https://www.poundingtherock.com/spurs-discussion-threads/113020/its-time-for-basketball-san-antonio-spurs-at-charlotte-hornets",
+          "source": "Pounding The Rock"
+        }
+      ]
+    },
+    {
+      "query": "joaquín freitas",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 10:10:00 -0800",
+      "news": [
+        {
+          "title": "Freitas revela que tenta imitar Pedro nos treinos do Flamengo: \"Tenho aprendido muito\"",
+          "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/29/freitas-revela-que-tenta-imitar-pedro-nos-treinos-do-flamengo-tenho-aprendido-muito.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Joaquín Freitas revela bastidores da chegada ao Flamengo e sonha com título da Libertadores",
+          "url": "https://www.flamengo.com.br/noticias/futebol/joaquin-freitas-revela-bastidores-da-chegada-ao-flamengo-e-sonha-com-titulo-da-libertadores",
+          "source": "Clube de Regatas do Flamengo"
+        },
+        {
+          "title": "Atacante revela inspiração em Pedro: “A gente tenta imitar”",
+          "url": "https://www.cartacapital.com.br/esporte/atacante-revela-inspiracao-em-pedro-a-gente-tenta-imitar/",
+          "source": "CartaCapital"
+        }
+      ]
+    },
+    {
+      "query": "loteria federal",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 10:00:00 -0800",
+      "news": [
+        {
+          "title": "Dose dupla: Loteria Federal 6128 repete lotéricas no 1º e no 2º prêmios; veja os bilhetes",
+          "url": "https://costanorte.com.br/loterias/dose-dupla-loteria-federal-6128-repete-lotericas-no-1-e-no-2-premios-veja-os-bilhetes.html",
+          "source": "Costa Norte"
+        },
+        {
+          "title": "Veja o resultado da Loteria Federal de hoje 6129 quarta-feira (30/12/26)",
+          "url": "https://www.dci.com.br/financas/loterias/loteria-federal/veja-o-resultado-da-loteria-federal-de-hoje-6129-quarta-feira-30-12-26/",
+          "source": "Jornal DCI"
+        },
+        {
+          "title": "Primeiro sorteio da Loteria Federal de 2027 acontece em Janeiro",
+          "url": "https://www.tudoemdia.com/loteria-federal-6129-sorteio-janeiro",
+          "source": "Tudo em Dia"
+        }
+      ]
+    },
+    {
+      "query": "centrão",
+      "traffic": "5000+",
+      "published": "Thu, 31 Dec 2026 09:40:00 -0800",
+      "news": [
+        {
+          "title": "Lula conclui a indicação de 41 ministros",
+          "url": "https://g1.globo.com/jornal-hoje/video/lula-conclui-a-indicacao-de-41-ministros-15375245.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Quem entra e quem sai da Esplanada no novo governo Lula",
+          "url": "https://noticias.uol.com.br/ultimas-noticias/deutschewelle/2026/12/31/quem-entra-e-quem-sai-da-esplanada-no-novo-governo-lula.htm",
           "source": "UOL Notícias"
         },
         {
-          "title": "O membro do PCC que pode ser \"novo Gritzbach\"",
-          "url": "https://www.diariodocentrodomundo.com.br/integrante-alto-escalao-pcc-delacao-provita/",
-          "source": "Diário do Centro do Mundo"
-        },
-        {
-          "title": "PF acha 78 relógios de grife e R$ 27 milhões na conta de ex-consultor-geral do TCE de Mato Grosso",
-          "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/pf-acha-78-relogios-de-grife-e-r-27-milhoes-na-conta-de-ex-consultor-geral-do-tce-de-mato-grosso/",
-          "source": "Estadão"
+          "title": "Lula indica 14 parlamentares para a Esplanada; veja quem assume vagas no Congresso",
+          "url": "https://www.cnnbrasil.com.br/politica/lula-indica-14-parlamentares-para-a-esplanada-veja-quem-assume-vagas-no-congresso/",
+          "source": "CNN Brasil"
         }
       ]
     },
     {
-      "query": "daniel alves",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 07:00:00 -0800",
+      "query": "lima duarte",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 09:40:00 -0800",
       "news": [
         {
-          "title": "O pior negócio da história do São Paulo chega ao fim.Clube paga última parcela e se livra, de vez, de Daniel Alves. Foram mais de R$ 40 milhões desperdiçados",
-          "url": "https://esportes.r7.com/prisma/cosme-rimoli/o-pior-negocio-da-historia-do-sao-paulo-chega-ao-fimclube-paga-ultima-parcela-e-se-livra-de-vez-de-daniel-alves-foram-mais-de-r-40-milhoes-31122026/",
-          "source": "R7 Esportes"
+          "title": "Nem Lima Duarte, nem Ary Fontoura: Só um ator da Globo esteve sempre no ar desde a década de 1970",
+          "url": "https://www.adorocinema.com/noticias/series/noticia-1000239116/",
+          "source": "AdoroCinema"
         },
         {
-          "title": "Após 5 anos, São Paulo encerra dívida com Daniel Alves; veja quanto clube pagou ao lateral",
-          "url": "https://www.espn.com.br/futebol/sao-paulo/artigo/_/id/17689721/sao-paulo-encerra-divida-com-daniel-alves-apos-5-anos-veja-quanto-clube-pagou-ao-lateral",
-          "source": "ESPN Brasil"
+          "title": "Trabalhadores de 125 cidades do Paraná podem sacar FGTS após chuvas",
+          "url": "https://g1.globo.com/pr/parana/videos-bom-dia-parana/video/trabalhadores-de-125-cidades-do-parana-podem-sacar-fgts-apos-chuvas-15371929.ghtml",
+          "source": "G1"
         },
         {
-          "title": "O que aconteceu com o São Paulo em relação à dívida com o jogador Daniel Alves, vai acontecer...",
-          "url": "https://www.meutimao.com.br/forum-do-corinthians/2129506/o-que-aconteceu-com-o-sao-paulo-em-relacao-a-divida-com-o-jogador-daniel-alves-vai-acontecer",
-          "source": "Meu Timão"
+          "title": "Saque calamidade do FGTS já beneficia 22 cidades de MS a partir desta 6ª",
+          "url": "https://www.campograndenews.com.br/economia/saque-calamidade-do-fgts-ja-beneficia-22-cidades-de-ms-a-partir-desta-6a",
+          "source": "Campo Grande News"
+        }
+      ]
+    },
+    {
+      "query": "ps plus",
+      "traffic": "5000+",
+      "published": "Thu, 31 Dec 2026 09:40:00 -0800",
+      "news": [
+        {
+          "title": "PlayStation Plus revela jogos mensais de janeiro de 2027, com Ghost of Yōtei Legends e mais",
+          "url": "https://www.omelete.com.br/games/playstation-plus-jogos-mensais-janeiro-2027-ghost-of-yotei-legends-mais",
+          "source": "Omelete"
+        },
+        {
+          "title": "PS Plus recebe Ghost of Yotei: Legends",
+          "url": "https://www.eurogamer.pt/ps-plus-recebe-ghost-of-yotei-legends",
+          "source": "Eurogamer.pt"
+        },
+        {
+          "title": "PlayStation Plus Essential: Sony revela os jogos grátis de janeiro de 2027",
+          "url": "https://www.tudocelular.com/novos-produtos/noticias/n270616/sony-playstation-plus-essential-jogos-janeiro-2027.html",
+          "source": "TudoCelular.com"
         }
       ]
     }

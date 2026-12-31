@@ -497,6 +497,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T18:52:02Z",
+      "trends": [
+        {
+          "query": "luca",
+          "traffic": "100+"
+        },
+        {
+          "query": "stablecoin",
+          "traffic": "100+"
+        },
+        {
+          "query": "sargento",
+          "traffic": "100+"
+        },
+        {
+          "query": "farmnews",
+          "traffic": "200+"
+        },
+        {
+          "query": "hornets vs spurs",
+          "traffic": "100+"
+        },
+        {
+          "query": "joaquín freitas",
+          "traffic": "100+"
+        },
+        {
+          "query": "loteria federal",
+          "traffic": "200+"
+        },
+        {
+          "query": "centrão",
+          "traffic": "5000+"
+        },
+        {
+          "query": "lima duarte",
+          "traffic": "500+"
+        },
+        {
+          "query": "ps plus",
+          "traffic": "5000+"
+        }
+      ]
     }
   ]
 }
