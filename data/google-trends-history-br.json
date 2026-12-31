@@ -227,6 +227,51 @@
           "traffic": "5000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T01:00:20Z",
+      "trends": [
+        {
+          "query": "lotomania 3017",
+          "traffic": "500+"
+        },
+        {
+          "query": "supermarket",
+          "traffic": "200+"
+        },
+        {
+          "query": "escudo das américas",
+          "traffic": "100+"
+        },
+        {
+          "query": "copa são paulo de futebol júnior",
+          "traffic": "100+"
+        },
+        {
+          "query": "ministros governo lula",
+          "traffic": "5000+"
+        },
+        {
+          "query": "naiara azevedo",
+          "traffic": "500+"
+        },
+        {
+          "query": "detroit pistons",
+          "traffic": "200+"
+        },
+        {
+          "query": "claudio cajado",
+          "traffic": "100+"
+        },
+        {
+          "query": "bulls x celtics",
+          "traffic": "2000+"
+        },
+        {
+          "query": "metsul meteorologia",
+          "traffic": "2000+"
+        }
+      ]
     }
   ]
 }
