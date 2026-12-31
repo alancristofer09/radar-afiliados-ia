@@ -452,6 +452,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T15:53:32Z",
+      "trends": [
+        {
+          "query": "jj gabriel",
+          "traffic": "200+"
+        },
+        {
+          "query": "ice",
+          "traffic": "200+"
+        },
+        {
+          "query": "réveillon de copacabana",
+          "traffic": "200+"
+        },
+        {
+          "query": "manuel cuesta morúa",
+          "traffic": "200+"
+        },
+        {
+          "query": "iván angulo",
+          "traffic": "100+"
+        },
+        {
+          "query": "ana de armas",
+          "traffic": "100+"
+        },
+        {
+          "query": "fogos",
+          "traffic": "100+"
+        },
+        {
+          "query": "suspeito",
+          "traffic": "500+"
+        },
+        {
+          "query": "delação premiada",
+          "traffic": "500+"
+        },
+        {
+          "query": "daniel alves",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }

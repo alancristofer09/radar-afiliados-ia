@@ -1,210 +1,201 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-31T12:58:05Z",
+  "captured_at": "2026-12-31T15:53:32Z",
   "count": 10,
   "trends": [
     {
-      "query": "receita de lentilha",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 04:40:00 -0800",
-      "news": []
-    },
-    {
-      "query": "pablo escobar",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 04:30:00 -0800",
+      "query": "jj gabriel",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 07:30:00 -0800",
       "news": [
         {
-          "title": "Na prisão federal, Pablo Escobar de GO usa fralda e não se alimenta sozinho",
-          "url": "https://www.metropoles.com/distrito-federal/na-prisao-federal-pablo-escobar-de-go-usa-fralda-e-nao-se-alimenta-sozinho",
-          "source": "Metrópoles"
+          "title": "JJ Gabriel: Real Madrid ‘Finalize’ First January Transfer With Man Utd for Unexpected Fee",
+          "url": "https://www.si.com/soccer/jj-gabriel-real-madrid-transfer-man-utd-unexpected-fee",
+          "source": "Sports Illustrated"
         },
         {
-          "title": "VÍDEOS: Bom Dia Goiás desta quarta-feira, 30 de dezembro de 2026",
-          "url": "https://g1.globo.com/go/goias/edicao/2026/12/30/videos-bom-dia-goias-desta-quarta-feira-30-de-dezembro-de-2026.ghtml",
+          "title": "No early spotlight: Mourinho maps out a different path for Real Madrid's new signing",
+          "url": "https://www.goal.com/en-in/news/no-early-spotlight-mourinho-maps-out-a-different-path-for-real-madrid-s-new-signing/bltafed60b50c35ffe7",
+          "source": "Goal.com"
+        },
+        {
+          "title": "Real Madrid willing to pay above standard compensation for Man United talent",
+          "url": "https://www.caughtoffside.com/2026/12/27/real-madrid-willing-to-pay-compensation-man-united-talent/",
+          "source": "CaughtOffside"
+        }
+      ]
+    },
+    {
+      "query": "ice",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 07:30:00 -0800",
+      "news": [
+        {
+          "title": "Mortes sob custódia do ICE chegam a 33 em 2026 e geram preocupação",
+          "url": "https://braziliantimes.com/imigracao/mortes-sob-custodia-do-ice-chegam-a-33-em-2026-e-geram-preocupacao",
+          "source": "Brazilian Times"
+        }
+      ]
+    },
+    {
+      "query": "réveillon de copacabana",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Réveillon 2027 em Copacabana: veja como chegar, onde assistir aos shows, o que é proibido e as mudanças no trânsito",
+          "url": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/reveillon-2027-em-copacabana-veja-como-chegar-onde-assistir-aos-shows-o-que-e-proibido-e-as-mudancas-no-transito.ghtml",
           "source": "G1"
         },
         {
-          "title": "Juiz da Justiça Federal determina retorno de Engri Júnior a presídio em Goiás",
-          "url": "https://www.diariogoianiense.com.br/noticia/juiz-da-justica-federal-determina-retorno-de-engri-junior-a-presidio-em-goias",
-          "source": "Diário Goianiense"
-        }
-      ]
-    },
-    {
-      "query": "al ettifaq",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 04:30:00 -0800",
-      "news": [
-        {
-          "title": "How to get Al Nassr FC vs Al-Ettifaq tickets: Saudi Pro League prices, fixture information, last-minute sales & more",
-          "url": "https://www.goal.com/en-za/tickets-travel/match/al-nassr-fc-al-ettifaq-tickets/A~blt19ba96cd659a8298",
-          "source": "Goal.com"
-        },
-        {
-          "title": "Jogos de hoje, quinta-feira, 31 de dezembro: onde assistir futebol ao vivo e horários",
-          "url": "https://veja.abril.com.br/esporte/jogos-de-hoje-quinta-feira-31-de-dezembro-onde-assistir-futebol-ao-vivo-e-horarios/",
+          "title": "Maior do mundo, Réveillon de Copacabana mobiliza cerca de 3 mil trabalhadores",
+          "url": "https://veja.abril.com.br/brasil/maior-do-mundo-reveillon-de-copacabana-mobiliza-cerca-de-3-mil-trabalhadores/",
           "source": "VEJA"
         },
         {
-          "title": "Youssef En-Nesyri leva a melhor na disputa com Ilenikhena por decisão do técnico do Al-Ittihad",
-          "url": "https://www.goal.com/br/not%C3%ADcias/youssef-en-nesyri-leva-a-melhor-na-disputa-com-ilenikhena-por-decisao-do-tecnico-do-al-ittihad/bltbe8dce9c8d0c45ba",
-          "source": "Goal.com"
+          "title": "Operação de transportes para o Réveillon inclui reforço da frota de ônibus, entre outras ações",
+          "url": "https://prefeitura.rio/noticias/operacao-de-transportes-para-o-reveillon-inclui-reforco-da-frota-de-onibus-entre-outras-acoes/",
+          "source": "Prefeitura da Cidade do Rio de Janeiro"
         }
       ]
     },
     {
-      "query": "al-ettifaq x al feiha",
+      "query": "manuel cuesta morúa",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Regime de Cuba muda detenção de líder opositor para prisão domiciliar após ataques dos EUA",
+          "url": "https://www1.folha.uol.com.br/mundo/2026/12/regime-de-cuba-muda-detencao-de-lider-opositor-para-prisao-domiciliar-apos-ataques-dos-eua.shtml",
+          "source": "Folha de S.Paulo"
+        },
+        {
+          "title": "Cuba solta líder opositor detido após ataque dos EUA; ONG diz que ele seguirá em prisão domiciliar",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/31/cuba-liberta-lider-opositor.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Filho de opositor cubano diz que ainda não tem ‘provas de vida’ do pai após prisão",
+          "url": "https://www.estadao.com.br/internacional/filho-de-opositor-cubano-diz-que-ainda-nao-tem-provas-de-vida-do-pai-apos-prisao/",
+          "source": "Estadão"
+        }
+      ]
+    },
+    {
+      "query": "iván angulo",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Jogador com apenas uma partida pelo Cruzeiro fecha com time russo",
+          "url": "https://noataque.com.br/noticia/2026/12/31/jogador-com-apenas-uma-partida-pelo-cruzeiro-fecha-com-time-russo/",
+          "source": "No Ataque"
+        }
+      ]
+    },
+    {
+      "query": "ana de armas",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Ana de Armas and Keanu Reeves’ (Very) R-Rated Thriller Officially Hits Free Streaming",
+          "url": "https://collider.com/ana-de-armas-exposed-free-streaming-plex-january-2027/",
+          "source": "Collider"
+        },
+        {
+          "title": "Ana de Armas and Keanu Reeves’ R-Rated 99-Minute Erotic Thriller Is Free to Stream",
+          "url": "https://www.polygon.com/ana-de-armas-keanu-reeves-movies-knock-knock-free-stream-pluto-tv-december-2026/",
+          "source": "Polygon.com"
+        }
+      ]
+    },
+    {
+      "query": "fogos",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Fogos de artifício com barulho são proibidos no Alto Tietê; veja regras e multas",
+          "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/12/31/fogos-de-artificio-com-barulho-sao-proibidos-no-alto-tiete-veja-regras-e-multas.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Prefeitura reforça proibição de fogos com estampido e orienta população sobre a legislação",
+          "url": "https://www.cuiaba.mt.gov.br/noticias/prefeitura-reforca-proibicao-de-fogos-com-estampido-e-orienta-populacao-sobre-a-legislacao",
+          "source": "Prefeitura de Cuiabá"
+        },
+        {
+          "title": "Celebrar com respeito - Folha de Londrina",
+          "url": "https://www.folhadelondrina.com.br/opiniao/celebrar-com-respeito-3330751e.html",
+          "source": "Folha de Londrina"
+        }
+      ]
+    },
+    {
+      "query": "suspeito",
       "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 07:10:00 -0800",
       "news": [
         {
-          "title": "Jogos de hoje, quinta-feira, 31 de dezembro: onde assistir futebol ao vivo e horários",
-          "url": "https://veja.abril.com.br/esporte/jogos-de-hoje-quinta-feira-31-de-dezembro-onde-assistir-futebol-ao-vivo-e-horarios/",
-          "source": "VEJA"
+          "title": "Polícia faz força-tarefa para prender suspeito de matar empresário em Itumbiara",
+          "url": "https://g1.globo.com/go/goias/videos-bom-dia-go/video/policia-faz-forca-tarefa-para-prender-suspeito-de-matar-empresario-em-itumbiara-15374720.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Youssef En-Nesyri leva a melhor na disputa com Ilenikhena por decisão do técnico do Al-Ittihad",
-          "url": "https://www.goal.com/br/not%C3%ADcias/youssef-en-nesyri-leva-a-melhor-na-disputa-com-ilenikhena-por-decisao-do-tecnico-do-al-ittihad/bltbe8dce9c8d0c45ba",
-          "source": "Goal.com"
+          "title": "Empresário citado no caso do secretário que matou os próprios filhos é assassinado em Itumbiara",
+          "url": "https://www.jornalopcao.com.br/ultimas-noticias/empresario-citado-no-caso-do-secretario-que-matou-os-proprios-filhos-e-assassinado-em-itumbiara-908871/",
+          "source": "Jornal Opção"
         },
         {
-          "title": "Futebol Hoje na TV (31/12): Jogos Ao Vivo – Quinta – Onde Assistir e Horários",
-          "url": "https://mantosdofutebol.com.br/2026/12/futebol-hoje-na-tv-31-12-jogos-ao-vivo-quinta-onde-assistir-e-horarios/",
-          "source": "Mantos do Futebol"
-        }
-      ]
-    },
-    {
-      "query": "kaio césar",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
-      "news": [
-        {
-          "title": "Vasco pode assinar com queridinho da torcida do Corinthians",
-          "url": "https://www.terra.com.br/esportes/vasco/vasco-pode-assinar-com-queridinho-da-torcida-do-corinthians,5dfd83c62ca36f28a29d708dec3fd3167a7cn66s.html",
-          "source": "Terra"
-        },
-        {
-          "title": "Vasco segue tentando contratar Kaio César e Matheus Gonçalves",
-          "url": "https://www.netvasco.com.br/n/399011/vasco-segue-tentando-contratar-kaio-cesar-e-matheus-goncalves",
-          "source": "netvasco"
-        },
-        {
-          "title": "Rennes sonda Kaio César: Al-Hilal pede 6 milhões e 50%",
-          "url": "https://www.tufutbolero.com/pt/noticias/rennes-sonda-kaio-cesar-al-hilal-pede-6-milhoes-e-50-20d950",
-          "source": "Tu Futbolero"
-        }
-      ]
-    },
-    {
-      "query": "rei da america 2026",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
-      "news": [
-        {
-          "title": "Paredes supera Messi e dupla do Palmeiras e é eleito Rei da América; veja lista",
-          "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/paredes-supera-messi-e-dupla-do-palmeiras-e-e-eleito-rei-da-america-veja-lista.ghtml",
-          "source": "ge"
-        },
-        {
-          "title": "Palmeiras põe 6 em time ideal do Rei da América e fica a um de recorde do Botafogo; veja a seleção do ano",
-          "url": "https://www.espn.com.br/futebol/palmeiras/artigo/_/id/17690105/palmeiras-poe-6-em-time-ideal-do-rei-da-america-e-fica-a-um-de-recorde-do-botafogo-veja-a-selecao-do-ano",
-          "source": "ESPN Brasil"
-        },
-        {
-          "title": "Paredes supera palmeirenses e leva prêmio de Rei da América",
-          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/31/paredes-supera-messi-e-leva-premio-de-rei-da-america.ghtm",
-          "source": "UOL"
-        }
-      ]
-    },
-    {
-      "query": "posse do lula",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 04:20:00 -0800",
-      "news": [
-        {
-          "title": "PF mobiliza agentes em todo o País para evitar ameaças e atos violentos na posse de Lula",
-          "url": "https://noticias.uol.com.br/ultimas-noticias/agencia-estado/2026/12/30/pf-mobiliza-agentes-em-todo-o-pais-para-evitar-ameacas-e-atos-violentos-na-posse-de-lula.htm",
-          "source": "UOL Notícias"
-        },
-        {
-          "title": "Lula Tetra: uma multidão a caminho de Brasília para celebrar a posse",
-          "url": "https://pt.org.br/lula-tetra-uma-multidao-a-caminho-de-brasilia-para-celebrar-a-posse/",
-          "source": "Partido dos Trabalhadores"
-        },
-        {
-          "title": "Posse: PRF fará operação para acompanhar 2 mil caravanas que chegam ao DF",
-          "url": "https://www.metropoles.com/distrito-federal/posse-de-lula-prf-fara-operacao-para-acompanhar-caravanas-que-chegam-ao-df",
+          "title": "Empresário citado em homicídio de netos de prefeito é morto a tiros",
+          "url": "https://www.metropoles.com/distrito-federal/na-mira/empresario-citado-em-homicidio-de-netos-de-prefeito-e-morto-a-tiros",
           "source": "Metrópoles"
         }
       ]
     },
     {
-      "query": "nova zelandia",
+      "query": "delação premiada",
       "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 04:10:00 -0800",
+      "published": "Thu, 31 Dec 2026 07:00:00 -0800",
       "news": [
         {
-          "title": "Já é 2027 na Nova Zelândia: Oceania comemora a chegada do Ano Novo",
-          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/31/ja-e-2027-na-oceania-kiribati-e-primeira-nacao-a-receber-o-ano-novo.ghtm",
+          "title": "Josmar Jozino: Preso do alto escalão do PCC faz delação e pode virar o 'novo Gritzbach'",
+          "url": "https://noticias.uol.com.br/colunas/josmar-jozino/2026/12/31/preso-do-alto-escalao-do-pcc-faz-delacao-e-pode-virar-o-novo-gritzbach.htm",
           "source": "UOL Notícias"
         },
         {
-          "title": "Já é 2027 na Austrália! Veja imagens de queima de fogos na Oceania",
-          "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/12/31/ja-e-2027-na-australia-veja-imagens-de-queima-de-fogos-na-oceania.ghtml",
-          "source": "O GLOBO"
+          "title": "O membro do PCC que pode ser \"novo Gritzbach\"",
+          "url": "https://www.diariodocentrodomundo.com.br/integrante-alto-escalao-pcc-delacao-provita/",
+          "source": "Diário do Centro do Mundo"
         },
         {
-          "title": "Kiribati é o primeiro país a celebrar chegada de 2027",
-          "url": "https://www.cnnbrasil.com.br/internacional/kiribati-e-o-primeiro-pais-a-celebrar-chegada-de-2027/",
-          "source": "CNN Brasil"
+          "title": "PF acha 78 relógios de grife e R$ 27 milhões na conta de ex-consultor-geral do TCE de Mato Grosso",
+          "url": "https://www.estadao.com.br/politica/blog-do-fausto-macedo/pf-acha-78-relogios-de-grife-e-r-27-milhoes-na-conta-de-ex-consultor-geral-do-tce-de-mato-grosso/",
+          "source": "Estadão"
         }
       ]
     },
     {
-      "query": "concurso unificado mg",
+      "query": "daniel alves",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 04:10:00 -0800",
+      "published": "Thu, 31 Dec 2026 07:00:00 -0800",
       "news": [
         {
-          "title": "Edital Unificado MG SAIU! 307 vagas para níveis médio e superior",
-          "url": "https://blog.grancursosonline.com.br/concurso-unificado-mg-edital-publicado-2026/",
-          "source": "Blog Gran Cursos Online"
+          "title": "O pior negócio da história do São Paulo chega ao fim.Clube paga última parcela e se livra, de vez, de Daniel Alves. Foram mais de R$ 40 milhões desperdiçados",
+          "url": "https://esportes.r7.com/prisma/cosme-rimoli/o-pior-negocio-da-historia-do-sao-paulo-chega-ao-fimclube-paga-ultima-parcela-e-se-livra-de-vez-de-daniel-alves-foram-mais-de-r-40-milhoes-31122026/",
+          "source": "R7 Esportes"
         },
         {
-          "title": "Concurso Unificado MG: 307 vagas com edital publicado",
-          "url": "https://www.monsterconcursos.com.br/blog/concurso-concurso-unificado-mg-mg-2027",
-          "source": "Monster Concursos"
+          "title": "Após 5 anos, São Paulo encerra dívida com Daniel Alves; veja quanto clube pagou ao lateral",
+          "url": "https://www.espn.com.br/futebol/sao-paulo/artigo/_/id/17689721/sao-paulo-encerra-divida-com-daniel-alves-apos-5-anos-veja-quanto-clube-pagou-ao-lateral",
+          "source": "ESPN Brasil"
         },
         {
-          "title": "Edital Unificado MG 2027: 307 vagas na área ambiental!",
-          "url": "https://concursos.estrategia.com/portal/concurso-unificado-mg-2027-edital-publicado/",
-          "source": "Estratégia Concursos"
-        }
-      ]
-    },
-    {
-      "query": "acougue",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 04:00:00 -0800",
-      "news": [
-        {
-          "title": "Painel S.A.: Ofertas de Carnaval caíram e de açougue subiram em 2026",
-          "url": "https://www1.folha.uol.com.br/colunas/painelsa/2026/12/ofertas-de-carnaval-cairam-e-de-acougue-subiram-em-2026.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Varejo amplia ofertas em 27,2% em 2026, aponta Shopping Brasil",
-          "url": "https://gironews.com/negocios/varejo-amplia-ofertas-em-272-em-2026-aponta-shopping-brasil/",
-          "source": "Giro News"
-        },
-        {
-          "title": "A carne que muita gente pede para moer inteira no açougue, mas que também rende cortes para fazer na churrasqueira, segundo açougueiro",
-          "url": "https://portal6.com.br/2026/12/30/a-carne-que-muita-gente-pede-para-moer-inteira-no-acougue-mas-que-tambem-rende-cortes-para-fazer-na-churrasqueira-segundo-acougueiro/",
-          "source": "Portal 6"
+          "title": "O que aconteceu com o São Paulo em relação à dívida com o jogador Daniel Alves, vai acontecer...",
+          "url": "https://www.meutimao.com.br/forum-do-corinthians/2129506/o-que-aconteceu-com-o-sao-paulo-em-relacao-a-divida-com-o-jogador-daniel-alves-vai-acontecer",
+          "source": "Meu Timão"
         }
       ]
     }
