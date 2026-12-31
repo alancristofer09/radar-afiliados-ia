@@ -542,6 +542,51 @@
           "traffic": "5000+"
         }
       ]
+    },
+    {
+      "captured_at": "2026-12-31T21:43:11Z",
+      "trends": [
+        {
+          "query": "gui negão",
+          "traffic": "500+"
+        },
+        {
+          "query": "lito sousa",
+          "traffic": "200+"
+        },
+        {
+          "query": "dulcinéia novaes",
+          "traffic": "200+"
+        },
+        {
+          "query": "paulo henrique ganso",
+          "traffic": "200+"
+        },
+        {
+          "query": "dona do pedaço",
+          "traffic": "200+"
+        },
+        {
+          "query": "yeferson soteldo",
+          "traffic": "100+"
+        },
+        {
+          "query": "previsão do tempo guaratuba",
+          "traffic": "100+"
+        },
+        {
+          "query": "extra",
+          "traffic": "200+"
+        },
+        {
+          "query": "mei",
+          "traffic": "1000+"
+        },
+        {
+          "query": "pao de acucar",
+          "traffic": "200+"
+        }
+      ]
     }
   ]
 }
