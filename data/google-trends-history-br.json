@@ -812,6 +812,51 @@
           "traffic": "200+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T15:52:53Z",
+      "trends": [
+        {
+          "query": "arthur sales",
+          "traffic": "2000+"
+        },
+        {
+          "query": "angélica",
+          "traffic": "500+"
+        },
+        {
+          "query": "derby county x blackburn rovers",
+          "traffic": "100+"
+        },
+        {
+          "query": "norwich x lincoln city",
+          "traffic": "100+"
+        },
+        {
+          "query": "birmingham x portsmouth",
+          "traffic": "100+"
+        },
+        {
+          "query": "southampton",
+          "traffic": "100+"
+        },
+        {
+          "query": "legislatura",
+          "traffic": "100+"
+        },
+        {
+          "query": "polícia militar do distrito federal",
+          "traffic": "200+"
+        },
+        {
+          "query": "middlesbrough x preston",
+          "traffic": "200+"
+        },
+        {
+          "query": "resultado da quina",
+          "traffic": "2000+"
+        }
+      ]
     }
   ]
 }
