@@ -902,6 +902,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T21:41:13Z",
+      "trends": [
+        {
+          "query": "luciano huck",
+          "traffic": "200+"
+        },
+        {
+          "query": "serrana",
+          "traffic": "200+"
+        },
+        {
+          "query": "louie pérez",
+          "traffic": "100+"
+        },
+        {
+          "query": "wizards x spurs",
+          "traffic": "500+"
+        },
+        {
+          "query": "motorista",
+          "traffic": "1000+"
+        },
+        {
+          "query": "walcyr carrasco",
+          "traffic": "200+"
+        },
+        {
+          "query": "shrek",
+          "traffic": "200+"
+        },
+        {
+          "query": "granizo",
+          "traffic": "5000+"
+        },
+        {
+          "query": "a dona do pedaço",
+          "traffic": "1000+"
+        },
+        {
+          "query": "sport",
+          "traffic": "200+"
+        }
+      ]
     }
   ]
 }

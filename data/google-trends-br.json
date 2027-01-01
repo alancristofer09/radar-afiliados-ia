@@ -1,226 +1,226 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-01T18:52:35Z",
+  "captured_at": "2027-01-01T21:41:13Z",
   "count": 10,
   "trends": [
     {
-      "query": "universidade federal de minas gerais",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 10:30:00 -0800",
-      "news": [
-        {
-          "title": "Concurso UFMG 2027 abre 108 vagas para Técnicos Administrativos",
-          "url": "https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-ufmg-2027-abre-108-vagas-para-tecnicos-administrativos-95705",
-          "source": "Ache Concursos"
-        },
-        {
-          "title": "Edital UFMG publicado! 108 vagas e ganhos de até R$ 6,4 mil",
-          "url": "https://blog.grancursosonline.com.br/concurso-ufmg-edital-publicado-2026/",
-          "source": "Blog Gran Cursos Online"
-        },
-        {
-          "title": "Concurso UFMG: sai edital com 108 vagas de técnico-administrativo",
-          "url": "https://folha.qconcursos.com/n/universidade-federal-de-minas-gerais-abre-concurso-com-108-vagas",
-          "source": "Qconcursos Folha Dirigida"
-        }
-      ]
-    },
-    {
-      "query": "ministro",
-      "traffic": "2000+",
-      "published": "Fri, 1 Jan 2027 10:20:00 -0800",
-      "news": [
-        {
-          "title": "Fux sugere fim das turmas do STF, limite para decisões individuais e mudança em sistema de votação do plenário",
-          "url": "https://oglobo.globo.com/politica/noticia/2027/01/01/fux-sugere-fim-das-turmas-do-stf-limite-para-decisoes-individuais-e-mudanca-em-sistema-de-votacao-do-plenario.ghtml",
-          "source": "O GLOBO"
-        },
-        {
-          "title": "Fachin diz que 'ética' no STF será central em 2027 e fala em 'choque republicano'",
-          "url": "https://www1.folha.uol.com.br/poder/2026/12/fachin-diz-que-etica-no-stf-e-fortalecimento-da-colegialidade-serao-centrais-em-2027.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Ministro Fux apresenta proposta de emenda para concentrar decisões no Plenário",
-          "url": "https://noticias.stf.jus.br/postsnoticias/ministro-fux-apresenta-proposta-de-emenda-para-concentrar-decisoes-no-plenario/",
-          "source": "stf noticias"
-        }
-      ]
-    },
-    {
-      "query": "regina duarte",
+      "query": "luciano huck",
       "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 10:20:00 -0800",
+      "published": "Fri, 1 Jan 2027 13:20:00 -0800",
       "news": [
         {
-          "title": "Gabriela Duarte e Regina Duarte tomam banho de cachoeira no último dia do ano",
-          "url": "https://revistaquem.globo.com/noticias/famosos-na-praia/noticia/2026/12/gabriela-duarte-e-regina-duarte-tomam-banho-de-cachoeira-no-ultimo-dia-do-ano.ghtml",
-          "source": "Globo"
-        },
-        {
-          "title": "Gabriela e Regina Duarte se despedem de 2026 com banho de cachoeira",
-          "url": "https://www.uol.com.br/splash/noticias/2026/12/31/gabriela-e-regina-duarte-se-despedem-de-2026-com-banho-de-cachoeira.ghtm",
+          "title": "Luciano Huck faz balanço de 2026 e desabafa: 'Foi um ano duro'",
+          "url": "https://www.uol.com.br/splash/noticias/2026/12/31/luciano-huck-faz-balanco-de-2026-e-desabafa-foi-um-ano-duro.ghtm",
           "source": "UOL"
         },
         {
-          "title": "Gabriela e Regina Duarte se despedem de 2026 com banho de cachoeira – GS Notícias",
-          "url": "https://portalgilbertosilva.com.br/2027/01/01/gabriela-e-regina-duarte-se-despedem-de-2026-com-banho-de-cachoeira-ghtm/",
-          "source": "Portal Gilberto Silva"
+          "title": "Luciano Huck compartilha reflexão sobre o ano que passou e faz pedido especial para 2027",
+          "url": "https://tonafama.ig.com.br/luciano-huck-compartilha-reflexao-sobre-o-ano-que-passou-e-faz-pedido-especial-para-2027/",
+          "source": "Tô Na Fama!"
+        },
+        {
+          "title": "Luciano Huck faz balanço de 2026 e abre desejo para o próximo ano: “Que seja gentil”",
+          "url": "https://portalleodias.com/famosos/luciano-huck-faz-balanco-de-2026-e-abre-desejo-para-o-proximo-ano-que-seja-gentil",
+          "source": "Portal Leo Dias"
         }
       ]
     },
     {
-      "query": "mandaca",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 10:00:00 -0800",
-      "news": [
-        {
-          "title": "Grêmio oficializa contratação do volante Mandaca, ex-Juventude",
-          "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2027/01/01/gremio-oficializa-contratacao-do-volante-mandaca-ex-juventude.ghtml",
-          "source": "ge"
-        },
-        {
-          "title": "Como foi Mandaca, novo reforço do Grêmio, nos jogos contra o Tricolor",
-          "url": "https://gauchazh.clicrbs.com.br/esportes/gremio/noticia/2027/01/como-foi-mandaca-novo-reforco-do-gremio-nos-jogos-contra-o-tricolor-cmq5tzl5500fm0173ajzndumy.html",
-          "source": "GZH"
-        },
-        {
-          "title": "Grêmio oficializa contratação do volante paraibano Mandaca",
-          "url": "https://jornaldaparaiba.com.br/esportes/gremio-oficializa-contratacao-do-volante-paraibano-mandaca",
-          "source": "Jornal da Paraíba"
-        }
-      ]
-    },
-    {
-      "query": "lima duarte",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 09:50:00 -0800",
-      "news": [
-        {
-          "title": "Nem Lima Duarte, nem Ary Fontoura: Só um ator da Globo esteve sempre no ar desde a década de 1970",
-          "url": "https://www.adorocinema.com/noticias/series/noticia-1000239116/",
-          "source": "AdoroCinema"
-        },
-        {
-          "title": "Tony Ramos: quase 50 anos sem sair do ar na Globo",
-          "url": "https://www.spacemoney.com.br/celebridades/tony-ramos-quase-50-anos-globo/",
-          "source": "SpaceMoney"
-        },
-        {
-          "title": "Roda Viva reexibe entrevista com Tony Ramos nesta segunda-feira, 28/12",
-          "url": "https://www.opovo.com.br/noticias/politica/2026/12/28/roda-viva-reexibe-entrevista-com-o-ator-tony-ramos.html",
-          "source": "O POVO"
-        }
-      ]
-    },
-    {
-      "query": "sorveteria",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 09:40:00 -0800",
-      "news": [
-        {
-          "title": "Oito casas são arrombadas na mesma localidade durante a madrugada em Venâncio",
-          "url": "https://folhadomate.com/noticias/policia/oito-casas-sao-arrombadas-na-mesma-localidade-durante-a-madrugada-em-venancio/",
-          "source": "Folha do Mate"
-        },
-        {
-          "title": "Seis residências são alvo de furtos no interior de Venâncio Aires - GAZ - Notícias de Santa Cruz do Sul e Região",
-          "url": "https://www.gaz.com.br/seis-residencias-sao-alvo-de-furtos-no-interior-de-venancio-aires/",
-          "source": "GAZ"
-        },
-        {
-          "title": "Na virada do ano: indivíduos arrombam estabelecimento comercial no Centro de Venâncio Aires logo após a meia-noite",
-          "url": "https://www.independente.com.br/artigo/na-virada-do-ano-individuos-arrombam-estabelecimento-comercial-no-centro-de-venancio-aires-logo-apos-a-meia-noite",
-          "source": "Rádio Independente"
-        }
-      ]
-    },
-    {
-      "query": "titanic",
+      "query": "serrana",
       "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 09:40:00 -0800",
+      "published": "Fri, 1 Jan 2027 13:10:00 -0800",
       "news": [
         {
-          "title": "‘Doomsday’ Ties ‘Brand New Day’s Record To $700M At Domestic Box Office In 13 Days",
-          "url": "https://deadline.com/2026/12/box-office-avengers-doomsday-spider-man-brand-new-day-1237260768/",
-          "source": "Deadline"
-        },
-        {
-          "title": "Weekend Box Office: Avengers: Doomsday Continues Its Reign Over Christmas Weekend",
-          "url": "https://editorial.rottentomatoes.com/article/weekend-box-office-avengers-doomsday-week-2/",
-          "source": "Rotten Tomatoes"
-        },
-        {
-          "title": "‘Avengers: Doomsday’ Officially Overtakes Another James Cameron Movie 1 Day After Beating ‘Titanic’",
-          "url": "https://collider.com/avengers-doomsday-overtakes-avatar-the-way-of-water-black-panther-domestic-box-office-700-million/",
-          "source": "Collider"
-        }
-      ]
-    },
-    {
-      "query": "al nasr",
-      "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 09:30:00 -0800",
-      "news": [
-        {
-          "title": "How to get Ajman vs Al-Nasr SC tickets: ADNOC Pro League prices, fixture information, last-minute sales & more",
-          "url": "https://www.goal.com/en-ae/tickets-travel/match/ajman-al-nasr-sc-tickets/A~blt62bc5c43b8799e07",
-          "source": "Goal.com"
-        },
-        {
-          "title": "How to buy Al-Wasl vs Al-Nasr ADNOC Pro League tickets?",
-          "url": "https://www.goal.com/en-ca/tickets-travel/match/al-wasl-al-nasr-sc-tickets/A~blt53445bfbca5be9f5",
-          "source": "Goal.com"
-        },
-        {
-          "title": "Tempo Real | Al Nasr Riyadh x Al Hilal",
-          "url": "https://www.lance.com.br/temporeal/partida/liga-20262027-01-01-2027-al-nasr-riyadhxal-hilal",
-          "source": "LANCE!"
-        }
-      ]
-    },
-    {
-      "query": "bento",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 09:30:00 -0800",
-      "news": [
-        {
-          "title": "Ex-Globo e MTV, Bento Ribeiro polemiza ao dizer a TV \"não existe mais\"; vídeo",
-          "url": "https://natelinha.uol.com.br/famosos/2026/12/31/ex-globo-e-mtv-bento-ribeiro-polemiza-ao-dizer-a-tv-nao-existe-mais-video-252639.php",
-          "source": "NaTelinha"
-        },
-        {
-          "title": "Ex-Globo, Bento Ribeiro causa ao dizer que a TV 'não existe mais'",
-          "url": "https://gente.ig.com.br/celebridades/2027-01-01/ex-globo--bento-ribeiro-causa-ao-dizer-que-a-tv--nao-existe-mais-.html",
-          "source": "iG Gente"
-        },
-        {
-          "title": "Depois de 25 anos, Câmara de Bento Gonçalves terá mulher à frente da presidência",
-          "url": "https://gauchazh.clicrbs.com.br/pioneiro/colunistas/andre-fiedler/noticia/2026/12/depois-de-25-anos-camara-de-bento-goncalves-tera-mulher-a-frente-da-presidencia-cmy7ivh3x005w015rclwm1xab.html",
-          "source": "GZH"
-        }
-      ]
-    },
-    {
-      "query": "pis 2027",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 09:30:00 -0800",
-      "news": [
-        {
-          "title": "Prazo para sacar abono salarial do PIS/Pasep termina nesta quarta-feira (30)",
-          "url": "https://g1.globo.com/to/tocantins/videos-ja-2-edicao-to/video/prazo-para-sacar-abono-salarial-do-pispasep-termina-nesta-quarta-feira-30-15374009.ghtml",
+          "title": "Cachorrinha morre após se assustar com barulho de fogos de artifício no interior de SP",
+          "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2027/01/01/cachorrinha-morre-apos-se-assustar-com-barulho-de-fogos-de-artificio-no-interior-de-sp.ghtml",
           "source": "G1"
         },
         {
-          "title": "Encerra nesta quarta-feira (30) o prazo para saque do Abono Salarial 2026",
-          "url": "https://agenciagov.ebc.com.br/noticias/202612/encerra-hoje-30-o-prazo-para-saque-do-abono-salarial-2026",
-          "source": "Agência Gov"
+          "title": "Cachorrinha morre na virada do ano após se assustar com barulho de fogos no interior de SP",
+          "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/cachorrinha-morre-na-virada-do-ano-apos-se-assustar-com-barulho-de-fogos-no-interior-de-sp/",
+          "source": "Rádio Itatiaia"
         },
         {
-          "title": "Trabalhadores têm até hoje para sacar Abono Salarial PIS/Pasep 2026; saiba como fazer",
-          "url": "https://gauchazh.clicrbs.com.br/viral/noticia/2026/12/trabalhadores-tem-ate-hoje-para-sacar-abono-salarial-pis-pasep-2026-saiba-como-fazer-cmy9z5yrf00pg017u05x3qa50.html",
-          "source": "GZH"
+          "title": "'Cada rojão que soltava, ela piorava', diz mulher que cuidou de cachorrinha morta após susto com fogos em Serrana, SP",
+          "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2027/01/01/cada-rojao-que-soltava-ela-piorava-diz-mulher-que-cuidou-de-cachorrinha-morta-apos-susto-com-fogos-em-serrana-sp.ghtml",
+          "source": "G1"
+        }
+      ]
+    },
+    {
+      "query": "louie pérez",
+      "traffic": "100+",
+      "published": "Fri, 1 Jan 2027 13:10:00 -0800",
+      "news": [
+        {
+          "title": "Morre o guitarrista e compositor Louis Pérez, fundador dos Los Lobos, banda do hit 'La bamba'",
+          "url": "https://oglobo.globo.com/cultura/musica/noticia/2027/01/01/morre-o-guitarrista-e-compositor-louis-perez-fundador-dos-los-lobos-banda-do-hit-la-bamba.ghtml",
+          "source": "O GLOBO"
+        },
+        {
+          "title": "Morre Louie Pérez, cofundador da banda Los Lobos, do hit ‘La Bamba’",
+          "url": "https://www.estadao.com.br/cultura/musica/morre-louie-perez-cofundador-da-banda-los-lobos-do-hit-la-bamba/",
+          "source": "Estadão"
+        },
+        {
+          "title": "Morre Louie Pérez, fundador e letrista do Los Lobos, aos 73 anos",
+          "url": "https://www.radiorock.com.br/noticias/morre-louie-perez-los-lobos-73-anos",
+          "source": "89 A Rádio Rock"
+        }
+      ]
+    },
+    {
+      "query": "wizards x spurs",
+      "traffic": "500+",
+      "published": "Fri, 1 Jan 2027 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Spurs de Wembanyama abrem 2027 contra Wizards",
+          "url": "https://ofluminense.com.br/spurs-wizards-nba-1-janeiro-2027-horario/",
+          "source": "O Fluminense"
+        },
+        {
+          "title": "NBA Brasil volta a transmitir jogos completos e de graça no YouTube em 2027",
+          "url": "https://www.bahianoticias.com.br/esportes/noticia/81579-nba-brasil-volta-a-transmitir-jogos-completos-e-de-graca-no-youtube-em-2027",
+          "source": "Bahia Notícias"
+        },
+        {
+          "title": "Cavaliers x Hornets sábado 15h: onde assistir grátis",
+          "url": "https://imprensa24h.com.br/cavaliers-x-hornets-sabado-15h-onde-assistir-nba-gratis/",
+          "source": "Imprensa 24h"
+        }
+      ]
+    },
+    {
+      "query": "motorista",
+      "traffic": "1000+",
+      "published": "Fri, 1 Jan 2027 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Tora de eucalipto atravessa para-brisa e mata motorista na BR-060",
+          "url": "https://www.campograndenews.com.br/cidades/interior/tora-de-eucalipto-atravessa-para-brisa-e-mata-motorista-na-br-060",
+          "source": "Campo Grande News"
+        },
+        {
+          "title": "Motorista morre ao ser atingido por tora de eucalipto que se soltou de caminhão",
+          "url": "https://www.enfoquems.com.br/motorista-morre-ao-ser-atingido-por-tora-de-eucalipto-que-se-soltou-de-caminhao/",
+          "source": "Enfoque MS"
+        },
+        {
+          "title": "A Mídia Eletrônica mais completa de Mato Grosso do Sul",
+          "url": "https://jovemsulnews.com.br/?noticias=tragedia-na-vespera-de-ano-novo-motorista-morre-apos-tora-de-eucalipto-atingir-cabine-de-caminhao-na-br-060-em-paraiso-das-aguas",
+          "source": "Jovem Sul News"
+        }
+      ]
+    },
+    {
+      "query": "walcyr carrasco",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 13:00:00 -0800",
+      "news": [
+        {
+          "title": "\"Era tão degradante, tão humilhante\": Ator de A Dona do Pedaço abandonou as novelas após trauma durante as gravações do sucesso de Walcyr Carrasco",
+          "url": "https://www.adorocinema.com/noticias/series/noticia-1000238637/",
+          "source": "AdoroCinema"
+        },
+        {
+          "title": "gshow em Quem Ama Cuida: Otoniel vira suspeito de matar Arthur",
+          "url": "https://gshow.globo.com/novelas/quem-ama-cuida/vem-por-ai/noticia/gshow-em-quem-ama-cuida-otoniel-vira-suspeito-de-matar-arthur.ghtml",
+          "source": "Gshow"
+        },
+        {
+          "title": "Quem Ama Cuida começa 2027 com cena só para quem tem estômago forte",
+          "url": "https://noticiasdatv.uol.com.br/noticia/novelas/quem-ama-cuida-comeca-2027-com-cena-so-para-quem-tem-estomago-forte-161593",
+          "source": "Notícias da TV"
+        }
+      ]
+    },
+    {
+      "query": "shrek",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Star Wars: Starfighter to Frozen 3: 16 of the most exciting films coming up in 2027",
+          "url": "https://www.bbc.com/culture/article/20261230-16-of-the-most-exciting-films-coming-up-in-2027",
+          "source": "BBC"
+        },
+        {
+          "title": "Hailee Steinfeld’s Superhero Sequel Is Officially One of 2027’s Most Anticipated Movies",
+          "url": "https://collider.com/spider-man-beyond-the-spider-verse-2027-most-anticipated-movies-ranking/",
+          "source": "Collider"
+        },
+        {
+          "title": "The Most Anticipated Movies of 2027",
+          "url": "https://www.hollywoodreporter.com/lists/most-anticipated-movies-films-2027/",
+          "source": "The Hollywood Reporter"
+        }
+      ]
+    },
+    {
+      "query": "granizo",
+      "traffic": "5000+",
+      "published": "Fri, 1 Jan 2027 12:50:00 -0800",
+      "news": [
+        {
+          "title": "Previsão do tempo hoje para Curitiba (PR): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+          "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-curitiba-pr-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Paraná tem alerta de tempestade e Litoral entra em risco de chuva de até 100 mm",
+          "url": "https://www.tribunapr.com.br/noticias/parana/parana-alerta-tempestade-litoral-risco-100-mm/",
+          "source": "Tribuna do Paraná"
+        },
+        {
+          "title": "Inmet alerta para onda de calor e temporais no 1º dia de 2027",
+          "url": "https://sbtnews.sbt.com.br/noticia/brasil/inmet-alerta-para-onda-de-calor-e-temporais-no-1-dia-de-2027",
+          "source": "SBT News"
+        }
+      ]
+    },
+    {
+      "query": "a dona do pedaço",
+      "traffic": "1000+",
+      "published": "Fri, 1 Jan 2027 12:50:00 -0800",
+      "news": [
+        {
+          "title": "Resumo de A Dona do Pedaço: Próximo capítulo, segunda, 4 de janeiro",
+          "url": "https://noticiasdatv.uol.com.br/noticia/novelas/resumo-de-a-dona-do-pedaco-proximo-capitulo-segunda-4-de-janeiro-161321",
+          "source": "Notícias da TV"
+        },
+        {
+          "title": "Vivi beija Chiclete, Maria da Paz se envolve com Régis e Fabiana descobre segredo de Agno em A Dona do Pedaço nesta sexta (1ª de janeiro)",
+          "url": "https://www.correio24horas.com.br/em-alta/vivi-beija-chiclete-maria-da-paz-se-envolve-com-regis-e-fabiana-descobre-segredo-de-agno-em-a-dona-do-pedaco-nesta-sexta-1-de-janeiro-0127",
+          "source": "Jornal Correio"
+        },
+        {
+          "title": "Vivi trai Camilo com Chiclete em A Dona do Pedaço",
+          "url": "https://jornaldebrasilia.com.br/entretenimento/katia-flavia/vivi-trai-camilo-com-chiclete-em-a-dona-do-pedaco/",
+          "source": "Jornal de Brasília"
+        }
+      ]
+    },
+    {
+      "query": "sport",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 12:50:00 -0800",
+      "news": [
+        {
+          "title": "Guia do Campeonato Pernambucano 2027: dez clubes, mais rebaixamentos e semifinal em jogo único",
+          "url": "https://ge.globo.com/pe/caruaru-regiao/futebol/campeonato-pernambucano/noticia/2027/01/01/guia-do-campeonato-pernambucano-2027-dez-clubes-mais-rebaixamentos-e-semifinal-em-jogo-unico.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Sport segue preparação para estreia no Pernambucano; Confira a pré-lista de atletas",
+          "url": "https://sportrecife.com.br/futebol/sport-segue-preparacao-para-estreia-no-pernambucano-confira-a-pre-lista-de-atletas/",
+          "source": "Sport Club do Recife"
+        },
+        {
+          "title": "Sport começa 2027 com aposta na base, desafios financeiros e missão de reconstrução",
+          "url": "https://www.diariodepernambuco.com.br/esportes-dp/sport/2027/01/11732866-sport-comeca-2027-com-aposta-na-base-desafios-financeiros-e-missao-de-reconstrucao.html",
+          "source": "Diario de Pernambuco"
         }
       ]
     }
