@@ -677,6 +677,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T07:16:33Z",
+      "trends": [
+        {
+          "query": "musicas virada 2027",
+          "traffic": "100+"
+        },
+        {
+          "query": "mc donalds",
+          "traffic": "1000+"
+        },
+        {
+          "query": "príncipe harry",
+          "traffic": "500+"
+        },
+        {
+          "query": "prefeito de angical do piauí",
+          "traffic": "100+"
+        },
+        {
+          "query": "blue praia bar",
+          "traffic": "2000+"
+        },
+        {
+          "query": "devin booker",
+          "traffic": "500+"
+        },
+        {
+          "query": "futebol",
+          "traffic": "200+"
+        },
+        {
+          "query": "principe harry",
+          "traffic": "2000+"
+        },
+        {
+          "query": "carnaval 2027",
+          "traffic": "500+"
+        },
+        {
+          "query": "netinho",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }

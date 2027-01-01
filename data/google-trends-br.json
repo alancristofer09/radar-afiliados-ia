@@ -1,226 +1,206 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-01T03:58:08Z",
+  "captured_at": "2027-01-01T07:16:33Z",
   "count": 10,
   "trends": [
     {
-      "query": "auckland football club x adelaide united",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 19:40:00 -0800",
-      "news": [
-        {
-          "title": "Auckland vs Adelaide United: A-League Men stats & head-to-head",
-          "url": "https://www.bbc.com/sport/football/live/cm3ww8747wlyt",
-          "source": "BBC"
-        },
-        {
-          "title": "“Winning football games is hard work” – Luke Casserly Optimistic Ahead of Adelaide Match",
-          "url": "https://aucklandfc.co.nz/news/winning-football-games-is-hard-work-luke-casserly-optimistic-ahead-of-adelaide-match/",
-          "source": "Auckland FC"
-        },
-        {
-          "title": "Auckland FC-Adelaide United, Friday: Adelaide without four players",
-          "url": "https://www.tufutbolero.com/en/news/auckland-fc-adelaide-united-friday-adelaide-without-four-68dbc9",
-          "source": "Tu Futbolero"
-        }
-      ]
-    },
-    {
-      "query": "amuzu",
-      "traffic": "2000+",
-      "published": "Thu, 31 Dec 2026 19:30:00 -0800",
-      "news": [
-        {
-          "title": "Vasco vê negócio por Kaio César se complicar e aumenta proposta para tirar Amuzu do Grêmio; veja detalhes",
-          "url": "https://www.espn.com.br/futebol/mercado-da-bola/artigo/_/id/17690828/vasco-negocio-kaio-cesar-complicar-aumenta-proposta-para-tirar-amuzu-gremio-veja-detalhes",
-          "source": "ESPN Brasil"
-        },
-        {
-          "title": "Amuzu vai deixar o Grêmio? Veja como está a situação do atacante",
-          "url": "https://gauchazh.clicrbs.com.br/esportes/gremio/noticia/2026/12/amuzu-vai-deixar-o-gremio-veja-como-esta-a-situacao-do-atacante-cmyc4mv7301bn015r14yvghji.html",
-          "source": "GZH"
-        },
-        {
-          "title": "Grêmio calcula custo elevado para manter Francis Amuzu",
-          "url": "https://esporte.ig.com.br/colunas/rtiesportes/2026-12-31/gremio-calcula-custo-elevado-para-manter-francis-amuzu.html",
-          "source": "iG Esportes"
-        }
-      ]
-    },
-    {
-      "query": "lua hoje",
-      "traffic": "1000+",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
-      "news": [
-        {
-          "title": "Qual a fase da Lua nesta quinta-feira (31/12/2026)? Veja o calendário",
-          "url": "https://capricho.abril.com.br/comportamento/qual-a-fase-da-lua-nesta-quinta-feira-31-12-2026-veja-o-calendario/",
-          "source": "Capricho"
-        },
-        {
-          "title": "Lua hoje (31/12): veja evolução da fase Minguante no último dia do ano",
-          "url": "https://www.opovo.com.br/noticias/curiosidades/2026/12/31/lua-hoje-31-12-veja-evolucao-da-fase-minguante-no-ultimo-dia-do-ano.html",
-          "source": "O POVO"
-        },
-        {
-          "title": "Horóscopo: boa relação entre as partes e o todo",
-          "url": "https://www.gaz.com.br/horoscopo-boa-relacao-entre-as-partes-e-o-todo/",
-          "source": "GAZ"
-        }
-      ]
-    },
-    {
-      "query": "luiz fux",
-      "traffic": "1000+",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
-      "news": [
-        {
-          "title": "Fux propõe acabar com Turmas do STF, limitar decisões individuais de ministros e mudança nas regras de julgamentos",
-          "url": "https://g1.globo.com/politica/noticia/2026/12/31/fux-propoe-acabar-com-turmas-do-stf-limitar-decisoes-individuais-de-ministros-e-mudanca-nas-regras-de-julgamentos.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Fachin diz que 'ética' no STF será central em 2027 e fala em 'choque republicano'",
-          "url": "https://www1.folha.uol.com.br/poder/2026/12/fachin-diz-que-etica-no-stf-e-fortalecimento-da-colegialidade-serao-centrais-em-2027.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Em mensagem de fim de ano, presidente do STF defende modernização do Judiciário e fortalecimento da colegialidade",
-          "url": "https://noticias.stf.jus.br/postsnoticias/em-mensagem-de-fim-de-ano-presidente-do-stf-defende-modernizacao-do-judiciario-e-fortalecimento-da-colegialidade/",
-          "source": "stf noticias"
-        }
-      ]
-    },
-    {
-      "query": "diogo nogueira",
+      "query": "musicas virada 2027",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 22:00:00 -0800",
       "news": [
         {
-          "title": "Diogo Nogueira dá cantada em Ivete Sangalo no palco: 'Vontade de dar um beijo'",
-          "url": "https://f5.folha.uol.com.br/celebridades/2026/12/diogo-nogueira-da-cantada-em-ivete-sangalo-no-palco-vontade-de-dar-um-beijo.shtml",
-          "source": "UOL"
-        },
-        {
-          "title": "Diogo Nogueira surpreende Ivete Sangalo em show: \"Beijo na sua boca\"",
-          "url": "https://www.metropoles.com/colunas/deixa-baixo/diogo-nogueira-surpreende-ivete-sangalo-em-show-beijo-na-sua-boca",
-          "source": "Metrópoles"
-        },
-        {
-          "title": "Diogo Nogueira dá cantada em Ivete Sangalo durante show",
-          "url": "https://odia.ig.com.br/diversao/celebridades/2026/12/7336218-diogo-nogueira-da-cantada-em-ivete-sangalo-durante-show.html",
-          "source": "O Dia"
-        }
-      ]
-    },
-    {
-      "query": "oklahoma city thunder",
-      "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 19:20:00 -0800",
-      "news": [
-        {
-          "title": "Heat vs. Thunder Most Popular Bets & Player Props: Preview & Injury Report",
-          "url": "https://news.bet365.com/en-us/article/heat-vs-thunder-most-popular-bets-player-props-preview-and-injury-report/2026123119095348712",
-          "source": "bet365"
-        },
-        {
-          "title": "𝚆𝙰𝚃𝙲𝙷 Lakers vs Pelicans 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!NBA",
-          "url": "https://steady.page/en/eb609adc-b2a8-4e15-9aef-7f82df620db0/posts/e5b1aaca-f8c4-438a-9dfe-1b96caf73829",
-          "source": "Steady"
-        },
-        {
-          "title": "What the Box Score Didn’t Show in the OKC Thunder’s Win Over the Heat",
-          "url": "https://www.si.com/nba/thunder/onsi/what-the-box-score-didn-t-show-in-the-okc-thunder-s-win-over-the-heat",
-          "source": "Sports Illustrated"
-        }
-      ]
-    },
-    {
-      "query": "ana castela",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 19:10:00 -0800",
-      "news": [
-        {
-          "title": "Florianópolis celebra chegada de 2027 com show de Ana Castela e Sorriso Maroto e fogos na Beira-Mar",
-          "url": "https://g1.globo.com/sc/santa-catarina/noticia/2027/01/01/florianopolis-2027-ana-castela-sorriso-maroto-fogos.ghtml",
+          "title": "Acreanos celebram chegada de 2027 com festa, música e queima de fogos no Centro de Rio Branco",
+          "url": "https://g1.globo.com/ac/acre/noticia/2027/01/01/acreanos-celebram-chegada-de-2027-com-festa-musica-e-queima-de-fogos-no-centro-de-rio-branco.ghtml",
           "source": "G1"
         },
         {
-          "title": "Público lota a Beira-Mar Norte para o Réveillon em Florianópolis; quem saiu cedo garantiu chegada tranquila",
-          "url": "https://ndmais.com.br/cultura/publico-lota-a-beira-mar-norte-para-o-reveillon-em-florianopolis-quem-saiu-cedo-garantiu-chegada-tranquila/",
-          "source": "ND Mais"
+          "title": "Adeus, 2026! Veja FOTOS das comemorações para chegada de 2027 no Acre",
+          "url": "https://g1.globo.com/ac/acre/noticia/2027/01/01/fotos-reveillon-2027-acre.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Fique atento: Confira a programação e saiba o que pode e o que não pode na festa da virada em Florianópolis",
-          "url": "https://ocp.news/cotidiano/fique-atento-confira-a-programacao-e-saiba-o-que-pode-e-o-que-nao-pode-na-festa-da-virada-em-florianopolis",
-          "source": "OCP News"
+          "title": "Montagem da estrutura para o Réveillon altera o trânsito no centro de Rio Branco",
+          "url": "https://g1.globo.com/ac/acre/videos-jornal-do-acre-2-edicao/video/montagem-da-estrutura-para-o-reveillon-altera-o-transito-no-centro-de-rio-branco-15374145.ghtml",
+          "source": "G1"
         }
       ]
     },
     {
-      "query": "exercito brasileiro",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 19:00:00 -0800",
+      "query": "mc donalds",
+      "traffic": "1000+",
+      "published": "Thu, 31 Dec 2026 21:40:00 -0800",
       "news": [
         {
-          "title": "Mulheres do Ano 2026: Cláudia Lima Gusmão Cacho se tornou a primeira mulher promovida a general do Exército",
-          "url": "https://revistamarieclaire.globo.com/carreira/noticia/2026/12/mulheres-do-ano-2026-claudia-lima-gusmao-cacho-se-tornou-a-primeira-mulher-promovida-a-general-do-exercito.ghtml",
+          "title": "McDonald's cadastra currículos para atendente de restaurante em Mogi das Cruzes e na região",
+          "url": "https://noticiasdemogi.com.br/mcdonalds-cadastra-curriculos-para-atendente-de-restaurante-em-mogi-das-cruzes-e-na-regiao/",
+          "source": "Notícias de Mogi"
+        }
+      ]
+    },
+    {
+      "query": "príncipe harry",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
+      "news": [
+        {
+          "title": "Harry e Meghan sofrem novo baque financeiro com fracasso de filme nos cinemas",
+          "url": "https://revistamonet.globo.com/celebridades/noticia/2026/12/harry-e-meghan-sofrem-novo-baque-financeiro-com-fracasso-de-filme-nos-cinemas.ghtml",
           "source": "Globo"
         },
         {
-          "title": "Ano de 2026 é marcado por conquistas inéditas de mulheres no Exército",
-          "url": "https://diariodepetropolis.com.br/integra/ano-de-2026-e-marcado-por-conquistas-ineditas-de-mulheres-no-exercito-53786",
-          "source": "Diário de Petrópolis"
+          "title": "Estreia cinematográfica de Harry e Meghan Markle fica aquém das expectativas na bilheteira",
+          "url": "https://caras.pt/realeza/2026-12-31-estreia-cinematografica-de-harry-e-meghan-markle-fica-aquem-das-expectativas-na-bilheteira/",
+          "source": "Caras Portugal"
         },
         {
-          "title": "Exército convoca reservistas: veja quem deve se apresentar até 2027",
-          "url": "https://istoe.com.br/exercito-convoca-reservistas-exar-2026-prazo-janeiro-2027",
-          "source": "ISTOÉ Independente"
+          "title": "Retrospectiva da realeza: veja os \"bafões\" que abalaram a Coroa britânica",
+          "url": "https://www.metropoles.com/colunas/claudia-meireles/retrospectiva-da-realeza-veja-os-bafoes-que-abalaram-a-coroa-britanica",
+          "source": "Metrópoles"
         }
       ]
     },
     {
-      "query": "hoje",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 19:00:00 -0800",
-      "news": [
-        {
-          "title": "Horóscopo de Capricórnio hoje (01/01): boas conversas e pequenas iniciativas",
-          "url": "https://www.otempo.com.br/horoscopo/2027/1/1/horoscopo-de-capricornio-hoje-01-01",
-          "source": "O Tempo"
-        },
-        {
-          "title": "Horóscopo de Capricórnio hoje 31/12: previsões essenciais",
-          "url": "https://www.fashionbubbles.com/astrologia/horoscopo-do-dia/horoscopo-do-dia-para-capricornio-veja-previsao-do-signo-hoje-quinta-31-12-2026-102635.html",
-          "source": "Fashion Bubbles"
-        },
-        {
-          "title": "Horóscopo do Signo de Capricórnio hoje dia 30 de dezembro de 2026",
-          "url": "https://www.bandab.com.br/horoscopo/horoscopo-do-signo-de-capricornio-hoje-dia-30-de-dezembro-de-2026/",
-          "source": "Banda B"
-        }
-      ]
-    },
-    {
-      "query": "forças armadas",
+      "query": "prefeito de angical do piauí",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 19:00:00 -0800",
+      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
       "news": [
         {
-          "title": "Veículos militares e soldados ocupam ruas da capital cubana dias após ataque dos EUA",
-          "url": "https://noticias.uol.com.br/ultimas-noticias/reuters/2026/12/31/veiculos-militares-e-soldados-ocupam-ruas-da-capital-cubana-dias-apos-ataque-dos-eua.htm",
-          "source": "UOL Notícias"
+          "title": "Prefeito em tratamento contra leucemia passa festas de fim de ano internado e faz reflexão: 'Agradeça por tudo'",
+          "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/31/prefeito-em-tratamento-contra-leucemia.ghtml",
+          "source": "G1"
+        }
+      ]
+    },
+    {
+      "query": "blue praia bar",
+      "traffic": "2000+",
+      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
+      "news": [
+        {
+          "title": "Uma pessoa morre e outras dez ficam feridas após desabamento durante festa de Réveillon em Salvador",
+          "url": "https://g1.globo.com/ba/bahia/noticia/2027/01/01/desabamento-morte-feridos-durante-festa-de-reveillon-em-salvador.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Trump está devastando a economia cubana e tornando-a mais dependente dos EUA",
-          "url": "https://valor.globo.com/mundo/noticia/2026/12/31/trump-esta-devastando-a-economia-cubana-e-tornando-a-mais-dependente-dos-eua.ghtml",
-          "source": "Valor Econômico"
+          "title": "VÍDEO: Estrutura do Blue Bar no Rio Vermelho desaba em festa de Réveillon; morte de uma pessoa é confirmada",
+          "url": "https://www.bahianoticias.com.br/noticia/325263-video-estrutura-do-blue-bar-no-rio-vermelho-desaba-em-festa-de-reveillon-morte-de-uma-pessoa-e-confirmada",
+          "source": "Bahia Notícias"
         },
         {
-          "title": "Por que eles temem Cuba?",
-          "url": "https://www.cartacapital.com.br/artigo/por-que-eles-temem-cuba/",
-          "source": "CartaCapital"
+          "title": "MP-BA já havia pedido suspensão do Blue Praia Bar antes de queda",
+          "url": "https://bahia.ba/justica/mp-ba-ja-havia-pedido-suspensao-do-blue-praia-bar-antes-de-queda/",
+          "source": "bahia.ba"
+        }
+      ]
+    },
+    {
+      "query": "devin booker",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
+      "news": [
+        {
+          "title": "Knicks vs. Suns Most Popular Bets & Player Props: Preview & Injury Report",
+          "url": "https://news.bet365.com/en-us/article/knicks-vs-suns-most-popular-bets-player-props-preview-injury-report/2026123118174830531",
+          "source": "bet365"
+        },
+        {
+          "title": "Suns 121-102 Knicks (Dec 31, 2026) Game Recap",
+          "url": "https://www.espn.com/nba/recap?gameId=401910234",
+          "source": "ESPN"
+        },
+        {
+          "title": "Devin Booker extends 30-point streak to four games",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/devin-booker-extends-30-point-streak-to-four-games",
+          "source": "NBC Sports"
+        }
+      ]
+    },
+    {
+      "query": "futebol",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
+      "news": [
+        {
+          "title": "Resumo da Central: Corinthians vende André ao Napoli, Ganso se despede do Flu e Botafogo tem saídas",
+          "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/31/resumo-da-central-corinthians-vende-andre-ao-napoli-ganso-se-despede-do-flu-e-botafogo-tem-saidas.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Empresário relata influência de Ancelotti em escolha de André pelo Napoli",
+          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/31/empresario-relata-influencia-de-ancelotti-em-escolha-de-andre-pelo-napoli.ghtm",
+          "source": "UOL"
+        },
+        {
+          "title": "Nota oficial - André Luiz",
+          "url": "https://www.corinthians.com.br/noticias/nota-oficial-andre-luiz",
+          "source": "Corinthians | Site Oficial"
+        }
+      ]
+    },
+    {
+      "query": "principe harry",
+      "traffic": "2000+",
+      "published": "Thu, 31 Dec 2026 19:50:00 -0800",
+      "news": [
+        {
+          "title": "Retrospectiva da realeza: veja os \"bafões\" que abalaram a Coroa britânica",
+          "url": "https://www.metropoles.com/colunas/claudia-meireles/retrospectiva-da-realeza-veja-os-bafoes-que-abalaram-a-coroa-britanica",
+          "source": "Metrópoles"
+        },
+        {
+          "title": "Com prisão de Andrew e volta de Harry, Charles vive novo 'annus horribilis'",
+          "url": "https://www.uol.com.br/splash/noticias/2026/12/30/o-ano-da-familia-real.ghtm",
+          "source": "UOL"
+        },
+        {
+          "title": "Família Real: Harry de volta, escândalos e reviravoltas marcaram 2026",
+          "url": "https://ofuxico.com.br/realeza/familia-real-harry-de-volta-escandalos-e-reviravoltas-marcaram-2026/",
+          "source": "OFuxico"
+        }
+      ]
+    },
+    {
+      "query": "carnaval 2027",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 19:50:00 -0800",
+      "news": [
+        {
+          "title": "Carnaval 2027: veja a ordem dos desfiles da Série Ouro do Rio",
+          "url": "https://g1.globo.com/rj/rio-de-janeiro/carnaval/2027/noticia/2027/01/01/carnaval-2027-veja-a-ordem-dos-desfiles-da-serie-ouro-do-rio.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Carnaval 2027: veja a ordem dos desfiles do Grupo Especial do Rio",
+          "url": "https://g1.globo.com/rj/rio-de-janeiro/carnaval/2027/noticia/2027/01/01/carnaval-2027-veja-a-ordem-dos-desfiles-do-grupo-especial-do-rio.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Nosso Camarote 2027: programação com Ivete Sangalo, Sean Paul e Gusttavo Lima na Sapucaí",
+          "url": "https://glp4.com/noticia/nosso-camarote-2027-programacao-com-ivete-sangalo-sean-paul-e-gusttavo-lima-na-sapucai",
+          "source": "Site GLP4"
+        }
+      ]
+    },
+    {
+      "query": "netinho",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 19:50:00 -0800",
+      "news": [
+        {
+          "title": "Manoel Carlos, Patrick Stewart, Laura Cardoso e Lito Sousa: relembre as perdas que marcaram 2026",
+          "url": "https://f5.folha.uol.com.br/celebridades/2026/12/manoel-carlos-patrick-stewart-laura-cardoso-e-lito-sousa-relembre-as-perdas-que-marcaram-2026.shtml",
+          "source": "UOL"
+        },
+        {
+          "title": "Cacique Raoni, Bonnie Tyler, Clint Eastwood, Zuenir Ventura, Warren Buffett... As mortes que marcaram 2026",
+          "url": "https://www.bbc.com/portuguese/articles/cxm227033npqo",
+          "source": "BBC"
+        },
+        {
+          "title": "Famosos baianos que morreram em 2026: relembre artistas, músicos, jornalistas e personalidades que deixaram saudade",
+          "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/30/famosos-baianos-que-morreram-em-2026.ghtml",
+          "source": "G1"
         }
       ]
     }
