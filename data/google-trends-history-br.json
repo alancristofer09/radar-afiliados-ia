@@ -587,6 +587,51 @@
           "traffic": "200+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T01:11:00Z",
+      "trends": [
+        {
+          "query": "chatgpt",
+          "traffic": "10000+"
+        },
+        {
+          "query": "quem",
+          "traffic": "500+"
+        },
+        {
+          "query": "courtois",
+          "traffic": "100+"
+        },
+        {
+          "query": "musicas",
+          "traffic": "100+"
+        },
+        {
+          "query": "mariana ximenes",
+          "traffic": "100+"
+        },
+        {
+          "query": "bengals x ravens",
+          "traffic": "500+"
+        },
+        {
+          "query": "flávia alessandra",
+          "traffic": "200+"
+        },
+        {
+          "query": "antónio damásio",
+          "traffic": "200+"
+        },
+        {
+          "query": "gusttavo lima sem barba",
+          "traffic": "100+"
+        },
+        {
+          "query": "new years day",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }

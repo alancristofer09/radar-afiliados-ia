@@ -1,226 +1,226 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2026-12-31T21:43:11Z",
+  "captured_at": "2027-01-01T01:11:00Z",
   "count": 10,
   "trends": [
     {
-      "query": "gui negão",
+      "query": "chatgpt",
+      "traffic": "10000+",
+      "published": "Thu, 31 Dec 2026 16:50:00 -0800",
+      "news": [
+        {
+          "title": "A scam center was about to sell him for $15,000. He asked ChatGPT for help",
+          "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+          "source": "AP News"
+        },
+        {
+          "title": "Trapped in a Cambodian Scam Compound, He Turned to ChatGPT to Escape",
+          "url": "https://www.yahoo.com/news/world/articles/trapped-cambodian-scam-compound-turned-161914731.html",
+          "source": "Yahoo"
+        },
+        {
+          "title": "We got a copy of a scammer’s computer drive. This is what it revealed",
+          "url": "https://www.dcourier.com/news/we-got-a-copy-of-a-scammer-s-computer-drive-this-is-what-it-revealed/article_71efa3d7-4b1e-5ed9-b33c-44c6cc747ada.html",
+          "source": "Prescott Daily Courier"
+        }
+      ]
+    },
+    {
+      "query": "quem",
       "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 13:20:00 -0800",
+      "published": "Thu, 31 Dec 2026 16:50:00 -0800",
       "news": [
         {
-          "title": "Atacante aponta descumprimento do Corinthians e é direto sobre entrar na Justiça",
-          "url": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/corinthians/atacante-aponta-descumprimento-do-corinthians-e-e-direto-sobre-entrar-na-justica/",
-          "source": "Rádio Itatiaia"
+          "title": "Quem Ama Cuida: Ademir descobre armação de trio",
+          "url": "https://gshow.globo.com/novelas/quem-ama-cuida/vem-por-ai/noticia/quem-ama-cuida-ademir-descobre-armacao-de-trio.ghtml",
+          "source": "Gshow"
         },
         {
-          "title": "Corinthians muda operação e negocia venda de Gui Negão por R$ 22 milhões",
-          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/corinthians-muda-negocio-e-negocia-venda-de-gui-negao-por-r-22-milhoes.ghtm",
-          "source": "UOL"
-        },
-        {
-          "title": "Corinthians muda negócio e pode vender Gui Negão a clube turco; veja detalhes",
-          "url": "https://www.gazetaesportiva.com/times/corinthians/corinthians-negociacao-venda-gui-negao-clube-turco/",
-          "source": "Gazeta Esportiva"
-        }
-      ]
-    },
-    {
-      "query": "lito sousa",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 13:20:00 -0800",
-      "news": [
-        {
-          "title": "Viúva de Lito Sousa chora em vídeo e revela futuro de canal sobre aviação",
-          "url": "https://www.uol.com.br/splash/noticias/2026/12/31/viuva-de-lito-sousa-anuncia-volta-do-canal-avioes-e-musicas-no-youtube.ghtm",
-          "source": "UOL"
-        },
-        {
-          "title": "A mulher do Lito e a mensagem de ano novo que você precisa ouvir",
-          "url": "https://araraquaraagora.com/video/a-mulher-do-lito-e-a-mensagem-de-ano-novo-que-voce-precisa-ouvir",
-          "source": "Araraquara Agora"
-        },
-        {
-          "title": "Viúva de Lito Sousa, Mila Seidl anuncia retomada do canal Aviões e Músicas",
-          "url": "https://www.metropoles.com/celebridades/viuva-de-lito-sousa-mila-seidl-anuncia-retomada-do-canal-avioes-e-musicas",
-          "source": "Metrópoles"
-        }
-      ]
-    },
-    {
-      "query": "dulcinéia novaes",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 13:20:00 -0800",
-      "news": [
-        {
-          "title": "Telespectadores homenageiam Dulcinéia Novaes em despedida do jornalismo",
-          "url": "https://g1.globo.com/pr/parana/videos-meio-dia-parana/video/telespectadores-homenageiam-dulcineia-novaes-em-despedida-do-jornalismo-15375531.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Repórter da Globo, Dulcineia Novaes troca Jornalismo pelo Entretenimento",
-          "url": "https://noticiasdatv.uol.com.br/noticia/televisao/reporter-de-rede-da-globo-dulcineia-novaes-troca-jornalismo-pelo-entretenimento-161611",
+          "title": "Como Francesca morreu em Quem Ama Cuida? Novas pistas do crime vêm à tona",
+          "url": "https://noticiasdatv.uol.com.br/noticia/novelas/como-francesca-morreu-em-quem-ama-cuida-novas-pistas-do-crime-vem-a-tona-161437",
           "source": "Notícias da TV"
         },
         {
-          "title": "Dulcineia Novaes deixa jornalismo da RPC e anuncia novidades na emissora",
-          "url": "https://www.bonde.com.br/entretenimento/televisao/dulcineia-novaes-deixa-jornalismo-da-rpc-e-anuncia-novidades-na-emissora",
-          "source": "Bonde"
+          "title": "Luan mostra a Ademir as imagens das câmeras do aeroporto: confira resumo de Quem Ama Cuida nesta quinta-feira, 31/12",
+          "url": "https://veja.abril.com.br/cultura/luan-mostra-a-ademir-as-imagens-das-cameras-do-aeroporto-confira-resumo-de-quem-ama-cuida-nesta-quinta-feira-31-12/",
+          "source": "VEJA"
         }
       ]
     },
     {
-      "query": "paulo henrique ganso",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 13:20:00 -0800",
+      "query": "courtois",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 16:50:00 -0800",
       "news": [
         {
-          "title": "Ganso se despede e lamenta saída do Fluminense: \"Nem tudo depende da nossa vontade\"",
-          "url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/31/ganso-se-despede-do-fluminense-os-ciclos-se-encerram-mas-a-historia-permanece.ghtml",
+          "title": "Courtois sofre lesão em treino aberto do Real Madrid",
+          "url": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/courtois-sofre-lesao-em-treino-aberto-do-real-madrid.ghtml",
           "source": "ge"
         },
         {
-          "title": "Com último dia de 2026, veja quem deixa o Fluminense",
-          "url": "https://odia.ig.com.br/esporte/fluminense/2026/12/7336156-com-ultimo-dia-de-2026-veja-quem-deixa-o-fluminense.html",
-          "source": "O Dia"
+          "title": "Courtois se lesiona em treino e deve desfalcar Real Madrid no início do ano",
+          "url": "https://www.metropoles.com/esportes/courtois-se-lesiona-em-treino-e-deve-desfalcar-real-madrid-no-inicio-do-ano",
+          "source": "Metrópoles"
         },
         {
-          "title": "Ganso de volta ao Santos? Neymar quer retorno do meia à Vila Belmiro em 2027",
-          "url": "https://www.atribuna.com.br/esportes/santos-fc/ganso-de-volta-ao-santos-neymar-quer-retorno-do-meia-a-vila-belmiro-em-2027-1.541599",
-          "source": "A Tribuna"
+          "title": "Real Madrid perde titular para Champions League e Copa do Rei após lesão em treino",
+          "url": "https://www.lance.com.br/futebol-internacional/real-madrid-perde-courtois-por-lesao-e-goleiro-desfalca-equipe-na-champions-e-na-copa-do-rei.html",
+          "source": "LANCE!"
         }
       ]
     },
     {
-      "query": "dona do pedaço",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 13:10:00 -0800",
-      "news": [
-        {
-          "title": "A Dona do Pedaço: Vivi se apaixona por Chiclete e descobre ser prima dele",
-          "url": "https://noticiasdatv.uol.com.br/noticia/novelas/a-dona-do-pedaco-vivi-se-apaixona-por-chiclete-e-descobre-ser-prima-dele-161088",
-          "source": "Notícias da TV"
-        },
-        {
-          "title": "A Dona do Pedaço: Chiclete se encanta por Vivi sem imaginar que ela é sua próxima vítima",
-          "url": "https://www.tvpop.com.br/410753/a-dona-do-pedaco-chiclete-se-encanta-por-vivi-sem-imaginar-que-ela-e-sua-proxima-vitima/",
-          "source": "TV Pop"
-        },
-        {
-          "title": "Na noite de Natal, Globo amarga 3 recordes negativos de uma vez só no Ibope",
-          "url": "https://noticiasdatv.uol.com.br/noticia/audiencias/na-noite-de-natal-globo-amarga-3-recordes-negativos-de-uma-vez-so-no-ibope-161425",
-          "source": "Notícias da TV"
-        }
-      ]
-    },
-    {
-      "query": "yeferson soteldo",
+      "query": "musicas",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 13:10:00 -0800",
+      "published": "Thu, 31 Dec 2026 16:40:00 -0800",
       "news": [
         {
-          "title": "Bruno Lima: Lembra dele? Santos conta as horas para receber R$ 11 mi do Flu por Soteldo",
-          "url": "https://www.uol.com.br/esporte/colunas/bruno-lima/2026/12/31/lembra-dele-santos-conta-as-horas-para-receber-r-11-mi-do-flu-por-soteldo.htm",
-          "source": "UOL"
+          "title": "E lá se vai 2026 como mais um ano pautado pela salutar diversidade da música produzida no Brasil...",
+          "url": "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/12/31/e-la-se-vai-2026-como-mais-um-ano-pautado-pela-salutar-diversidade-da-musica-produzida-no-brasil.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Yeferson Soteldo, do Fluminense, no Grêmio? Veja o que apuramos",
-          "url": "https://www.terra.com.br/esportes/futebol/mercado-da-bola/yeferson-soteldo-do-fluminense-no-gremio-veja-o-que-apuramos,0f989ee6ca7fae501ee98f170afc6fac6j8eqman.html",
-          "source": "Terra"
+          "title": "Do sacode à fase zen, o ano de mudanças de Anitta na música e vida pessoal",
+          "url": "https://veja.abril.com.br/cultura/do-sacode-a-fase-zen-o-ano-de-mudancas-de-anitta-na-musica-e-vida-pessoal/",
+          "source": "VEJA"
         },
         {
-          "title": "Jornalista nega interesse do Grêmio por Soteldo, do Fluminense",
-          "url": "https://www.netflu.com.br/jornalista-nega-interesse-do-gremio-por-soteldo-do-fluminense/",
-          "source": "NETFLU"
+          "title": "De Belchior ao Grammy Latino: os destaques da música em 2026",
+          "url": "https://mais.opovo.com.br/jornal/vidaearte/2026/12/30/de-belchior-ao-grammy-latino-os-destaques-da-musica-em-2026.html",
+          "source": "O POVO"
         }
       ]
     },
     {
-      "query": "previsão do tempo guaratuba",
+      "query": "mariana ximenes",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 13:10:00 -0800",
+      "published": "Thu, 31 Dec 2026 16:30:00 -0800",
       "news": [
         {
-          "title": "Previsão do tempo hoje para Pontal do Paraná (PR): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-pontal-do-parana-pr-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
+          "title": "Filme com Mariana Ximenes é o mais reprisado da TV em 2026; veja lista",
+          "url": "https://natelinha.uol.com.br/televisao/2026/12/31/filme-com-mariana-ximenes-e-o-mais-reprisado-da-tv-em-2026-veja-lista-252488.php",
+          "source": "NaTelinha"
         },
         {
-          "title": "Previsão do tempo hoje para Pontal do Paraná (PR): Sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
-          "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/29/previsao-do-tempo-hoje-para-pontal-do-parana-pr-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
+          "title": "Quincas Berro D’Água é o filme mais reprisado da TV em 2026",
+          "url": "https://pipocamoderna.com.br/2026/12/quincas-berro-dagua-filme-reprisado-2026/",
+          "source": "Pipoca Moderna"
         },
         {
-          "title": "Previsão do tempo hoje para Matinhos (PR): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
-          "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/28/previsao-do-tempo-hoje-para-matinhos-pr-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
-          "source": "G1"
+          "title": "Resumo de Quem Ama Cuida: Próximo capítulo da novela, sexta, 1º de janeiro",
+          "url": "https://noticiasdatv.uol.com.br/noticia/novelas/resumo-de-quem-ama-cuida-proximo-capitulo-da-novela-sexta-1-de-janeiro-161364",
+          "source": "Notícias da TV"
         }
       ]
     },
     {
-      "query": "extra",
+      "query": "bengals x ravens",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 16:20:00 -0800",
+      "news": [
+        {
+          "title": "NFL terá jogo na virada do ano, com show de fogos visto das arquibancadas; saiba mais",
+          "url": "https://oglobo.globo.com/esportes/noticia/2026/12/31/nfl-tera-jogo-na-virada-do-ano-com-show-de-fogos-visto-das-arquibancadas-saiba-mais.ghtml",
+          "source": "O GLOBO"
+        },
+        {
+          "title": "NFL: duelo entre rivais na virada do ano pode coroar primeiro campeão de 2027",
+          "url": "https://www.cnnbrasil.com.br/esportes/futebol-americano/nfl-duelo-entre-rivais-na-virada-do-ano-pode-coroar-primeiro-campeao-de-2027/",
+          "source": "CNN Brasil"
+        },
+        {
+          "title": "NBA e NFL terão jogos durante a virada do ano; veja a programação e onde assistir",
+          "url": "https://www.lance.com.br/mais-esportes/nba-e-nfl-terao-jogos-durante-a-virada-do-ano-veja-a-programacao-e-onde-assistir.html",
+          "source": "LANCE!"
+        }
+      ]
+    },
+    {
+      "query": "flávia alessandra",
       "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 13:00:00 -0800",
+      "published": "Thu, 31 Dec 2026 16:20:00 -0800",
       "news": [
         {
-          "title": "Veja a abertura de Fate/EXTRA Record",
-          "url": "https://psxbrasil.com.br/veja-a-abertura-de-fate-extra-record/",
-          "source": "PSX Brasil"
+          "title": "Vestido vermelho e brincos de morango: Flávia Alessandra encanta em Natal de ‘Quem Ama Cuida’",
+          "url": "https://ffw.com.br/noticias/moda/vestido-vermelho-e-brincos-de-morango-flavia-alessandra-encanta-em-natal-de-quem-ama-cuida/",
+          "source": "FFW"
         },
         {
-          "title": "Fate/EXTRA Record | Novo trailer revela arenas",
-          "url": "https://cromossomonerd.com.br/games/fate-extra-record-trailer-arenas/",
-          "source": "Cromossomo Nerd"
+          "title": "Quem Ama Cuida: investigação do assassinato de Arthur tem um novo alvo; confira!",
+          "url": "https://gshow.globo.com/novelas/quem-ama-cuida/vem-por-ai/noticia/quem-ama-cuida-investigacao-do-assassinato-de-arthur-tem-um-novo-alvo-confira.ghtml",
+          "source": "Gshow"
         },
         {
-          "title": "Fate/EXTRA Record ganha vídeo de sua abertura",
-          "url": "https://universonintendo.com/fate-extra-record-ganha-video-de-sua-abertura/",
-          "source": "Universo Nintendo"
+          "title": "Quem Ama Cuida força a barra com 2 suspeitos e compromete a própria história",
+          "url": "https://noticiasdatv.uol.com.br/noticia/novelas/quem-ama-cuida-forca-a-barra-com-2-suspeitos-e-compromete-a-propria-historia-161513",
+          "source": "Notícias da TV"
         }
       ]
     },
     {
-      "query": "mei",
-      "traffic": "1000+",
-      "published": "Thu, 31 Dec 2026 13:00:00 -0800",
+      "query": "antónio damásio",
+      "traffic": "200+",
+      "published": "Thu, 31 Dec 2026 16:20:00 -0800",
       "news": [
         {
-          "title": "Dívidas do MEI serão perdoadas automaticamente a partir desta sexta",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta",
-          "source": "Agência Brasil"
-        },
-        {
-          "title": "Novo teto, perdão de dívidas e Pix estão entre as mudanças para o MEI em 2027; entenda o que muda",
-          "url": "https://www1.folha.uol.com.br/mercado/2026/12/novo-teto-perdao-de-dividas-e-pix-estao-entre-as-mudancas-para-o-mei-em-2027-entenda-o-que-muda.shtml",
+          "title": "Morre o português António Damásio, referência mundial da neurociência",
+          "url": "https://www1.folha.uol.com.br/ciencia/2026/12/morre-o-portugues-antonio-damasio-referencia-mundial-da-neurociencia.shtml",
           "source": "Folha de S.Paulo"
         },
         {
-          "title": "MEI terá novo limite de faturamento de R$ 110 mil em 2027",
-          "url": "https://sbtnews.sbt.com.br/noticia/economia/mei-tera-novo-limite-de-faturamento-de-r-110-mil-em-2027",
-          "source": "SBT News"
+          "title": "Morreu António Damásio, um dos neurocientistas mais relevantes do mundo",
+          "url": "https://www.publico.pt/2026/12/31/ciencia/noticia/morreu-antonio-damasio-neurocientistas-relevantes-mundo-2199929",
+          "source": "Público"
+        },
+        {
+          "title": "Morre neurocientista Antonio Damásio, aos 82 anos",
+          "url": "https://www.estadao.com.br/tecmundo/morre-neurocientista-antonio-damasio-aos-82-anos/",
+          "source": "Estadão"
         }
       ]
     },
     {
-      "query": "pao de acucar",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 12:50:00 -0800",
+      "query": "gusttavo lima sem barba",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 16:20:00 -0800",
       "news": [
         {
-          "title": "Dono do Pão de Açúcar obtém desconto de R$ 7,8 bi em dívidas com a União",
-          "url": "https://economia.uol.com.br/noticias/reuters/2026/12/30/gpa-faz-acordo-que-garante-desconto-de-76-em-dividas-federais-de-r103-bi.htm",
-          "source": "UOL Economia"
+          "title": "Sem barba, Gusttavo Lima é comparado a Léo Magalhães: 'Não o reconheço",
+          "url": "https://oglobo.globo.com/ela/noticia/2026/12/31/sem-barba-gusttavo-lima-e-comparado-a-leo-magalhaes-nao-o-reconheco.ghtml",
+          "source": "O GLOBO"
         },
         {
-          "title": "Assaí diz que aceitou ser fiador do GPA para evitar anos de incerteza jurídica",
-          "url": "https://valor.globo.com/empresas/noticia/2026/12/30/assa-diz-que-aceitou-ser-fiador-do-gpa-para-evitar-anos-de-incerteza-jurdica.ghtml",
-          "source": "Valor Econômico"
+          "title": "Gusttavo Lima exibe novo visual sem barba e apaga todas as fotos do perfil - 30/12/2026 - Celebridades",
+          "url": "https://f5.folha.uol.com.br/celebridades/2026/12/gusttavo-lima-exibe-novo-visual-sem-barba-e-apaga-todas-as-fotos-do-perfil.shtml",
+          "source": "UOL"
         },
         {
-          "title": "PGFN firma transação tributária histórica com Grupo Pão de Açúcar e encerra litígios de mais de duas décadas",
-          "url": "https://www.gov.br/pgfn/pt-br/assuntos/noticias/2026/pgfn-firma-transacao-tributaria-historica-com-grupo-pao-de-acucar-e-encerra-litigios-de-mais-de-duas-decadas",
-          "source": "Governo Federal"
+          "title": "Gusttavo Lima ganha apelido de 'Gusttavo Lima do Antigo Testamento' após mudar o visual",
+          "url": "https://www.correio24horas.com.br/em-alta/gusttavo-lima-ganha-apelido-de-gusttavo-lima-do-antigo-testamento-apos-mudar-o-visual-1226",
+          "source": "Jornal Correio"
+        }
+      ]
+    },
+    {
+      "query": "new years day",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 16:20:00 -0800",
+      "news": [
+        {
+          "title": "El Niño-fueled superstorm tears up SoCal with mudslides, possible tornado",
+          "url": "https://www.latimes.com/california/story/2026-12-31/socal-new-years-storm",
+          "source": "Los Angeles Times"
+        },
+        {
+          "title": "California storm triggers possible tornado, flooding and feet of snow",
+          "url": "https://weather.com/2026/12/31/storms/severe/california-storm-triggers-possible-tornado-flooding-and-feet-of-snow",
+          "source": "The Weather Channel"
+        },
+        {
+          "title": "Live updates: LA at high risk for excessive rainfall on New Year's Day",
+          "url": "https://www.nbclosangeles.com/weather-news/california-storms-flooding-forecast-new-years-live-updates/3987225/",
+          "source": "NBC Los Angeles"
         }
       ]
     }
