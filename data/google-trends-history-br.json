@@ -632,6 +632,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T03:58:08Z",
+      "trends": [
+        {
+          "query": "auckland football club x adelaide united",
+          "traffic": "200+"
+        },
+        {
+          "query": "amuzu",
+          "traffic": "2000+"
+        },
+        {
+          "query": "lua hoje",
+          "traffic": "1000+"
+        },
+        {
+          "query": "luiz fux",
+          "traffic": "1000+"
+        },
+        {
+          "query": "diogo nogueira",
+          "traffic": "100+"
+        },
+        {
+          "query": "oklahoma city thunder",
+          "traffic": "500+"
+        },
+        {
+          "query": "ana castela",
+          "traffic": "200+"
+        },
+        {
+          "query": "exercito brasileiro",
+          "traffic": "200+"
+        },
+        {
+          "query": "hoje",
+          "traffic": "200+"
+        },
+        {
+          "query": "forças armadas",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }
