@@ -857,6 +857,51 @@
           "traffic": "2000+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T18:52:35Z",
+      "trends": [
+        {
+          "query": "universidade federal de minas gerais",
+          "traffic": "100+"
+        },
+        {
+          "query": "ministro",
+          "traffic": "2000+"
+        },
+        {
+          "query": "regina duarte",
+          "traffic": "200+"
+        },
+        {
+          "query": "mandaca",
+          "traffic": "100+"
+        },
+        {
+          "query": "lima duarte",
+          "traffic": "500+"
+        },
+        {
+          "query": "sorveteria",
+          "traffic": "500+"
+        },
+        {
+          "query": "titanic",
+          "traffic": "200+"
+        },
+        {
+          "query": "al nasr",
+          "traffic": "200+"
+        },
+        {
+          "query": "bento",
+          "traffic": "100+"
+        },
+        {
+          "query": "pis 2027",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }
