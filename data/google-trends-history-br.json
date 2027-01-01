@@ -722,6 +722,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T09:53:55Z",
+      "trends": [
+        {
+          "query": "refeição",
+          "traffic": "100+"
+        },
+        {
+          "query": "a praça é nossa",
+          "traffic": "200+"
+        },
+        {
+          "query": "hoje e feriado",
+          "traffic": "500+"
+        },
+        {
+          "query": "salário mínimo",
+          "traffic": "2000+"
+        },
+        {
+          "query": "dodf",
+          "traffic": "100+"
+        },
+        {
+          "query": "after",
+          "traffic": "100+"
+        },
+        {
+          "query": "dia 1 de janeiro é feriado",
+          "traffic": "500+"
+        },
+        {
+          "query": "metro",
+          "traffic": "100+"
+        },
+        {
+          "query": "uber",
+          "traffic": "500+"
+        },
+        {
+          "query": "em",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }

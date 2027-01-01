@@ -1,205 +1,225 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-01T07:16:33Z",
+  "captured_at": "2027-01-01T09:53:55Z",
   "count": 10,
   "trends": [
     {
-      "query": "musicas virada 2027",
+      "query": "refeição",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 22:00:00 -0800",
+      "published": "Fri, 1 Jan 2027 01:30:00 -0800",
       "news": [
         {
-          "title": "Acreanos celebram chegada de 2027 com festa, música e queima de fogos no Centro de Rio Branco",
-          "url": "https://g1.globo.com/ac/acre/noticia/2027/01/01/acreanos-celebram-chegada-de-2027-com-festa-musica-e-queima-de-fogos-no-centro-de-rio-branco.ghtml",
-          "source": "G1"
+          "title": "Vereador Sargento Leomar critica falta de aviso prévio no aumento do Restaurante Popular e cita risco de pressão na passagem de ônibus",
+          "url": "https://clubenoticia.com.br/vereador-sargento-leomar-critica-falta-de-aviso-previo-no-aumento-do-restaurante-popular-e-cita-risco-de-pressao-na-passagem-de-onibus/",
+          "source": "Clube Notícia"
         },
         {
-          "title": "Adeus, 2026! Veja FOTOS das comemorações para chegada de 2027 no Acre",
-          "url": "https://g1.globo.com/ac/acre/noticia/2027/01/01/fotos-reveillon-2027-acre.ghtml",
-          "source": "G1"
+          "title": "Restaurante Popular anuncia aumento de 50% na refeição",
+          "url": "https://patosnoticias.com.br/restaurante-popular-anuncia-aumento-de-50-na-refeicao/",
+          "source": "Patos Notícias"
         },
         {
-          "title": "Montagem da estrutura para o Réveillon altera o trânsito no centro de Rio Branco",
-          "url": "https://g1.globo.com/ac/acre/videos-jornal-do-acre-2-edicao/video/montagem-da-estrutura-para-o-reveillon-altera-o-transito-no-centro-de-rio-branco-15374145.ghtml",
-          "source": "G1"
+          "title": "Restaurante Popular de Patos de Minas passará a cobrar R$6,00 por refeição a partir de janeiro",
+          "url": "https://patoshoje.com.br/noticias/restaurante-popular-de-patos-de-minas-passara-a-cobrar-r600-por-refeicao-a-partir-de-janeiro-98974.html",
+          "source": "Patos Hoje"
         }
       ]
     },
     {
-      "query": "mc donalds",
-      "traffic": "1000+",
-      "published": "Thu, 31 Dec 2026 21:40:00 -0800",
+      "query": "a praça é nossa",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 01:30:00 -0800",
       "news": [
         {
-          "title": "McDonald's cadastra currículos para atendente de restaurante em Mogi das Cruzes e na região",
-          "url": "https://noticiasdemogi.com.br/mcdonalds-cadastra-curriculos-para-atendente-de-restaurante-em-mogi-das-cruzes-e-na-regiao/",
-          "source": "Notícias de Mogi"
+          "title": "Triste com o fim da ‘A praça é nossa’, Carlos Alberto de Nóbrega se refugia em sítio; fotos",
+          "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2027/01/01/triste-com-o-fim-da-a-praca-e-nossa-carlos-alberto-de-nobrega-se-refugia-em-sitio-fotos.ghtml",
+          "source": "O GLOBO"
+        },
+        {
+          "title": "Com aposentaria anunciada, Carlos Alberto de Nóbrega curte sítio",
+          "url": "https://www.midianews.com.br/variedades/com-aposentaria-anunciada-carlos-alberto-de-nobrega-curte-sitio/537797",
+          "source": "MidiaNews"
+        },
+        {
+          "title": "Aos 90 anos, Carlos Alberto de Nóbrega curte piscina em sítio de 40 mil m² após fim de 'A Praça É Nossa'",
+          "url": "https://caras.com.br/casa-dos-famosos/aos-90-anos-carlos-alberto-de-nobrega-curte-piscina-em-sitio-de-40-mil-m%C2%B2-apos-fim-de-a-praca-e-nossa.phtml",
+          "source": "CARAS Brasil"
         }
       ]
     },
     {
-      "query": "príncipe harry",
+      "query": "hoje e feriado",
       "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
+      "published": "Fri, 1 Jan 2027 01:20:00 -0800",
       "news": [
         {
-          "title": "Harry e Meghan sofrem novo baque financeiro com fracasso de filme nos cinemas",
-          "url": "https://revistamonet.globo.com/celebridades/noticia/2026/12/harry-e-meghan-sofrem-novo-baque-financeiro-com-fracasso-de-filme-nos-cinemas.ghtml",
-          "source": "Globo"
-        },
-        {
-          "title": "Estreia cinematográfica de Harry e Meghan Markle fica aquém das expectativas na bilheteira",
-          "url": "https://caras.pt/realeza/2026-12-31-estreia-cinematografica-de-harry-e-meghan-markle-fica-aquem-das-expectativas-na-bilheteira/",
-          "source": "Caras Portugal"
-        },
-        {
-          "title": "Retrospectiva da realeza: veja os \"bafões\" que abalaram a Coroa britânica",
-          "url": "https://www.metropoles.com/colunas/claudia-meireles/retrospectiva-da-realeza-veja-os-bafoes-que-abalaram-a-coroa-britanica",
-          "source": "Metrópoles"
-        }
-      ]
-    },
-    {
-      "query": "prefeito de angical do piauí",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 20:10:00 -0800",
-      "news": [
-        {
-          "title": "Prefeito em tratamento contra leucemia passa festas de fim de ano internado e faz reflexão: 'Agradeça por tudo'",
-          "url": "https://g1.globo.com/pi/piaui/noticia/2026/12/31/prefeito-em-tratamento-contra-leucemia.ghtml",
+          "title": "Dia 31 de dezembro é feriado? Entenda o que diz a lei",
+          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/dia-31-de-dezembro-e-feriado-entenda-o-que-diz-a-lei.ghtml",
           "source": "G1"
+        },
+        {
+          "title": "Entenda se dia 31 de dezembro é feriado ou ponto facultativo",
+          "url": "https://diariodonordeste.verdesmares.com.br/ultima-hora/pais/31-de-dezembro-e-feriado-ou-ponto-facultativo-entenda-1.3814936",
+          "source": "Diário do Nordeste"
+        },
+        {
+          "title": "Ano-Novo: empresas podem exigir expediente sem pagar a mais?",
+          "url": "https://www.contadores.cnt.br/noticias/artigos/2026/12/30/ano-novo-empresas-podem-exigir-expediente-sem-pagar-a-mais.html",
+          "source": "Contadores.cnt.br"
         }
       ]
     },
     {
-      "query": "blue praia bar",
+      "query": "salário mínimo",
       "traffic": "2000+",
-      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
+      "published": "Fri, 1 Jan 2027 00:50:00 -0800",
       "news": [
         {
-          "title": "Uma pessoa morre e outras dez ficam feridas após desabamento durante festa de Réveillon em Salvador",
-          "url": "https://g1.globo.com/ba/bahia/noticia/2027/01/01/desabamento-morte-feridos-durante-festa-de-reveillon-em-salvador.ghtml",
+          "title": "Ano novo, regras novas: o que muda para MEIs, pequenas empresas, autônomos e quem quer se aposentar",
+          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/o-que-muda-para-meis-pequenas-empresas-autonomos-e-quem-quer-se-aposentar.ghtml",
           "source": "G1"
         },
         {
-          "title": "VÍDEO: Estrutura do Blue Bar no Rio Vermelho desaba em festa de Réveillon; morte de uma pessoa é confirmada",
-          "url": "https://www.bahianoticias.com.br/noticia/325263-video-estrutura-do-blue-bar-no-rio-vermelho-desaba-em-festa-de-reveillon-morte-de-uma-pessoa-e-confirmada",
-          "source": "Bahia Notícias"
+          "title": "Salário mínimo, aposentadoria, MEI e investimentos: O que muda a partir de 1º de janeiro de 2027",
+          "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/",
+          "source": "CNN Brasil"
         },
         {
-          "title": "MP-BA já havia pedido suspensão do Blue Praia Bar antes de queda",
-          "url": "https://bahia.ba/justica/mp-ba-ja-havia-pedido-suspensao-do-blue-praia-bar-antes-de-queda/",
-          "source": "bahia.ba"
+          "title": "Salário mínimo sobe para R$ 1.743 nesta sexta (1º) e muda aposentadorias do INSS",
+          "url": "https://www1.folha.uol.com.br/mercado/2027/01/salario-minimo-sobe-para-r-1743-nesta-sexta-1o-e-muda-aposentadorias-do-inss.shtml",
+          "source": "Folha de S.Paulo"
         }
       ]
     },
     {
-      "query": "devin booker",
-      "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
+      "query": "dodf",
+      "traffic": "100+",
+      "published": "Fri, 1 Jan 2027 00:30:00 -0800",
       "news": [
         {
-          "title": "Knicks vs. Suns Most Popular Bets & Player Props: Preview & Injury Report",
-          "url": "https://news.bet365.com/en-us/article/knicks-vs-suns-most-popular-bets-player-props-preview-injury-report/2026123118174830531",
-          "source": "bet365"
+          "title": "Diário Oficial 31/12 em 11 atos: garantia da linha do BRB",
+          "url": "https://radiocorredor.com.br/posts/o-diario-oficial-explicado-em-11-atos-31-de-dezembro",
+          "source": "Rádio Corredor"
         },
         {
-          "title": "Suns 121-102 Knicks (Dec 31, 2026) Game Recap",
-          "url": "https://www.espn.com/nba/recap?gameId=401910234",
+          "title": "Diário Oficial 29/12 em 11 atos: crédito de R$ 146,4 mi",
+          "url": "https://radiocorredor.com.br/posts/o-diario-oficial-explicado-em-11-atos-29-de-dezembro",
+          "source": "Rádio Corredor"
+        },
+        {
+          "title": "Diário Oficial 24/12 em 11 atos: créditos e Lago Sul",
+          "url": "https://radiocorredor.com.br/posts/o-diario-oficial-explicado-em-11-atos-24-de-dezembro",
+          "source": "Rádio Corredor"
+        }
+      ]
+    },
+    {
+      "query": "after",
+      "traffic": "100+",
+      "published": "Fri, 1 Jan 2027 00:20:00 -0800",
+      "news": [
+        {
+          "title": "Falcons release James Pearce after 2 fights with teammate Za'Darius Smith",
+          "url": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
           "source": "ESPN"
         },
         {
-          "title": "Devin Booker extends 30-point streak to four games",
-          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/devin-booker-extends-30-point-streak-to-four-games",
+          "title": "Falcons release 2025 first-rounder James Pearce Jr. after practice fight with Za'Darius Smith",
+          "url": "https://www.nfl.com/news/james-pearce-jr-release-falcons-zadarius-smith-fight",
+          "source": "NFL.com"
+        },
+        {
+          "title": "Falcons release James Pearce",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-plan-to-release-james-pearce",
           "source": "NBC Sports"
         }
       ]
     },
     {
-      "query": "futebol",
-      "traffic": "200+",
-      "published": "Thu, 31 Dec 2026 20:00:00 -0800",
-      "news": [
-        {
-          "title": "Resumo da Central: Corinthians vende André ao Napoli, Ganso se despede do Flu e Botafogo tem saídas",
-          "url": "https://ge.globo.com/pe/futebol/noticia/2026/12/31/resumo-da-central-corinthians-vende-andre-ao-napoli-ganso-se-despede-do-flu-e-botafogo-tem-saidas.ghtml",
-          "source": "ge"
-        },
-        {
-          "title": "Empresário relata influência de Ancelotti em escolha de André pelo Napoli",
-          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/31/empresario-relata-influencia-de-ancelotti-em-escolha-de-andre-pelo-napoli.ghtm",
-          "source": "UOL"
-        },
-        {
-          "title": "Nota oficial - André Luiz",
-          "url": "https://www.corinthians.com.br/noticias/nota-oficial-andre-luiz",
-          "source": "Corinthians | Site Oficial"
-        }
-      ]
-    },
-    {
-      "query": "principe harry",
-      "traffic": "2000+",
-      "published": "Thu, 31 Dec 2026 19:50:00 -0800",
-      "news": [
-        {
-          "title": "Retrospectiva da realeza: veja os \"bafões\" que abalaram a Coroa britânica",
-          "url": "https://www.metropoles.com/colunas/claudia-meireles/retrospectiva-da-realeza-veja-os-bafoes-que-abalaram-a-coroa-britanica",
-          "source": "Metrópoles"
-        },
-        {
-          "title": "Com prisão de Andrew e volta de Harry, Charles vive novo 'annus horribilis'",
-          "url": "https://www.uol.com.br/splash/noticias/2026/12/30/o-ano-da-familia-real.ghtm",
-          "source": "UOL"
-        },
-        {
-          "title": "Família Real: Harry de volta, escândalos e reviravoltas marcaram 2026",
-          "url": "https://ofuxico.com.br/realeza/familia-real-harry-de-volta-escandalos-e-reviravoltas-marcaram-2026/",
-          "source": "OFuxico"
-        }
-      ]
-    },
-    {
-      "query": "carnaval 2027",
+      "query": "dia 1 de janeiro é feriado",
       "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 19:50:00 -0800",
+      "published": "Fri, 1 Jan 2027 00:10:00 -0800",
       "news": [
         {
-          "title": "Carnaval 2027: veja a ordem dos desfiles da Série Ouro do Rio",
-          "url": "https://g1.globo.com/rj/rio-de-janeiro/carnaval/2027/noticia/2027/01/01/carnaval-2027-veja-a-ordem-dos-desfiles-da-serie-ouro-do-rio.ghtml",
+          "title": "Réveillon de Fortaleza 2027 tem horários definidos para shows nos três polos da festa",
+          "url": "https://www.fortaleza.ce.gov.br/noticias/reveillon-de-fortaleza-2027-tem-horarios-definidos-para-shows-nos-tres-polos-da-festa",
+          "source": "Prefeitura de Fortaleza"
+        },
+        {
+          "title": "Frota de ônibus em Fortaleza é reforçada para festas de Réveillon",
+          "url": "https://g1.globo.com/ce/ceara/videos-cetv-2-edicao/video/frota-de-onibus-em-fortaleza-e-reforcada-para-festas-de-reveillon-15375878.ghtml",
           "source": "G1"
         },
         {
-          "title": "Carnaval 2027: veja a ordem dos desfiles do Grupo Especial do Rio",
-          "url": "https://g1.globo.com/rj/rio-de-janeiro/carnaval/2027/noticia/2027/01/01/carnaval-2027-veja-a-ordem-dos-desfiles-do-grupo-especial-do-rio.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Nosso Camarote 2027: programação com Ivete Sangalo, Sean Paul e Gusttavo Lima na Sapucaí",
-          "url": "https://glp4.com/noticia/nosso-camarote-2027-programacao-com-ivete-sangalo-sean-paul-e-gusttavo-lima-na-sapucai",
-          "source": "Site GLP4"
+          "title": "Ano Novo 2027: festas agitam pontos famosos do Brasil",
+          "url": "https://www.cnnbrasil.com.br/nacional/brasil/ano-novo-2027/",
+          "source": "CNN Brasil"
         }
       ]
     },
     {
-      "query": "netinho",
+      "query": "metro",
       "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 19:50:00 -0800",
+      "published": "Fri, 1 Jan 2027 00:10:00 -0800",
       "news": [
         {
-          "title": "Manoel Carlos, Patrick Stewart, Laura Cardoso e Lito Sousa: relembre as perdas que marcaram 2026",
-          "url": "https://f5.folha.uol.com.br/celebridades/2026/12/manoel-carlos-patrick-stewart-laura-cardoso-e-lito-sousa-relembre-as-perdas-que-marcaram-2026.shtml",
-          "source": "UOL"
+          "title": "Rural Metro Fire captain placed on administrative leave without pay after arrest, department says",
+          "url": "https://www.wvlt.tv/2027/01/01/rural-metro-fire-captain-placed-administrative-leave-without-pay-after-arrest-department-says/",
+          "source": "WVLT"
         },
         {
-          "title": "Cacique Raoni, Bonnie Tyler, Clint Eastwood, Zuenir Ventura, Warren Buffett... As mortes que marcaram 2026",
-          "url": "https://www.bbc.com/portuguese/articles/cxm227033npqo",
+          "title": "Knox County Rural Metro Fire captain on leave after arrest by federal authorities",
+          "url": "https://www.yahoo.com/news/us/articles/knox-county-rural-metro-fire-050334150.html",
+          "source": "Yahoo"
+        },
+        {
+          "title": "Rural Metro captain placed on administrative leave after arrest by federal officials",
+          "url": "https://www.wbir.com/article/news/crime/rural-metro-captain-placed-on-administrative-leave-after-arrest-by-federal-officials/51-93db255f-cc1f-48ee-9b49-7b128f4b4219",
+          "source": "WBIR"
+        }
+      ]
+    },
+    {
+      "query": "uber",
+      "traffic": "500+",
+      "published": "Thu, 31 Dec 2026 23:50:00 -0800",
+      "news": [
+        {
+          "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+          "url": "https://www.bbc.com/news/articles/cmwyynz2qyvlo",
           "source": "BBC"
         },
         {
-          "title": "Famosos baianos que morreram em 2026: relembre artistas, músicos, jornalistas e personalidades que deixaram saudade",
-          "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/30/famosos-baianos-que-morreram-em-2026.ghtml",
+          "title": "Kiefer Sutherland charged with three misdemeanors after alleged assault of Uber driver",
+          "url": "https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver",
+          "source": "The Guardian"
+        },
+        {
+          "title": "Kiefer Sutherland Charged with Three Misdemeanors After Alleged Uber Altercation",
+          "url": "https://www.tmz.com/2026/12/31/kiefer-sutherland-charged-with-three-misdemeanors/",
+          "source": "TMZ"
+        }
+      ]
+    },
+    {
+      "query": "em",
+      "traffic": "100+",
+      "published": "Thu, 31 Dec 2026 23:40:00 -0800",
+      "news": [
+        {
+          "title": "Presidente da Agrishow vê retomada em 2027 após um dos piores ciclos do agro: 'Nada que possa atrapalhar'",
+          "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2027/01/01/presidente-da-agrishow-ve-retomada-em-2027-apos-um-dos-piores-ciclos-do-agro-nada-que-possa-atrapalhar.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Agrishow projeta retomada do agronegócio em 2027",
+          "url": "https://correiodopovo-al.com.br/noticia/2027/01/01/agrishow-projeta-retomada-do-agronegocio-em-2027",
+          "source": "Correio do Povo Penedo"
+        },
+        {
+          "title": "Presidente da Agrishow vê retomada em 2027 após um dos piores ciclos do agronegócio",
+          "url": "https://g1.globo.com/sp/ribeirao-preto-franca/video/presidente-da-agrishow-ve-retomada-em-2027-apos-um-dos-piores-ciclos-do-agronegocio-15370765.ghtml",
           "source": "G1"
         }
       ]
