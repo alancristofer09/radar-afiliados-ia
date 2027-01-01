@@ -767,6 +767,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-01T12:57:23Z",
+      "trends": [
+        {
+          "query": "míssil",
+          "traffic": "200+"
+        },
+        {
+          "query": "imposto split payment",
+          "traffic": "2000+"
+        },
+        {
+          "query": "abha x al fateh",
+          "traffic": "200+"
+        },
+        {
+          "query": "raúl castro",
+          "traffic": "200+"
+        },
+        {
+          "query": "zagueiro",
+          "traffic": "200+"
+        },
+        {
+          "query": "previsão do tempo torres",
+          "traffic": "100+"
+        },
+        {
+          "query": "corinthians futebol clube",
+          "traffic": "200+"
+        },
+        {
+          "query": "avalanche",
+          "traffic": "100+"
+        },
+        {
+          "query": "millwall x wolves",
+          "traffic": "1000+"
+        },
+        {
+          "query": "previsão",
+          "traffic": "200+"
+        }
+      ]
     }
   ]
 }

@@ -1,225 +1,225 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-01T09:53:55Z",
+  "captured_at": "2027-01-01T12:57:23Z",
   "count": 10,
   "trends": [
     {
-      "query": "refeição",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 01:30:00 -0800",
+      "query": "míssil",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 04:40:00 -0800",
       "news": [
         {
-          "title": "Vereador Sargento Leomar critica falta de aviso prévio no aumento do Restaurante Popular e cita risco de pressão na passagem de ônibus",
-          "url": "https://clubenoticia.com.br/vereador-sargento-leomar-critica-falta-de-aviso-previo-no-aumento-do-restaurante-popular-e-cita-risco-de-pressao-na-passagem-de-onibus/",
-          "source": "Clube Notícia"
+          "title": "O que os chips de um míssil russo derrubado na Finlândia podem revelar sobre a tese de falha técnica",
+          "url": "https://www.gazetadopovo.com.br/mundo/o-que-os-chips-de-um-missil-russo-derrubado-na-finlandia-podem-revelar-sobre-a-tese-de-falha-tecnica/",
+          "source": "Gazeta do Povo"
         },
         {
-          "title": "Restaurante Popular anuncia aumento de 50% na refeição",
-          "url": "https://patosnoticias.com.br/restaurante-popular-anuncia-aumento-de-50-na-refeicao/",
-          "source": "Patos Notícias"
+          "title": "Putin admite que míssil da Rússia invadiu espaço aéreo da Finlândia",
+          "url": "https://www1.folha.uol.com.br/mundo/2026/12/putin-admite-que-missil-da-russia-invadiu-espaco-aereo-da-finlandia.shtml",
+          "source": "Folha de S.Paulo"
         },
         {
-          "title": "Restaurante Popular de Patos de Minas passará a cobrar R$6,00 por refeição a partir de janeiro",
-          "url": "https://patoshoje.com.br/noticias/restaurante-popular-de-patos-de-minas-passara-a-cobrar-r600-por-refeicao-a-partir-de-janeiro-98974.html",
-          "source": "Patos Hoje"
+          "title": "Finlândia compra radar antidrone de US$ 85 mi após abate de míssil",
+          "url": "https://www.poder360.com.br/poder-internacional/finlandia-compra-radar-antidrone-de-us-85-mi-apos-abate-de-missil/",
+          "source": "Poder360"
         }
       ]
     },
     {
-      "query": "a praça é nossa",
-      "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 01:30:00 -0800",
+      "query": "imposto split payment",
+      "traffic": "2000+",
+      "published": "Fri, 1 Jan 2027 04:30:00 -0800",
       "news": [
         {
-          "title": "Triste com o fim da ‘A praça é nossa’, Carlos Alberto de Nóbrega se refugia em sítio; fotos",
-          "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2027/01/01/triste-com-o-fim-da-a-praca-e-nossa-carlos-alberto-de-nobrega-se-refugia-em-sitio-fotos.ghtml",
+          "title": "Comunicado Conjunto RFB/CGIBS — Receita Federal",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-rfb-cgibs",
+          "source": "Governo Federal"
+        },
+        {
+          "title": "Split payment: alvo de críticas no Brasil, sistema semelhante já funciona em outros países; veja exemplos",
+          "url": "https://g1.globo.com/economia/noticia/2026/12/31/split-payment-alvo-de-criticas-no-brasil-sistema-semelhante-ja-funciona-em-outros-paises-veja-exemplos.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Pix em 2027: O que a Receita Federal pode fiscalizar e quando há cobrança de imposto",
+          "url": "https://www.migalhas.com.br/quentes/471385/pix-em-2027-o-que-a-receita-pode-fiscalizar-e-quando-ha-cobranca",
+          "source": "Migalhas"
+        }
+      ]
+    },
+    {
+      "query": "abha x al fateh",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Zekri abre fogo antes do duelo com o Al-Fateh: “Não temo ninguém e não conheço o impossível!”",
+          "url": "https://www.goal.com/br/not%C3%ADcias/zekri-abre-fogo-antes-do-duelo-com-o-al-fateh-nao-temo-ninguem-e-nao-conheco-o-impossivel/bltabb4b7a2224857ce",
+          "source": "Goal.com"
+        },
+        {
+          "title": "Abha x Al Fateh ao vivo hoje: onde ver, horário e frequência do Campeonato Saudita",
+          "url": "https://jadwallive.com/pt/news/23941",
+          "source": "jadwallive.com"
+        },
+        {
+          "title": "Previsão para Abha x Al-Fateh: Uma batalha na parte inferior da tabela.",
+          "url": "https://www.vietnam.vn/pt/nhan-dinh-abha-vs-al-fateh-cuoc-chien-nhom-cuoi",
+          "source": "Vietnam.vn"
+        }
+      ]
+    },
+    {
+      "query": "raúl castro",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Raúl Castro fala pela 1ª vez após ataque dos EUA a Cuba, mas não o menciona",
+          "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2027/01/01/raul-castro-fala-pela-1-vez-apos-ataque-dos-eua-mas-nao-o-menciona.ghtm",
+          "source": "UOL Notícias"
+        },
+        {
+          "title": "Raúl Castro afirma que Cuba vencerá 'todos os obstáculos' em primeira mensagem após ataque dos EUA",
+          "url": "https://oglobo.globo.com/mundo/noticia/2027/01/01/raul-castro-afirma-que-cuba-vencera-todos-os-obstaculos-em-primeira-mensagem-apos-ataque-dos-eua.ghtml",
           "source": "O GLOBO"
         },
         {
-          "title": "Com aposentaria anunciada, Carlos Alberto de Nóbrega curte sítio",
-          "url": "https://www.midianews.com.br/variedades/com-aposentaria-anunciada-carlos-alberto-de-nobrega-curte-sitio/537797",
-          "source": "MidiaNews"
-        },
-        {
-          "title": "Aos 90 anos, Carlos Alberto de Nóbrega curte piscina em sítio de 40 mil m² após fim de 'A Praça É Nossa'",
-          "url": "https://caras.com.br/casa-dos-famosos/aos-90-anos-carlos-alberto-de-nobrega-curte-piscina-em-sitio-de-40-mil-m%C2%B2-apos-fim-de-a-praca-e-nossa.phtml",
-          "source": "CARAS Brasil"
+          "title": "Irmão de Fidel, Raúl Castro pediu à família que o mate se EUA tentarem capturá-lo",
+          "url": "https://noticias.r7.com/internacional/irmao-de-fidel-raul-castro-pediu-a-familia-que-o-mate-se-eua-tentarem-captura-lo-30122026/",
+          "source": "R7"
         }
       ]
     },
     {
-      "query": "hoje e feriado",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 01:20:00 -0800",
+      "query": "zagueiro",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 04:20:00 -0800",
       "news": [
         {
-          "title": "Dia 31 de dezembro é feriado? Entenda o que diz a lei",
-          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/dia-31-de-dezembro-e-feriado-entenda-o-que-diz-a-lei.ghtml",
+          "title": "Quem é o zagueiro que busca ir na contramão dos crias da base no Flamengo",
+          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/quem-e-o-zagueiro-que-busca-ir-na-contramao-dos-crias-da-base-no-flamengo.ghtm",
+          "source": "UOL"
+        },
+        {
+          "title": "Corinthians acerta venda parcelada de zagueiro ao Vitória",
+          "url": "https://www.meutimao.com.br/noticias-do-corinthians/546857/corinthians-acerta-venda-parcelada-de-zagueiro-ao-vitoria",
+          "source": "Meu Timão"
+        },
+        {
+          "title": "Cacá será a maior contratação da história do Vitória; veja valores",
+          "url": "https://atarde.com.br/esportes/ecvitoria/caca-sera-a-maior-contratacao-da-historia-do-vitoria-veja-valores-1414275",
+          "source": "A TARDE"
+        }
+      ]
+    },
+    {
+      "query": "previsão do tempo torres",
+      "traffic": "100+",
+      "published": "Fri, 1 Jan 2027 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Previsão do tempo hoje para São José do Ouro (RS): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-sao-jose-do-ouro-rs-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
           "source": "G1"
         },
         {
-          "title": "Entenda se dia 31 de dezembro é feriado ou ponto facultativo",
-          "url": "https://diariodonordeste.verdesmares.com.br/ultima-hora/pais/31-de-dezembro-e-feriado-ou-ponto-facultativo-entenda-1.3814936",
-          "source": "Diário do Nordeste"
-        },
-        {
-          "title": "Ano-Novo: empresas podem exigir expediente sem pagar a mais?",
-          "url": "https://www.contadores.cnt.br/noticias/artigos/2026/12/30/ano-novo-empresas-podem-exigir-expediente-sem-pagar-a-mais.html",
-          "source": "Contadores.cnt.br"
-        }
-      ]
-    },
-    {
-      "query": "salário mínimo",
-      "traffic": "2000+",
-      "published": "Fri, 1 Jan 2027 00:50:00 -0800",
-      "news": [
-        {
-          "title": "Ano novo, regras novas: o que muda para MEIs, pequenas empresas, autônomos e quem quer se aposentar",
-          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/o-que-muda-para-meis-pequenas-empresas-autonomos-e-quem-quer-se-aposentar.ghtml",
+          "title": "Previsão do tempo hoje para Torres (RS): Sol com algumas nuvens e chuva passageira; à noite, muitas nuvens mas com tempo firme",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-torres-rs-sol-com-algumas-nuvens-e-chuva-passageira-a-noite-muitas-nuvens-mas-com-tempo-firme.ghtml",
           "source": "G1"
         },
         {
-          "title": "Salário mínimo, aposentadoria, MEI e investimentos: O que muda a partir de 1º de janeiro de 2027",
-          "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/",
-          "source": "CNN Brasil"
-        },
-        {
-          "title": "Salário mínimo sobe para R$ 1.743 nesta sexta (1º) e muda aposentadorias do INSS",
-          "url": "https://www1.folha.uol.com.br/mercado/2027/01/salario-minimo-sobe-para-r-1743-nesta-sexta-1o-e-muda-aposentadorias-do-inss.shtml",
-          "source": "Folha de S.Paulo"
-        }
-      ]
-    },
-    {
-      "query": "dodf",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 00:30:00 -0800",
-      "news": [
-        {
-          "title": "Diário Oficial 31/12 em 11 atos: garantia da linha do BRB",
-          "url": "https://radiocorredor.com.br/posts/o-diario-oficial-explicado-em-11-atos-31-de-dezembro",
-          "source": "Rádio Corredor"
-        },
-        {
-          "title": "Diário Oficial 29/12 em 11 atos: crédito de R$ 146,4 mi",
-          "url": "https://radiocorredor.com.br/posts/o-diario-oficial-explicado-em-11-atos-29-de-dezembro",
-          "source": "Rádio Corredor"
-        },
-        {
-          "title": "Diário Oficial 24/12 em 11 atos: créditos e Lago Sul",
-          "url": "https://radiocorredor.com.br/posts/o-diario-oficial-explicado-em-11-atos-24-de-dezembro",
-          "source": "Rádio Corredor"
-        }
-      ]
-    },
-    {
-      "query": "after",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 00:20:00 -0800",
-      "news": [
-        {
-          "title": "Falcons release James Pearce after 2 fights with teammate Za'Darius Smith",
-          "url": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
-          "source": "ESPN"
-        },
-        {
-          "title": "Falcons release 2025 first-rounder James Pearce Jr. after practice fight with Za'Darius Smith",
-          "url": "https://www.nfl.com/news/james-pearce-jr-release-falcons-zadarius-smith-fight",
-          "source": "NFL.com"
-        },
-        {
-          "title": "Falcons release James Pearce",
-          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-plan-to-release-james-pearce",
-          "source": "NBC Sports"
-        }
-      ]
-    },
-    {
-      "query": "dia 1 de janeiro é feriado",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 00:10:00 -0800",
-      "news": [
-        {
-          "title": "Réveillon de Fortaleza 2027 tem horários definidos para shows nos três polos da festa",
-          "url": "https://www.fortaleza.ce.gov.br/noticias/reveillon-de-fortaleza-2027-tem-horarios-definidos-para-shows-nos-tres-polos-da-festa",
-          "source": "Prefeitura de Fortaleza"
-        },
-        {
-          "title": "Frota de ônibus em Fortaleza é reforçada para festas de Réveillon",
-          "url": "https://g1.globo.com/ce/ceara/videos-cetv-2-edicao/video/frota-de-onibus-em-fortaleza-e-reforcada-para-festas-de-reveillon-15375878.ghtml",
+          "title": "Previsão do tempo hoje para Lagoa Vermelha (RS): Sol o dia todo; muitas nuvens e pancadas de chuva de manhã e à noite",
+          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-lagoa-vermelha-rs-sol-o-dia-todo-muitas-nuvens-e-pancadas-de-chuva-de-manha-e-a-noite.ghtml",
           "source": "G1"
-        },
-        {
-          "title": "Ano Novo 2027: festas agitam pontos famosos do Brasil",
-          "url": "https://www.cnnbrasil.com.br/nacional/brasil/ano-novo-2027/",
-          "source": "CNN Brasil"
         }
       ]
     },
     {
-      "query": "metro",
+      "query": "corinthians futebol clube",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 04:00:00 -0800",
+      "news": [
+        {
+          "title": "Nove jogadores encerram contrato com o Corinthians; veja quem pode seguir em 2027",
+          "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/31/nove-jogadores-encerram-contrato-com-o-corinthians-veja-quem-pode-seguir-em-2027.ghtml",
+          "source": "ge"
+        },
+        {
+          "title": "Corinthians chega ao último dia de 2026 com nove saídas confirmadas no elenco",
+          "url": "https://www.cartacapital.com.br/esporte/corinthians-chega-ao-ultimo-dia-de-2026-com-nove-saidas-confirmadas-no-elenco/",
+          "source": "CartaCapital"
+        },
+        {
+          "title": "Corinthians define saída de cinco nomes do elenco; veja lista",
+          "url": "https://www.lance.com.br/corinthians/corinthians-define-saida-de-cinco-nomes-do-elenco-veja-lista.html",
+          "source": "LANCE!"
+        }
+      ]
+    },
+    {
+      "query": "avalanche",
       "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 00:10:00 -0800",
+      "published": "Fri, 1 Jan 2027 04:00:00 -0800",
       "news": [
         {
-          "title": "Rural Metro Fire captain placed on administrative leave without pay after arrest, department says",
-          "url": "https://www.wvlt.tv/2027/01/01/rural-metro-fire-captain-placed-administrative-leave-without-pay-after-arrest-department-says/",
-          "source": "WVLT"
-        },
-        {
-          "title": "Knox County Rural Metro Fire captain on leave after arrest by federal authorities",
-          "url": "https://www.yahoo.com/news/us/articles/knox-county-rural-metro-fire-050334150.html",
-          "source": "Yahoo"
-        },
-        {
-          "title": "Rural Metro captain placed on administrative leave after arrest by federal officials",
-          "url": "https://www.wbir.com/article/news/crime/rural-metro-captain-placed-on-administrative-leave-after-arrest-by-federal-officials/51-93db255f-cc1f-48ee-9b49-7b128f4b4219",
-          "source": "WBIR"
-        }
-      ]
-    },
-    {
-      "query": "uber",
-      "traffic": "500+",
-      "published": "Thu, 31 Dec 2026 23:50:00 -0800",
-      "news": [
-        {
-          "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-          "url": "https://www.bbc.com/news/articles/cmwyynz2qyvlo",
+          "title": "Kashmir avalanche: More than 40 dead and dozens missing after avalanche buries Gurez village",
+          "url": "https://www.bbc.com/news/articles/cw0778394981o",
           "source": "BBC"
         },
         {
-          "title": "Kiefer Sutherland charged with three misdemeanors after alleged assault of Uber driver",
-          "url": "https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver",
+          "title": "Dozens feared dead after avalanche ‘buries’ Kashmir village",
+          "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
           "source": "The Guardian"
         },
         {
-          "title": "Kiefer Sutherland Charged with Three Misdemeanors After Alleged Uber Altercation",
-          "url": "https://www.tmz.com/2026/12/31/kiefer-sutherland-charged-with-three-misdemeanors/",
-          "source": "TMZ"
+          "title": "Around 60 feared dead in avalanche in Indian Kashmir amid worst snowfall in decades",
+          "url": "https://www.cnn.com/2026/12/31/asia/indian-kashmir-avalanche-snow-incident-intl",
+          "source": "CNN"
         }
       ]
     },
     {
-      "query": "em",
-      "traffic": "100+",
-      "published": "Thu, 31 Dec 2026 23:40:00 -0800",
+      "query": "millwall x wolves",
+      "traffic": "1000+",
+      "published": "Fri, 1 Jan 2027 03:40:00 -0800",
       "news": [
         {
-          "title": "Presidente da Agrishow vê retomada em 2027 após um dos piores ciclos do agro: 'Nada que possa atrapalhar'",
-          "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2027/01/01/presidente-da-agrishow-ve-retomada-em-2027-apos-um-dos-piores-ciclos-do-agro-nada-que-possa-atrapalhar.ghtml",
+          "title": "Assista a Millwall x Wolverhampton ao vivo hoje: quem transmite o jogo na TV e por streaming?",
+          "url": "https://www.goal.com/br/not%C3%ADcias/assista-a-millwall-x-wolverhampton-ao-vivo-hoje-quem-transmite-o-jogo-na-tv-e-por-streaming/bltef63a5a64ec55619",
+          "source": "Goal.com"
+        },
+        {
+          "title": "Millwall x Wolves: palpite, horário e placar provável – Championship (01/01)",
+          "url": "https://www.footboom1.com/br/news/football/1763258958-millwall-vs-wolves-prediction",
+          "source": "Footboom"
+        },
+        {
+          "title": "Millwall x Wolves: Wolves, 3º com 44 pontos, joga no The Den",
+          "url": "https://www.spacemoney.com.br/esportes/millwall-x-wolves-onde-assistir/",
+          "source": "SpaceMoney"
+        }
+      ]
+    },
+    {
+      "query": "previsão",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 03:40:00 -0800",
+      "news": [
+        {
+          "title": "Previsão do tempo hoje para Aquidabã (SE): Sol com muitas nuvens e pancadas de chuva à tarde; muitas nuvens à noite, sem chuva",
+          "url": "https://g1.globo.com/se/sergipe/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-aquidaba-se-sol-com-muitas-nuvens-e-pancadas-de-chuva-a-tarde-muitas-nuvens-a-noite-sem-chuva.ghtml",
           "source": "G1"
         },
         {
-          "title": "Agrishow projeta retomada do agronegócio em 2027",
-          "url": "https://correiodopovo-al.com.br/noticia/2027/01/01/agrishow-projeta-retomada-do-agronegocio-em-2027",
-          "source": "Correio do Povo Penedo"
+          "title": "Previsão do tempo hoje para Lagarto (SE): Dia de sol, com muitas nuvens à tarde; à noite a nebulosidade diminui",
+          "url": "https://g1.globo.com/se/sergipe/previsao-do-tempo/noticia/2026/12/25/previsao-do-tempo-hoje-para-lagarto-se-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
+          "source": "G1"
         },
         {
-          "title": "Presidente da Agrishow vê retomada em 2027 após um dos piores ciclos do agronegócio",
-          "url": "https://g1.globo.com/sp/ribeirao-preto-franca/video/presidente-da-agrishow-ve-retomada-em-2027-apos-um-dos-piores-ciclos-do-agronegocio-15370765.ghtml",
+          "title": "Previsão do tempo hoje para Cedro de São João (SE): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
+          "url": "https://g1.globo.com/se/sergipe/previsao-do-tempo/noticia/2026/12/28/previsao-do-tempo-hoje-para-cedro-de-sao-joao-se-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
           "source": "G1"
         }
       ]
