@@ -1,226 +1,226 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-02T01:00:26Z",
+  "captured_at": "2027-01-02T03:51:52Z",
   "count": 10,
   "trends": [
     {
-      "query": "marco aurélio",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 16:40:00 -0800",
-      "news": [
-        {
-          "title": "O que a Folha pensa: Incógnita na Justiça",
-          "url": "https://www1.folha.uol.com.br/opiniao/2026/12/incognita-na-justica.shtml",
-          "source": "Folha de S.Paulo"
-        },
-        {
-          "title": "Conheça as mulheres que ocuparão cargos de destaque no Ministério da Justiça no governo Lula",
-          "url": "https://revistamarieclaire.globo.com/politica/noticia/2027/01/conheca-as-mulheres-que-ocuparao-cargos-de-destaque-no-ministerio-da-justica-no-governo-lula.ghtml",
-          "source": "Globo"
-        },
-        {
-          "title": "As ressalvas de ministros do STF a Marco Aurélio de Carvalho, futuro ministro da Justiça",
-          "url": "https://veja.abril.com.br/politica/as-ressalvas-de-ministros-do-stf-a-marco-aurelio-de-carvalho-futuro-ministro-da-justica/",
-          "source": "VEJA"
-        }
-      ]
-    },
-    {
-      "query": "rockets x mavericks",
+      "query": "lebron james",
       "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 16:40:00 -0800",
+      "published": "Fri, 1 Jan 2027 19:30:00 -0800",
       "news": [
         {
-          "title": "Mavericks visitam Rockets em clássico do Texas",
-          "url": "https://ofluminense.com.br/mavericks-rockets-nba-1-janeiro-2027-cooper-flagg/",
-          "source": "O Fluminense"
+          "title": "Stephen Curry Addresses LeBron James Roster Input Question",
+          "url": "https://dallassportsjournal.com/stephen-curry-lebron-james-warriors-roster-decisions/",
+          "source": "Dallas Hoops Journal"
         },
         {
-          "title": "Jogos da NBA hoje (1/1): horários e onde assistir",
-          "url": "https://revistaoeste.com/esporte/jogos-nba-hoje-01-01-2027-horarios-onde-assistir/",
-          "source": "Revista Oeste"
+          "title": "76ers vs. Bucks Predictions, Player Props & Best Bets",
+          "url": "https://news.bet365.com/en-us/article/nba-76ers-vs-bucks-predictions-player-props-best-bets/2027010112341223104",
+          "source": "bet365"
         },
         {
-          "title": "Cooper Flagg joga contra o Rockets? O que se sabe do braço",
-          "url": "https://www.hoop78.com/artigos/cooper_flagg_joga_contra_o_rockets_o_que_se_sabe_do_braco",
-          "source": "Hoop78"
+          "title": "Another big game for Brown as Sixers hang on to beat Bucks, complete 4-1 Disney On Ice trip",
+          "url": "https://www.libertyballers.com/76ers-scores-results/104883/sixers-bucks-recap-lebron-james-joel-embiid-jaylen-brown-tyrese-maxey",
+          "source": "Liberty Ballers"
         }
       ]
     },
     {
-      "query": "eclipse solar",
+      "query": "boston celtics",
       "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 16:40:00 -0800",
+      "published": "Fri, 1 Jan 2027 19:30:00 -0800",
       "news": [
         {
-          "title": "Eclipses, Superluas e Chuvas de Meteoros: Saiba o Que Observar no Céu em 2027",
-          "url": "https://forbes.com.br/forbes-tech/2027/01/eclipses-superluas-e-chuvas-de-meteoros-saiba-o-que-observar-no-ceu-em-2027/",
-          "source": "Forbes Brasil"
+          "title": "Celtics vs. Jazz Predictions, Player Props & Best Bets",
+          "url": "https://news.bet365.com/en-us/article/nba-celtics-vs-jazz-predictions-player-props-best-bets/2027010111422442171",
+          "source": "bet365"
         },
         {
-          "title": "Eclipse, superlua e chuva de meteoros: veja os principais fenômenos astronômicos de 2027",
-          "url": "https://oglobo.globo.com/mundo/clima-e-ciencia/noticia/2027/01/01/eclipse-superlua-e-chuva-de-meteoros-veja-os-principais-fenomenos-astronomicos-de-2027.ghtml",
-          "source": "O GLOBO"
+          "title": "Boston Celtics (25-8) at Utah Jazz (9-25) Game #34 1/1/27",
+          "url": "https://www.celticsblog.com/boston-celtics-game-previews/153626/boston-celtics-25-8-at-utah-jazz-9-25-game-34-1-1-27",
+          "source": "CelticsBlog"
         },
         {
-          "title": "Quando acontecem os principais fenômenos astronômicos de 2027",
-          "url": "https://ultimosegundo.ig.com.br/2027-01-01/quando-acontecem-os-principais-fenomenos-astronomicos-de-2027.html",
-          "source": "Portal iG"
-        }
-      ]
-    },
-    {
-      "query": "aj dybantsa",
-      "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 16:10:00 -0800",
-      "news": [
-        {
-          "title": "Wizards rumors: How AJ Dybantsa really feels about Draymond Green after Anthony Davis trade",
-          "url": "https://sports.yahoo.com/nba/articles/wizards-rumors-aj-dybantsa-really-160709713.html",
-          "source": "Yahoo Sports"
-        },
-        {
-          "title": "Don't expect AJ Dybantsa and Draymond Green to play together",
-          "url": "https://byucougarswire.usatoday.com/story/sports/college/cougars/mens-basketball/2026/12/30/aj-dybantsa-watch-draymond-green-leave-washington-wizards/93421917007/",
-          "source": "BYU Cougars Wire"
-        },
-        {
-          "title": "Dybantsa Wants Draymond Green to Mentor Him in Washington",
-          "url": "https://peradaban.id/en/dybantsa-green-wizards-mentorship",
-          "source": "Peradaban.id"
-        }
-      ]
-    },
-    {
-      "query": "centro-oeste paulista",
-      "traffic": "1000+",
-      "published": "Fri, 1 Jan 2027 16:00:00 -0800",
-      "news": [
-        {
-          "title": "Copinha começa neste domingo com jogos em sedes da região do Centro-Oeste e Oeste Paulista",
-          "url": "https://g1.globo.com/sp/bauru-marilia/videos-tem-noticias-1-edicao/video/copinha-comeca-neste-domingo-com-jogos-em-sedes-da-regiao-do-centro-oeste-e-oeste-paulista-15377062.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Tabela de jogos do Bahia na Copa São Paulo de Juniores – Copinha 2027",
-          "url": "https://www.olimpiadatododia.com.br/futebol/790174-bahia-copinha-2027-tabela-jogos/",
-          "source": "Olimpíada Todo Dia"
-        },
-        {
-          "title": "Copinha 2027: Guia sobre",
-          "url": "https://www.vavel.com/br/futebol/2026/12/30/1285598-copinha-2027-conheca-o-grupo-11-da-principal-competicao-de-juniores-do-pais.html",
+          "title": "Celtics vs Jazz LIVE, Score Updates, Stats and NBA Play-by-Play (74-64)",
+          "url": "https://www.vavel.com/en-us/nba/2027/01/01/1285754-celtics-vs-jazz-live-score-updates-stats-and-nba-play-by-play.html",
           "source": "VAVEL.com"
         }
       ]
     },
     {
-      "query": "bucks x 76ers",
-      "traffic": "1000+",
-      "published": "Fri, 1 Jan 2027 16:00:00 -0800",
-      "news": [
-        {
-          "title": "76ers visitam Bucks e buscam reação na NBA",
-          "url": "https://ofluminense.com.br/76ers-bucks-nba-1-janeiro-2027-horario/",
-          "source": "O Fluminense"
-        },
-        {
-          "title": "Tyrese Maxey reencontra arena onde marcou 54 pontos; relembre a atuação que entrou para a história dos 76ers",
-          "url": "https://glp4.com/noticia/76ers-x-bucks-philadelphia-encerra-sequencia-de-cinco-jogos-fora-de-casa-nesta-sexta-feira",
-          "source": "Site GLP4"
-        },
-        {
-          "title": "LeBron joga contra o Bucks? O que se sabe do descanso",
-          "url": "https://www.hoop78.com/artigos/lebron_joga_contra_o_bucks_o_que_se_sabe_do_descanso",
-          "source": "Hoop78"
-        }
-      ]
-    },
-    {
-      "query": "pistons x magic",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 16:00:00 -0800",
-      "news": [
-        {
-          "title": "Magic de Tristan da Silva visita Detroit no Ano-Novo",
-          "url": "https://ofluminense.com.br/orlando-magic-detroit-pistons-tristan-da-silva-1-janeiro-2027/",
-          "source": "O Fluminense"
-        },
-        {
-          "title": "Palpite Detroit Pistons x Orlando Magic - NBA, 01/01/2027",
-          "url": "https://www.sportytrader.com/pt-br/palpites/detroit-pistons-orlando-magic-397801/",
-          "source": "SportyTrader"
-        },
-        {
-          "title": "Pistons x Magic: onde assistir e horário do jogo da NBA",
-          "url": "https://revistaoeste.com/esporte/pistons-magic-onde-assistir-01-01-2027/",
-          "source": "Revista Oeste"
-        }
-      ]
-    },
-    {
-      "query": "reino unido",
+      "query": "joel embiid",
       "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 16:00:00 -0800",
+      "published": "Fri, 1 Jan 2027 19:30:00 -0800",
       "news": [
         {
-          "title": "Reino Unido é o primeiro país da Europa a proibir venda de cigarros para as novas gerações",
-          "url": "https://g1.globo.com/mundo/noticia/2027/01/01/reino-unido-proibe-venda-de-cigarros.ghtml",
-          "source": "G1"
+          "title": "Joel Embiid turns in double-double vs. Kings",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-30/joel-embiid-turns-in-double-double-vs-kings",
+          "source": "NBC Sports"
         },
         {
-          "title": "Entra em vigor no Reino Unido lei que cria ‘geração livre do fumo’",
-          "url": "https://www.cartacapital.com.br/mundo/entra-em-vigor-no-reino-unido-lei-que-cria-geracao-livre-do-fumo/",
-          "source": "CartaCapital"
+          "title": "Boston Celtics serve as measuring stick for Philadelphia 76ers, Joel Embiid",
+          "url": "https://sports.yahoo.com/nba/articles/boston-celtics-serve-measuring-stick-192044774.html",
+          "source": "Yahoo Sports"
         },
         {
-          "title": "Vai completar 18 anos no Reino Unido em 2027? Você nunca poderá comprar cigarros",
-          "url": "https://www.cnnbrasil.com.br/internacional/vai-completar-18-anos-no-reino-unido-em-2027-voce-nunca-podera-comprar-cigarros/",
-          "source": "CNN Brasil"
+          "title": "Sixers star Joel Embiid gives health update following win over Kings",
+          "url": "https://www.centredaily.com/sports/article318797831.html",
+          "source": "Centre Daily Times"
         }
       ]
     },
     {
-      "query": "tempestade",
-      "traffic": "2000+",
-      "published": "Fri, 1 Jan 2027 15:50:00 -0800",
+      "query": "santi aldama",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 19:20:00 -0800",
       "news": [
         {
-          "title": "Inmet emite aviso de perigo para tempestade neste sábado em 21 estados",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2027-01/inmet-emite-aviso-de-perigo-para-tempestade-neste-sabado-em-21-estados",
-          "source": "Agência Brasil"
+          "title": "Mavericks HC Dusty May shines spotlight on unheralded player amid Cooper Flagg’s rise",
+          "url": "https://clutchpoints.com/nba/dallas-mavericks/mavericks-news-dusty-may-shines-spotlight-unheralded-player-cooper-flaggs-rise",
+          "source": "ClutchPoints"
         },
         {
-          "title": "Inmet emite alerta de tempestade para o próximo domingo nos estados de SP, MG, Goiás e outros nove estados",
-          "url": "https://oglobo.globo.com/brasil/noticia/2027/01/01/inmet-emite-alerta-de-tempestade-para-o-proximo-domingo-nos-estados-de-sp-mg-goias-e-outros-nove-estados.ghtml",
-          "source": "O GLOBO"
+          "title": "Aldama's rise has 'been brewing' and bubbled over in past two games",
+          "url": "https://www.nba.com/mavs/news/aldamas-rise-has-been-brewing-and-bubbled-over-in-past-two-games",
+          "source": "NBA.com"
         },
         {
-          "title": "Inmet emite alerta de tempestades para a Bahia e outros 20 estados",
-          "url": "https://www.correio24horas.com.br/salvador/inmet-emite-alerta-de-tempestades-para-a-bahia-e-outros-20-estados-0127",
-          "source": "Jornal Correio"
+          "title": "Santi Aldama has found his place in Dallas. “We want to be the best second unit in the league”",
+          "url": "https://sports.yahoo.com/nba/articles/santi-aldama-found-place-dallas-162720378.html",
+          "source": "Yahoo Sports"
         }
       ]
     },
     {
-      "query": "raptors x clippers",
+      "query": "philadelphia 76ers",
+      "traffic": "100+",
+      "published": "Fri, 1 Jan 2027 19:20:00 -0800",
+      "news": [
+        {
+          "title": "76ers vs. Bucks Predictions, Player Props & Best Bets",
+          "url": "https://news.bet365.com/en-us/article/nba-76ers-vs-bucks-predictions-player-props-best-bets/2027010112341223104",
+          "source": "bet365"
+        },
+        {
+          "title": "Another big game for Brown as Sixers hang on to beat Bucks, complete 4-1 Disney On Ice trip",
+          "url": "https://www.libertyballers.com/76ers-scores-results/104883/sixers-bucks-recap-lebron-james-joel-embiid-jaylen-brown-tyrese-maxey",
+          "source": "Liberty Ballers"
+        },
+        {
+          "title": "Milwaukee Bucks vs. Philadelphia 76ers - 3rd Quarter Highlights",
+          "url": "https://www.nba.com/watch/video/milwaukee-bucks-vs-philadelphia-76ers-3rd-quarter-highlights-4?plsrc=nba&collection=lebron-james",
+          "source": "NBA.com"
+        }
+      ]
+    },
+    {
+      "query": "jaylen brown",
+      "traffic": "100+",
+      "published": "Fri, 1 Jan 2027 19:10:00 -0800",
+      "news": [
+        {
+          "title": "Bill Simmons’ Kevin Durant trade idea is so, so bad",
+          "url": "https://www.thedreamshake.com/rockets-rumors/43356/bill-simmons-kevin-durant-houston-rockets-trade-idea-is-so-so-bad",
+          "source": "The Dream Shake"
+        },
+        {
+          "title": "Bill Simmons wants 76ers to recreate 2024 Olympic team with Jaylen Brown-Kevin Durant trade",
+          "url": "https://sports.yahoo.com/nba/articles/bill-simmons-wants-76ers-recreate-182055387.html",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "Proposal Sends Kevin Durant To Join LeBron James With Sixers",
+          "url": "https://www.bballrumors.com/2026/12/nba-trade-rumor-proposal-sends-kevin.html",
+          "source": "NBA Trade Rumors"
+        }
+      ]
+    },
+    {
+      "query": "houston rockets",
       "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 15:50:00 -0800",
+      "published": "Fri, 1 Jan 2027 18:50:00 -0800",
       "news": [
         {
-          "title": "Raptors recebem Clippers em Toronto no primeiro dia do ano",
-          "url": "https://ofluminense.com.br/clippers-raptors-nba-1-janeiro-2027-horario/",
-          "source": "O Fluminense"
+          "title": "Mavericks vs. Rockets | Play Free, Win Rewards",
+          "url": "https://www.okx.com/en-us/predict/sports/mavericks-vs-rockets-18609962055667456",
+          "source": "OKX"
         },
         {
-          "title": "Palpite Toronto Raptors x LA Clippers - NBA, 01/01/2027",
-          "url": "https://www.sportytrader.com/pt-br/palpites/toronto-raptors-la-clippers-397804/",
-          "source": "SportyTrader"
+          "title": "Mavs have Flagg on Injury Report as they visit Durant, Rockets: Preview, Starters, How to Watch",
+          "url": "https://www.si.com/nba/rockets/onsi/mavs-have-flagg-on-injury-report-as-they-visit-durant-rockets-preview-starters-how-to-watch-01mb9t1yfgnt",
+          "source": "Sports Illustrated"
         },
         {
-          "title": "Raptors x Clippers hoje às 21h30: onde assistir NBA",
-          "url": "https://imprensa24h.com.br/toronto-raptors-x-los-angeles-clippers-hoje-21h30-onde-assistir-nba/",
-          "source": "Imprensa 24h"
+          "title": "NBA: Dallas Mavericks at Houston Rockets",
+          "url": "https://www.reutersconnect.com/item/nba-dallas-mavericks-at-houston-rockets/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX01UMVVTQVRPREFZMzA2OTkyMDE",
+          "source": "Reuters Connect"
+        }
+      ]
+    },
+    {
+      "query": "marcus sasser",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 18:50:00 -0800",
+      "news": [
+        {
+          "title": "Marcus Sasser Gets Mavericks Opening With Cooper Flagg Out",
+          "url": "https://dallassportsjournal.com/marcus-sasser-dusty-may-real-opportunity-mavericks-rockets/",
+          "source": "Dallas Hoops Journal"
+        },
+        {
+          "title": "Dusty May Gives Marcus Sasser Bigger Role Against Rockets",
+          "url": "https://www.limapagi.id/en/may-gives-sasser-bigger-role",
+          "source": "Limapagi"
+        },
+        {
+          "title": "May Gives Sasser Bigger Role in Mavericks Rotation",
+          "url": "https://beritajejaring.co.id/en/may-gives-sasser-bigger-role-in-mavericks-rotation",
+          "source": "BeritaJejaring.co.id"
+        }
+      ]
+    },
+    {
+      "query": "tyler herro",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 18:50:00 -0800",
+      "news": [
+        {
+          "title": "Tyler Herro (back) returns to Bucks' starting lineup in loss to Magic",
+          "url": "https://www.espn.com/nba/story/_/id/50895606/tyler-herro-back-returns-bucks-starting-lineup-magic",
+          "source": "ESPN"
+        },
+        {
+          "title": "Tyler Herro gets the 3 to fall",
+          "url": "https://www.nba.com/watch/video/tyler-herro-gets-the-3-to-fall-9",
+          "source": "NBA.com"
+        },
+        {
+          "title": "Magic limit Tyler Herro to 13 points on Sunday",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/magic-limit-tyler-herro-to-13-points-on-sunday",
+          "source": "NBC Sports"
+        }
+      ]
+    },
+    {
+      "query": "dean wade",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 18:20:00 -0800",
+      "news": [
+        {
+          "title": "PHI starts Maxey, Brown, James, Wade, Embiid",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/phi-starts-maxey-brown-james-wade-embiid",
+          "source": "NBC Sports"
+        },
+        {
+          "title": "76ers' Dean Wade: Starting sans Edgecombe",
+          "url": "https://www.cbssports.com/fantasy/basketball/news/76ers-dean-wade-starting-sans-edgecombe/",
+          "source": "CBS Sports"
+        },
+        {
+          "title": "Sixers start Maxey, VJ, Brown, Wade, Bona vs. HOU",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-23/sixers-start-maxey-vj-brown-wade-bona-vs-hou",
+          "source": "NBC Sports"
         }
       ]
     }

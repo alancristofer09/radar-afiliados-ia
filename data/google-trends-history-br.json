@@ -992,6 +992,51 @@
           "traffic": "500+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T03:51:52Z",
+      "trends": [
+        {
+          "query": "lebron james",
+          "traffic": "200+"
+        },
+        {
+          "query": "boston celtics",
+          "traffic": "200+"
+        },
+        {
+          "query": "joel embiid",
+          "traffic": "100+"
+        },
+        {
+          "query": "santi aldama",
+          "traffic": "200+"
+        },
+        {
+          "query": "philadelphia 76ers",
+          "traffic": "100+"
+        },
+        {
+          "query": "jaylen brown",
+          "traffic": "100+"
+        },
+        {
+          "query": "houston rockets",
+          "traffic": "500+"
+        },
+        {
+          "query": "marcus sasser",
+          "traffic": "200+"
+        },
+        {
+          "query": "tyler herro",
+          "traffic": "200+"
+        },
+        {
+          "query": "dean wade",
+          "traffic": "200+"
+        }
+      ]
     }
   ]
 }
