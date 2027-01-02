@@ -1082,6 +1082,51 @@
           "traffic": "200+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T09:43:56Z",
+      "trends": [
+        {
+          "query": "previsão do tempo hoje",
+          "traffic": "100+"
+        },
+        {
+          "query": "noticias",
+          "traffic": "1000+"
+        },
+        {
+          "query": "previsão do tempo praia grande",
+          "traffic": "100+"
+        },
+        {
+          "query": "previsão do tempo sp",
+          "traffic": "200+"
+        },
+        {
+          "query": "clima em são paulo",
+          "traffic": "500+"
+        },
+        {
+          "query": "tempo são paulo",
+          "traffic": "10000+"
+        },
+        {
+          "query": "previsão do tempo para amanhã",
+          "traffic": "100+"
+        },
+        {
+          "query": "tempo hoje",
+          "traffic": "100+"
+        },
+        {
+          "query": "tempo rio de janeiro",
+          "traffic": "100+"
+        },
+        {
+          "query": "clima tempo",
+          "traffic": "500+"
+        }
+      ]
     }
   ]
 }
