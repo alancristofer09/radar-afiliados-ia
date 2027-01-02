@@ -1,9 +1,9 @@
 {
   "country": "BR",
-  "captured_at": "2027-01-02T01:36:27Z",
+  "captured_at": "2027-01-02T07:32:45Z",
   "window_days": 14,
   "history": {
-    "snapshots": 12,
+    "snapshots": 13,
     "retention_days": 90,
     "note": "Histórico de coletas; tendência só deve ser calculada após observações suficientes e comparáveis."
   },
@@ -25,15 +25,15 @@
         },
         {
           "query": "mini ventilador",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "organizador de cozinha",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "organizador de armário",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "utensílios de cozinha",
@@ -41,15 +41,15 @@
         },
         {
           "query": "potes herméticos",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "suporte para celular",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "carregador portátil",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "modelador sem calor",
@@ -57,15 +57,15 @@
         },
         {
           "query": "organizador maquiagem",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "bebedouro portátil pet",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "escova tira pelos",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "organizador de mala",
@@ -73,15 +73,15 @@
         },
         {
           "query": "necessaire viagem",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "organizador de mesa",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "luminária de mesa",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         },
         {
           "query": "escova elétrica limpeza",
@@ -89,7 +89,7 @@
         },
         {
           "query": "mop compacto",
-          "message": "HTTP Error 503: Service Unavailable"
+          "message": "HTTP Error 429: Too Many Requests"
         }
       ]
     },
@@ -142,7 +142,7 @@
           },
           {
             "query": "mini ventilador",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -184,11 +184,11 @@
         "errors": [
           {
             "query": "organizador de cozinha",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "organizador de armário",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -234,7 +234,7 @@
           },
           {
             "query": "potes herméticos",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -276,11 +276,11 @@
         "errors": [
           {
             "query": "suporte para celular",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "carregador portátil",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -326,7 +326,7 @@
           },
           {
             "query": "organizador maquiagem",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -368,11 +368,11 @@
         "errors": [
           {
             "query": "bebedouro portátil pet",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "escova tira pelos",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -418,7 +418,7 @@
           },
           {
             "query": "necessaire viagem",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -460,11 +460,11 @@
         "errors": [
           {
             "query": "organizador de mesa",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           },
           {
             "query": "luminária de mesa",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },
@@ -510,7 +510,7 @@
           },
           {
             "query": "mop compacto",
-            "message": "HTTP Error 503: Service Unavailable"
+            "message": "HTTP Error 429: Too Many Requests"
           }
         ]
       },

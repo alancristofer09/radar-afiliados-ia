@@ -816,6 +816,74 @@
           "youtube_status": "unavailable"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T07:32:45Z",
+      "clusters": [
+        {
+          "id": "ventilacao",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "organizacao",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "cozinha",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "celular",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "beleza",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "pets",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "viagem",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "estudo",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        },
+        {
+          "id": "limpeza",
+          "google_matches": 0,
+          "youtube_videos_14d": 0,
+          "google_status": "ok",
+          "youtube_status": "unavailable"
+        }
+      ]
     }
   ]
 }
