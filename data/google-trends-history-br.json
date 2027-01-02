@@ -1172,6 +1172,51 @@
           "traffic": "100+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T15:39:02Z",
+      "trends": [
+        {
+          "query": "al wasl x al-nasr",
+          "traffic": "200+"
+        },
+        {
+          "query": "stade brestois x olympique",
+          "traffic": "200+"
+        },
+        {
+          "query": "arnold schwarzenegger",
+          "traffic": "200+"
+        },
+        {
+          "query": "elina svitolina",
+          "traffic": "200+"
+        },
+        {
+          "query": "hearts x kilmarnock",
+          "traffic": "200+"
+        },
+        {
+          "query": "nottingham forest",
+          "traffic": "200+"
+        },
+        {
+          "query": "paul mescal",
+          "traffic": "200+"
+        },
+        {
+          "query": "curitiba",
+          "traffic": "200+"
+        },
+        {
+          "query": "liverpool vs coventry",
+          "traffic": "100+"
+        },
+        {
+          "query": "girona",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }

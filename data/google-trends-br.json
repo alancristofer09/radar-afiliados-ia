@@ -1,221 +1,216 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-02T12:52:58Z",
+  "captured_at": "2027-01-02T15:39:02Z",
   "count": 10,
   "trends": [
     {
-      "query": "praia do ervino",
-      "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 04:30:00 -0800",
-      "news": [
-        {
-          "title": "Buscas por banhista são retomadas na praia do Ervino, em São Francisco do Sul",
-          "url": "https://g1.globo.com/sc/santa-catarina/videos-jornal-do-almoco/video/buscas-por-banhista-sao-retomadas-na-praia-do-ervino-em-sao-francisco-do-sul-15376575.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Corpo de jovem de 24 anos que desapareceu no mar no último dia de 2026 é encontrado em rede de pescador em SC",
-          "url": "https://ndmais.com.br/seguranca/corpo-jovem-desaparecido-mar-encontrado-rede-pescador-sc/",
-          "source": "ND Mais"
-        },
-        {
-          "title": "Banhista desaparece no mar em praia queridinha de SC na véspera de Ano-Novo e mobiliza operação de resgate; VÍDEO",
-          "url": "https://www.nsctotal.com.br/seguranca/banhista-desaparece-no-mar-em-praia-queridinha-de-sc-na-vespera-de-ano-novo-e-mobiliza-operacao-de-resgate-video",
-          "source": "NSC Total"
-        }
-      ]
-    },
-    {
-      "query": "brighton",
-      "traffic": "500+",
-      "published": "Sat, 2 Jan 2027 04:20:00 -0800",
-      "news": [
-        {
-          "title": "Assistir a Brighton & Hove Albion x Manchester United",
-          "url": "https://www.disneyplus.com/pt-br/browse/entity-fefc8b61-58de-4deb-84aa-e208df38497f",
-          "source": "Disney+"
-        },
-        {
-          "title": "Brighton x Manchester United na Premier League: onde assistir ao vivo, horário e escalação",
-          "url": "https://www.estadao.com.br/esportes/futebol/brighton-x-manchester-united-na-premier-league-onde-assistir-ao-vivo-horario-e-escalacao/",
-          "source": "Estadão"
-        },
-        {
-          "title": "Brighton x Manchester United: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17690921/brighton-x-manchester-united-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-premier-league",
-          "source": "ESPN Brasil"
-        }
-      ]
-    },
-    {
-      "query": "previsão do tempo salvador",
+      "query": "al wasl x al-nasr",
       "traffic": "200+",
-      "published": "Sat, 2 Jan 2027 04:20:00 -0800",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
       "news": [
         {
-          "title": "Salvador terá sol e chuva fraca no primeiro fim de semana de 2027",
-          "url": "https://www.metro1.com.br/noticias/cidade/193735,salvador-tera-sol-e-chuva-fraca-no-primeiro-fim-de-semana-de-2027",
-          "source": "Rádio Metrópole"
-        },
-        {
-          "title": "Confira previsão do tempo para a virada do ano em Salvador e outras regiões da Bahia",
-          "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/30/confira-previsao-do-tempo-para-a-virada-do-ano-em-salvador-e-outras-regioes-da-bahia.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo na Bahia: calor chega a 36°C em Guanambi e região neste primeiro dia de 2027",
-          "url": "https://www.falavoce.com.br/noticias/12115-2027/01/01/previsao-do-tempo-na-bahia-calor-chega-a-36-deg-c-em-guanambi-e-regiao-neste-primeiro-dia-de-2027",
-          "source": "Fala Você Notícias"
-        }
-      ]
-    },
-    {
-      "query": "calendário do pis 2027",
-      "traffic": "1000+",
-      "published": "Sat, 2 Jan 2027 04:10:00 -0800",
-      "news": [
-        {
-          "title": "Abono salarial PIS/Pasep 2027: veja calendário, quem tem direito e as regras para receber",
-          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/02/abono-salarial-pispasep-2027-calendario-de-pagamentos.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Abono salarial muda critério de renda e terá pagamentos em fevereiro",
-          "url": "https://jornalcontabil.com.br/noticia/abono-salarial-muda-criterio-de-renda-e-tera-pagamentos-em-fevereiro/",
-          "source": "Jornal Contábil"
-        },
-        {
-          "title": "Abono salarial: prazo para saque termina nesta quarta: R$ 63 milhões disponíveis",
-          "url": "https://www.agazeta.com.br/ta-no-lucro/abono-salarial-prazo-para-saque-termina-nesta-quarta-r-63-milhoes-disponiveis-1226",
-          "source": "A Gazeta"
-        }
-      ]
-    },
-    {
-      "query": "vanessa giácomo",
-      "traffic": "500+",
-      "published": "Sat, 2 Jan 2027 04:10:00 -0800",
-      "news": [
-        {
-          "title": "Vanessa Giacomo curte churrasco em passeio de barco com a família",
-          "url": "https://revistamarieclaire.globo.com/celebridades/noticia/2027/01/vanessa-giacomo-curte-churrasco-em-passeio-de-barco-com-a-familia.ghtml",
-          "source": "Globo"
-        },
-        {
-          "title": "Vanessa Giácomo curte barco com os três filhos no início de 2027",
-          "url": "https://natelinha.uol.com.br/famosos/2027/01/01/vanessa-giacomo-curte-barco-com-os-tres-filhos-no-inicio-de-2027-252681.php",
-          "source": "NaTelinha"
-        },
-        {
-          "title": "Vanessa Giácomo coloca biquíni e aproveita dia de piscina com a filha caçula",
-          "url": "https://observatoriodosfamosos.com.br/coluna/rangel-querino/vanessa-giacomo-coloca-biquini-e-aproveita-dia-de-piscina-com-a-filha-cacula",
-          "source": "Observatório dos Famosos"
-        }
-      ]
-    },
-    {
-      "query": "rayo vallecano x atlético madrid",
-      "traffic": "2000+",
-      "published": "Sat, 2 Jan 2027 04:00:00 -0800",
-      "news": [
-        {
-          "title": "Assista a Rayo Vallecano x Atlético de Madrid ao vivo hoje: onde passa o jogo na TV e no streaming?",
-          "url": "https://www.goal.com/br/not%C3%ADcias/assista-a-rayo-vallecano-x-atletico-de-madrid-ao-vivo-hoje-onde-passa-o-jogo-na-tv-e-no-streaming/blt8092dbcf324b471a",
+          "title": "How to get Al-Wasl vs Al-Nasr SC tickets: ADNOC Pro League prices, fixture information, last-minute sales & more",
+          "url": "https://www.goal.com/en-ng/tickets-travel/match/al-wasl-al-nasr-sc-tickets/A~blt53445bfbca5be9f5",
           "source": "Goal.com"
         },
         {
-          "title": "Rayo Vallecano x Atlético de Madrid: horário, escalações e onde assistir (Campeonato Espanhol 02/01)",
-          "url": "https://www.ogol.com.br/noticias/rayo-vallecano-x-atletico-de-madrid-horario-escalacoes-e-onde-assistir-campeonato-espanhol-02-01/1298966",
-          "source": "ogol.com.br"
+          "title": "How to get Ajman vs Al-Nasr SC tickets: ADNOC Pro League prices, fixture information, last-minute sales & more",
+          "url": "https://www.goal.com/en-ae/tickets-travel/match/ajman-al-nasr-sc-tickets/A~blt62bc5c43b8799e07",
+          "source": "Goal.com"
         },
         {
-          "title": "Rayo Vallecano de Madrid x Club Atlético de Madrid onde assistir: horário, transmissão e informações",
-          "url": "https://contilnetnoticias.com.br/esporte/rayo-vallecano-de-madrid-x-club-atletico-de-madrid-onde-assistir-horario-transmissao-e-informacoes/",
-          "source": "ContilNet Notícias"
+          "title": "Dubai derby: Al Wasl vs Al Nasr today, revised kick-off, UAE TV guide and satellite settings",
+          "url": "https://jadwallive.com/en/news/24384",
+          "source": "jadwallive.com"
         }
       ]
     },
     {
-      "query": "pagamento bolsa família calendário",
-      "traffic": "1000+",
-      "published": "Sat, 2 Jan 2027 04:00:00 -0800",
-      "news": [
-        {
-          "title": "Bolsa Família terá mudanças nas datas dos pagamento em 2027; veja calendário",
-          "url": "https://jornalggn.com.br/noticia/bolsa-familia-tera-pagamentos-concentrados-em-quatro-dias-uteis-em-2027-veja-calendario/",
-          "source": "Jornal GGN"
-        },
-        {
-          "title": "Bolsa Família 2027: Veja calendário completo de pagamentos e datas para janeiro",
-          "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/bolsa-familia-2027-veja-calendario-completo-de-pagamentos-e-datas-para-janeiro/",
-          "source": "CNN Brasil"
-        },
-        {
-          "title": "Governo Lula publica calendário de bloqueio e suspensão do Bolsa Família para 2027",
-          "url": "https://mauriliojunior.com/2026/12/31/governo-lula-publica-calendario-de-bloqueio-e-suspensao-do-bolsa-familia-para-2027/",
-          "source": "Maurílio Júnior"
-        }
-      ]
-    },
-    {
-      "query": "crime",
+      "query": "stade brestois x olympique",
       "traffic": "200+",
-      "published": "Sat, 2 Jan 2027 04:00:00 -0800",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
       "news": [
         {
-          "title": "Homem levado à força de bar é encontrado amarrado e ferido às margens de rio em Teresina",
-          "url": "https://g1.globo.com/pi/piaui/noticia/2027/01/01/homem-amarrado-e-ferido-teresina.ghtml",
-          "source": "G1"
+          "title": "OM : le groupe de Bruno Genesio pour affronter Brest",
+          "url": "https://www.footmercato.net/a7615450327270332858-om-le-groupe-de-bruno-genesio-pour-affronter-brest",
+          "source": "Foot Mercato"
         },
         {
-          "title": "Homem é encontrado amarrado após ser levado de bar à força na zona Norte de Teresina",
-          "url": "https://portalodia.com/noticias/policia/homem-e-encontrado-amarrado-apos-ser-levado-de-bar-a-forca-na-zona-norte-de-teresina-600005725.html",
-          "source": "Portal O Dia"
+          "title": "Lorenzi (Marseille) : «Heureux de revoir certains, pas d'autres»",
+          "url": "https://m.dongqiudi.com/fr/article/100115613",
+          "source": "懂球帝"
         },
         {
-          "title": "Polícia Militar resgata homem de suposto tribunal do crime em Teresina",
-          "url": "https://www.gp1.com.br/pi/piaui/noticia/2027/1/2/policia-militar-resgata-homem-de-suposto-tribunal-do-crime-em-teresina-639686.html",
-          "source": "GP1"
+          "title": "DIRECT - Ligue 1 : vivez Stade Brestois - OM en direct sur Ici Breizh Izel",
+          "url": "https://www.ici.fr/bretagne/finistere-29/brest/direct-ligue-1-vivez-stade-brestois-om-en-direct-sur-ici-breizh-izel-9020178",
+          "source": "ici.fr"
         }
       ]
     },
     {
-      "query": "cagliari fc",
+      "query": "arnold schwarzenegger",
       "traffic": "200+",
-      "published": "Sat, 2 Jan 2027 03:50:00 -0800",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
       "news": [
         {
-          "title": "Cagliari vs Genoa Confirmed Lineups",
-          "url": "https://www.whoscored.com/news/0pUVWoCEcU6ah4ovkLOJ2A/show/cng112-20270102-cagliari-vs-genoa-confirmed-lineup-1798887126",
+          "title": "Katherine Schwarzenegger Shares Family Christmas Photos With Parents Maria Shriver and Arnold",
+          "url": "https://people.com/katherine-schwarzenegger-shares-family-christmas-photos-with-parents-maria-shriver-arnold-12433033",
+          "source": "People.com"
+        },
+        {
+          "title": "Exclusive | Emotional reason Arnold Schwarzenegger’s children with ex Maria Shriver have refused to embrace his love child Joseph Baena",
+          "url": "https://pagesix.com/2027/01/01/celebrity-news/emotional-reason-arnold-schwarzeneggers-children-with-ex-maria-shriver-have-refused-to-embrace-his-love-child-joseph-baena/",
+          "source": "Page Six"
+        },
+        {
+          "title": "Katherine Schwarzenegger’s holiday photos omit Joseph Baena amid signs of distance",
+          "url": "https://www.dukagjini.com/en/2026/12/katherine-schwarzeneggers-holiday-photos-omit-joseph-baena-signs-distance/",
+          "source": "www.dukagjini.com"
+        }
+      ]
+    },
+    {
+      "query": "elina svitolina",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Elina Svitolina’s disastrous interview was heard around the world. She wants to explain it all",
+          "url": "https://www.nytimes.com/athletic/7870892/2027/01/02/elina-svitolina-interview-monfils-sabalenka-tennis/",
+          "source": "The New York Times"
+        },
+        {
+          "title": "Svitolina apologizes after viral interview about Monfils split",
+          "url": "https://en.tennistemple.com/actu/svitolina-apologizes-after-viral-interview-about/lLtBm",
+          "source": "TennisTemple"
+        },
+        {
+          "title": "Roddick says Svitolina's interview silence 'was deafening'",
+          "url": "https://www.newsbreak.com/inquisitr-news-522568/5103845058644-roddick-says-svitolina-s-interview-silence-was-deafening",
+          "source": "NewsBreak: Local News & Alerts"
+        }
+      ]
+    },
+    {
+      "query": "hearts x kilmarnock",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Heart of Midlothian vs Kilmarnock Confirmed Lineups",
+          "url": "https://www.whoscored.com/news/Ax8JuPgsS0uONG_yGH2bpQ/show/cng112-20270102-heart-of-midlothian-vs-kilmarnock-confirmed-lineup-1798900125",
           "source": "WhoScored.com"
         },
         {
-          "title": "Watch Cagliari vs Genoa live today: TV channel and streaming details",
-          "url": "https://www.goal.com/en-ca/news/watch-cagliari-vs-genoa-live-today-tv-channel-and-streaming-details/blt1fed0d8c034c6703",
-          "source": "Goal.com"
+          "title": "Hearts set for £700,000 transfer deal",
+          "url": "https://www.edinburghnews.scotsman.com/sport/football/hearts/hearts-set-for-ps700000-transfer-deal-9536037",
+          "source": "Edinburgh News"
         },
         {
-          "title": "Johan Vásquez Kicks Off the Year for Mexicans in Europe Against Cagliari: Can Genoa Snag a Win?",
-          "url": "https://www.soyfutbol.com/en/leagues/johan-vasquez-kicks-off-the-year-for-mexicans-in-europe-against-cagliari-can-genoa-snag-a-win-20270101-0059.html",
-          "source": "Soy Futbol"
+          "title": "Hearts 1-0 Kilmarnock LIVE: Altena scores directly from a corner",
+          "url": "https://www.heartsstandard.co.uk/news/26860565.hearts-v-kilmarnock-live-vrancken-gives-update-injured-4/",
+          "source": "Hearts Standard"
         }
       ]
     },
     {
-      "query": "karol lannes",
-      "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 03:50:00 -0800",
+      "query": "nottingham forest",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
       "news": [
         {
-          "title": "Ágatha de 'Avenida Brasil', Karol Lannes espanta calor com chuveirada em praia do Rio: 'Tarde perfeita'",
-          "url": "https://revistamarieclaire.globo.com/celebridades/noticia/2026/12/agatha-de-avenida-brasil-karol-lannes-espanta-calor-com-chuveirada-em-praia-do-rio-tarde-perfeita.ghtml",
-          "source": "Globo"
+          "title": "Brentford v Crystal Palace Prediction: Bees 5/4 to ruin Frank's return with Eagles",
+          "url": "https://news.bet365.com/en-gb/article/football-brentford-crystal-palace-prediction-and-tips/2026123113494807616",
+          "source": "Sports & Betting News - bet365"
         },
         {
-          "title": "Ágatha de 'Avenida Brasil' terá namorado bonitão na novela; conheça o ator",
-          "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2027/01/02/agatha-de-avenida-brasil-tera-namorado-bonitao-na-novela-conheca-o-ator.ghtml",
-          "source": "O GLOBO"
+          "title": "Preview: Brentford vs Crystal Palace - prediction, team news, lineups",
+          "url": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-crystal-palace-prediction-team-news-lineups_612172.html",
+          "source": "Sports Mole"
+        },
+        {
+          "title": "Brentford vs Crystal Palace Bet Builder Tips Today (3pm KO): Thiago to strike in a 5/1 treble",
+          "url": "https://www.squawka.com/en/news/brentford-vs-crystal-palace-bet-builder-tips-today-02-01-2027/",
+          "source": "Squawka"
+        }
+      ]
+    },
+    {
+      "query": "paul mescal",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Gracie Abrams Appears to Announce Engagement to Paul Mescal With a Ring Photo and a Sweet Hidden Detail",
+          "url": "https://parade.com/celebrities/gracie-abrams-appears-to-announce-engagement-to-paul-mescal-with-a-ring-photo-and-a-sweet-hidden-detail",
+          "source": "parade.com"
+        },
+        {
+          "title": "Gracie Abrams and Paul Mescal are engaged! Singer shows off sparkling ring after Christmas proposal",
+          "url": "https://www.dailymail.com/tvshowbiz/article-16407117/Gracie-Abrams-Paul-Mescal-engaged-ring.html",
+          "source": "Daily Mail"
+        },
+        {
+          "title": "Gracie Abrams and Paul Mescal engaged after nearly 3 years of dating",
+          "url": "https://pagesix.com/2027/01/02/celebrity-news/gracie-abrams-and-paul-mescal-engaged-after-nearly-3-years-of-dating/",
+          "source": "Page Six"
+        }
+      ]
+    },
+    {
+      "query": "curitiba",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Previsão do tempo hoje para Pinhais (PR): Sol com algumas nuvens; chove rápido durante o dia e à noite",
+          "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-pinhais-pr-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Paraná tem alerta de tempestade e Litoral entra em risco de chuva de até 100 mm",
+          "url": "https://www.tribunapr.com.br/noticias/parana/parana-alerta-tempestade-litoral-risco-100-mm/",
+          "source": "Tribuna do Paraná"
+        },
+        {
+          "title": "Simepar prevê 25 °C no sábado e 27 °C no domingo em Curitiba",
+          "url": "https://www.esmaelmorais.com.br/simepar-previsao-curitiba-2-3-janeiro-2027/",
+          "source": "Blog do Esmael"
+        }
+      ]
+    },
+    {
+      "query": "liverpool vs coventry",
+      "traffic": "100+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Liverpool vs Coventry City: Premier League preview, team news, stats & head-to-head",
+          "url": "https://www.bbc.com/sport/football/live/cm0eegnjp1jyt",
+          "source": "BBC"
+        },
+        {
+          "title": "Team news: Confirmed Liverpool line-up v Coventry City",
+          "url": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-coventry-city",
+          "source": "Liverpool FC"
+        },
+        {
+          "title": "Andoni Iraola sets Liverpool challenge for 2027 as Reds aim to turn dominance into goals",
+          "url": "https://www.goal.com/en-ca/news/andoni-iraola-liverpool-challenge-2027-reds/bltbe05191399d290d3",
+          "source": "Goal.com"
+        }
+      ]
+    },
+    {
+      "query": "girona",
+      "traffic": "100+",
+      "published": "Sat, 2 Jan 2027 07:20:00 -0800",
+      "news": [
+        {
+          "title": "Girona x Sabadell ao vivo hoje: onde assistir ao jogo na TV e pela internet?",
+          "url": "https://www.goal.com/br/not%C3%ADcias/girona-x-sabadell-ao-vivo-hoje-onde-assistir-ao-jogo-na-tv-e-pela-internet/bltc819f86270e13185",
+          "source": "Goal.com"
         }
       ]
     }
