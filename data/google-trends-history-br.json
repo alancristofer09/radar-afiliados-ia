@@ -1127,6 +1127,51 @@
           "traffic": "500+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T12:52:58Z",
+      "trends": [
+        {
+          "query": "praia do ervino",
+          "traffic": "100+"
+        },
+        {
+          "query": "brighton",
+          "traffic": "500+"
+        },
+        {
+          "query": "previsão do tempo salvador",
+          "traffic": "200+"
+        },
+        {
+          "query": "calendário do pis 2027",
+          "traffic": "1000+"
+        },
+        {
+          "query": "vanessa giácomo",
+          "traffic": "500+"
+        },
+        {
+          "query": "rayo vallecano x atlético madrid",
+          "traffic": "2000+"
+        },
+        {
+          "query": "pagamento bolsa família calendário",
+          "traffic": "1000+"
+        },
+        {
+          "query": "crime",
+          "traffic": "200+"
+        },
+        {
+          "query": "cagliari fc",
+          "traffic": "200+"
+        },
+        {
+          "query": "karol lannes",
+          "traffic": "100+"
+        }
+      ]
     }
   ]
 }

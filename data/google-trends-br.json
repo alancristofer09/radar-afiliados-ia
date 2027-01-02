@@ -1,226 +1,221 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-02T09:43:56Z",
+  "captured_at": "2027-01-02T12:52:58Z",
   "count": 10,
   "trends": [
     {
-      "query": "previsão do tempo hoje",
+      "query": "praia do ervino",
       "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 01:20:00 -0800",
+      "published": "Sat, 2 Jan 2027 04:30:00 -0800",
       "news": [
         {
-          "title": "Previsão do tempo hoje para Magé (RJ): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/rj/rio-de-janeiro/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-mage-rj-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+          "title": "Buscas por banhista são retomadas na praia do Ervino, em São Francisco do Sul",
+          "url": "https://g1.globo.com/sc/santa-catarina/videos-jornal-do-almoco/video/buscas-por-banhista-sao-retomadas-na-praia-do-ervino-em-sao-francisco-do-sul-15376575.ghtml",
           "source": "G1"
         },
         {
-          "title": "Previsão do tempo hoje para Redenção (CE): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
-          "url": "https://g1.globo.com/ce/ceara/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-redencao-ce-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
-          "source": "G1"
+          "title": "Corpo de jovem de 24 anos que desapareceu no mar no último dia de 2026 é encontrado em rede de pescador em SC",
+          "url": "https://ndmais.com.br/seguranca/corpo-jovem-desaparecido-mar-encontrado-rede-pescador-sc/",
+          "source": "ND Mais"
         },
         {
-          "title": "Previsão do tempo hoje para Abel Figueiredo (PA): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/pa/para/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-abel-figueiredo-pa-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
+          "title": "Banhista desaparece no mar em praia queridinha de SC na véspera de Ano-Novo e mobiliza operação de resgate; VÍDEO",
+          "url": "https://www.nsctotal.com.br/seguranca/banhista-desaparece-no-mar-em-praia-queridinha-de-sc-na-vespera-de-ano-novo-e-mobiliza-operacao-de-resgate-video",
+          "source": "NSC Total"
         }
       ]
     },
     {
-      "query": "noticias",
-      "traffic": "1000+",
-      "published": "Sat, 2 Jan 2027 01:20:00 -0800",
+      "query": "brighton",
+      "traffic": "500+",
+      "published": "Sat, 2 Jan 2027 04:20:00 -0800",
       "news": [
         {
-          "title": "São Paulo não chega a acordo com o Vasco e recua em negócio por Adson",
-          "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2027/01/01/sao-paulo-nao-chega-a-acordo-com-o-vasco-e-recua-em-negocio-por-adson.ghtml",
-          "source": "ge"
+          "title": "Assistir a Brighton & Hove Albion x Manchester United",
+          "url": "https://www.disneyplus.com/pt-br/browse/entity-fefc8b61-58de-4deb-84aa-e208df38497f",
+          "source": "Disney+"
         },
         {
-          "title": "São Paulo inicia ano surpreso após 'plano Adson' ruir e deve ir ao mercado",
-          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/02/adson-substituto-artur-novo-reforco-sao-paulo.ghtm",
-          "source": "UOL"
+          "title": "Brighton x Manchester United na Premier League: onde assistir ao vivo, horário e escalação",
+          "url": "https://www.estadao.com.br/esportes/futebol/brighton-x-manchester-united-na-premier-league-onde-assistir-ao-vivo-horario-e-escalacao/",
+          "source": "Estadão"
         },
         {
-          "title": "Vasco e São Paulo desistem de acordo por Adson; clubes têm razões diferentes por desistência de negócio",
-          "url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17691750/vasco-e-sao-paulo-desistem-acordo-adson-clubes-razoes-diferentes-desistencia-negocio",
+          "title": "Brighton x Manchester United: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
+          "url": "https://www.espn.com.br/futebol/premier-league/artigo/_/id/17690921/brighton-x-manchester-united-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-premier-league",
           "source": "ESPN Brasil"
         }
       ]
     },
     {
-      "query": "previsão do tempo praia grande",
-      "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 01:10:00 -0800",
-      "news": [
-        {
-          "title": "Previsão do tempo hoje para Mampituba (RS): Sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; noite chuvosa",
-          "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-mampituba-rs-sol-com-aumento-de-nuvens-e-pancadas-de-chuva-no-fim-da-manha-e-a-tarde-noite-chuvosa.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Pinheiro Preto (SC): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-pinheiro-preto-sc-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Vidal Ramos (SC): Sol com algumas nuvens; chove rápido durante o dia e à noite",
-          "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-vidal-ramos-sc-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
-          "source": "G1"
-        }
-      ]
-    },
-    {
-      "query": "previsão do tempo sp",
+      "query": "previsão do tempo salvador",
       "traffic": "200+",
-      "published": "Sat, 2 Jan 2027 01:00:00 -0800",
+      "published": "Sat, 2 Jan 2027 04:20:00 -0800",
       "news": [
         {
-          "title": "Previsão do tempo hoje para Itaí (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-          "url": "https://g1.globo.com/sp/itapetininga-regiao/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-itai-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+          "title": "Salvador terá sol e chuva fraca no primeiro fim de semana de 2027",
+          "url": "https://www.metro1.com.br/noticias/cidade/193735,salvador-tera-sol-e-chuva-fraca-no-primeiro-fim-de-semana-de-2027",
+          "source": "Rádio Metrópole"
+        },
+        {
+          "title": "Confira previsão do tempo para a virada do ano em Salvador e outras regiões da Bahia",
+          "url": "https://g1.globo.com/ba/bahia/noticia/2026/12/30/confira-previsao-do-tempo-para-a-virada-do-ano-em-salvador-e-outras-regioes-da-bahia.ghtml",
           "source": "G1"
         },
         {
-          "title": "Previsão do tempo hoje para Piraju (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-          "url": "https://g1.globo.com/sp/itapetininga-regiao/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-piraju-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Santa Maria Madalena (RJ): Dia de sol, com nevoeiro ao amanhecer; as nuvens aumentam no decorrer da tarde",
-          "url": "https://g1.globo.com/rj/regiao-serrana/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-santa-maria-madalena-rj-dia-de-sol-com-nevoeiro-ao-amanhecer-as-nuvens-aumentam-no-decorrer-da-tarde.ghtml",
-          "source": "G1"
+          "title": "Previsão do tempo na Bahia: calor chega a 36°C em Guanambi e região neste primeiro dia de 2027",
+          "url": "https://www.falavoce.com.br/noticias/12115-2027/01/01/previsao-do-tempo-na-bahia-calor-chega-a-36-deg-c-em-guanambi-e-regiao-neste-primeiro-dia-de-2027",
+          "source": "Fala Você Notícias"
         }
       ]
     },
     {
-      "query": "clima em são paulo",
+      "query": "calendário do pis 2027",
+      "traffic": "1000+",
+      "published": "Sat, 2 Jan 2027 04:10:00 -0800",
+      "news": [
+        {
+          "title": "Abono salarial PIS/Pasep 2027: veja calendário, quem tem direito e as regras para receber",
+          "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/02/abono-salarial-pispasep-2027-calendario-de-pagamentos.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Abono salarial muda critério de renda e terá pagamentos em fevereiro",
+          "url": "https://jornalcontabil.com.br/noticia/abono-salarial-muda-criterio-de-renda-e-tera-pagamentos-em-fevereiro/",
+          "source": "Jornal Contábil"
+        },
+        {
+          "title": "Abono salarial: prazo para saque termina nesta quarta: R$ 63 milhões disponíveis",
+          "url": "https://www.agazeta.com.br/ta-no-lucro/abono-salarial-prazo-para-saque-termina-nesta-quarta-r-63-milhoes-disponiveis-1226",
+          "source": "A Gazeta"
+        }
+      ]
+    },
+    {
+      "query": "vanessa giácomo",
       "traffic": "500+",
-      "published": "Sat, 2 Jan 2027 00:50:00 -0800",
+      "published": "Sat, 2 Jan 2027 04:10:00 -0800",
       "news": [
         {
-          "title": "Previsão do tempo hoje para Itapetininga (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-          "url": "https://g1.globo.com/sp/itapetininga-regiao/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-itapetininga-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
-          "source": "G1"
+          "title": "Vanessa Giacomo curte churrasco em passeio de barco com a família",
+          "url": "https://revistamarieclaire.globo.com/celebridades/noticia/2027/01/vanessa-giacomo-curte-churrasco-em-passeio-de-barco-com-a-familia.ghtml",
+          "source": "Globo"
         },
         {
-          "title": "São Paulo terá mudança no tempo neste sábado, 2, após onda de calor; veja a previsão",
-          "url": "https://veja.abril.com.br/agenda-verde/sao-paulo-tera-mudanca-no-tempo-neste-sabado-2-apos-onda-de-calor-veja-a-previsao/",
-          "source": "VEJA"
+          "title": "Vanessa Giácomo curte barco com os três filhos no início de 2027",
+          "url": "https://natelinha.uol.com.br/famosos/2027/01/01/vanessa-giacomo-curte-barco-com-os-tres-filhos-no-inicio-de-2027-252681.php",
+          "source": "NaTelinha"
         },
         {
-          "title": "Defesa Civil de SP emite 16 alertas por chuvas e raios",
-          "url": "https://www.abcdoabc.com.br/defesa-civil-sp-emite-16-alertas-chuvas-raios/",
-          "source": "Portal ABC do ABC"
+          "title": "Vanessa Giácomo coloca biquíni e aproveita dia de piscina com a filha caçula",
+          "url": "https://observatoriodosfamosos.com.br/coluna/rangel-querino/vanessa-giacomo-coloca-biquini-e-aproveita-dia-de-piscina-com-a-filha-cacula",
+          "source": "Observatório dos Famosos"
         }
       ]
     },
     {
-      "query": "tempo são paulo",
-      "traffic": "10000+",
-      "published": "Sat, 2 Jan 2027 00:50:00 -0800",
+      "query": "rayo vallecano x atlético madrid",
+      "traffic": "2000+",
+      "published": "Sat, 2 Jan 2027 04:00:00 -0800",
       "news": [
         {
-          "title": "Rio, SP e MG tem alerta de tempestade no primeiro fim de semana do ano; veja a previsão para todo o Brasil",
-          "url": "https://oglobo.globo.com/blogs/clima-extremo/post/2027/01/rio-sp-e-mg-tem-alerta-de-tempestade-no-primeiro-fim-de-semana-do-ano-veja-a-previsao-para-todo-o-brasil.ghtml",
+          "title": "Assista a Rayo Vallecano x Atlético de Madrid ao vivo hoje: onde passa o jogo na TV e no streaming?",
+          "url": "https://www.goal.com/br/not%C3%ADcias/assista-a-rayo-vallecano-x-atletico-de-madrid-ao-vivo-hoje-onde-passa-o-jogo-na-tv-e-no-streaming/blt8092dbcf324b471a",
+          "source": "Goal.com"
+        },
+        {
+          "title": "Rayo Vallecano x Atlético de Madrid: horário, escalações e onde assistir (Campeonato Espanhol 02/01)",
+          "url": "https://www.ogol.com.br/noticias/rayo-vallecano-x-atletico-de-madrid-horario-escalacoes-e-onde-assistir-campeonato-espanhol-02-01/1298966",
+          "source": "ogol.com.br"
+        },
+        {
+          "title": "Rayo Vallecano de Madrid x Club Atlético de Madrid onde assistir: horário, transmissão e informações",
+          "url": "https://contilnetnoticias.com.br/esporte/rayo-vallecano-de-madrid-x-club-atletico-de-madrid-onde-assistir-horario-transmissao-e-informacoes/",
+          "source": "ContilNet Notícias"
+        }
+      ]
+    },
+    {
+      "query": "pagamento bolsa família calendário",
+      "traffic": "1000+",
+      "published": "Sat, 2 Jan 2027 04:00:00 -0800",
+      "news": [
+        {
+          "title": "Bolsa Família terá mudanças nas datas dos pagamento em 2027; veja calendário",
+          "url": "https://jornalggn.com.br/noticia/bolsa-familia-tera-pagamentos-concentrados-em-quatro-dias-uteis-em-2027-veja-calendario/",
+          "source": "Jornal GGN"
+        },
+        {
+          "title": "Bolsa Família 2027: Veja calendário completo de pagamentos e datas para janeiro",
+          "url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/bolsa-familia-2027-veja-calendario-completo-de-pagamentos-e-datas-para-janeiro/",
+          "source": "CNN Brasil"
+        },
+        {
+          "title": "Governo Lula publica calendário de bloqueio e suspensão do Bolsa Família para 2027",
+          "url": "https://mauriliojunior.com/2026/12/31/governo-lula-publica-calendario-de-bloqueio-e-suspensao-do-bolsa-familia-para-2027/",
+          "source": "Maurílio Júnior"
+        }
+      ]
+    },
+    {
+      "query": "crime",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 04:00:00 -0800",
+      "news": [
+        {
+          "title": "Homem levado à força de bar é encontrado amarrado e ferido às margens de rio em Teresina",
+          "url": "https://g1.globo.com/pi/piaui/noticia/2027/01/01/homem-amarrado-e-ferido-teresina.ghtml",
+          "source": "G1"
+        },
+        {
+          "title": "Homem é encontrado amarrado após ser levado de bar à força na zona Norte de Teresina",
+          "url": "https://portalodia.com/noticias/policia/homem-e-encontrado-amarrado-apos-ser-levado-de-bar-a-forca-na-zona-norte-de-teresina-600005725.html",
+          "source": "Portal O Dia"
+        },
+        {
+          "title": "Polícia Militar resgata homem de suposto tribunal do crime em Teresina",
+          "url": "https://www.gp1.com.br/pi/piaui/noticia/2027/1/2/policia-militar-resgata-homem-de-suposto-tribunal-do-crime-em-teresina-639686.html",
+          "source": "GP1"
+        }
+      ]
+    },
+    {
+      "query": "cagliari fc",
+      "traffic": "200+",
+      "published": "Sat, 2 Jan 2027 03:50:00 -0800",
+      "news": [
+        {
+          "title": "Cagliari vs Genoa Confirmed Lineups",
+          "url": "https://www.whoscored.com/news/0pUVWoCEcU6ah4ovkLOJ2A/show/cng112-20270102-cagliari-vs-genoa-confirmed-lineup-1798887126",
+          "source": "WhoScored.com"
+        },
+        {
+          "title": "Watch Cagliari vs Genoa live today: TV channel and streaming details",
+          "url": "https://www.goal.com/en-ca/news/watch-cagliari-vs-genoa-live-today-tv-channel-and-streaming-details/blt1fed0d8c034c6703",
+          "source": "Goal.com"
+        },
+        {
+          "title": "Johan Vásquez Kicks Off the Year for Mexicans in Europe Against Cagliari: Can Genoa Snag a Win?",
+          "url": "https://www.soyfutbol.com/en/leagues/johan-vasquez-kicks-off-the-year-for-mexicans-in-europe-against-cagliari-can-genoa-snag-a-win-20270101-0059.html",
+          "source": "Soy Futbol"
+        }
+      ]
+    },
+    {
+      "query": "karol lannes",
+      "traffic": "100+",
+      "published": "Sat, 2 Jan 2027 03:50:00 -0800",
+      "news": [
+        {
+          "title": "Ágatha de 'Avenida Brasil', Karol Lannes espanta calor com chuveirada em praia do Rio: 'Tarde perfeita'",
+          "url": "https://revistamarieclaire.globo.com/celebridades/noticia/2026/12/agatha-de-avenida-brasil-karol-lannes-espanta-calor-com-chuveirada-em-praia-do-rio-tarde-perfeita.ghtml",
+          "source": "Globo"
+        },
+        {
+          "title": "Ágatha de 'Avenida Brasil' terá namorado bonitão na novela; conheça o ator",
+          "url": "https://oglobo.globo.com/retratos-da-vida/noticia/2027/01/02/agatha-de-avenida-brasil-tera-namorado-bonitao-na-novela-conheca-o-ator.ghtml",
           "source": "O GLOBO"
-        },
-        {
-          "title": "Recife entra em alerta amarelo com até 50 mm de chuva por dia e baixo risco de alagamentos, diz Inmet",
-          "url": "https://www.otempo.com.br/tempo/2027/1/1/recife-entra-em-alerta-amarelo-com-ate-50-mm-de-chuva-por-dia-e-baixo-risco-de-alagamentos-diz-inmet",
-          "source": "O Tempo"
-        },
-        {
-          "title": "Com alerta de tempestade, Vale do Paraíba pode registrar ventos de até 60 km/h",
-          "url": "https://www.band.com.br/nacional/sp/vale-do-paraiba/com-alerta-de-tempestade-vale-do-paraiba-pode-registrar-ventos-de-ate-60-km-h-2",
-          "source": "Band"
-        }
-      ]
-    },
-    {
-      "query": "previsão do tempo para amanhã",
-      "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 00:50:00 -0800",
-      "news": [
-        {
-          "title": "Previsão do tempo hoje para Palmeirópolis (TO): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com poucas nuvens",
-          "url": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-palmeiropolis-to-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-poucas-nuvens.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Mateiros (TO): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-mateiros-to-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Mossâmedes (GO): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-          "url": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-mossamedes-go-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
-          "source": "G1"
-        }
-      ]
-    },
-    {
-      "query": "tempo hoje",
-      "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 00:40:00 -0800",
-      "news": [
-        {
-          "title": "Previsão do tempo hoje para Valparaíso de Goiás (GO): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
-          "url": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-valparaiso-de-goias-go-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Gameleira de Goiás (GO): Sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
-          "url": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-gameleira-de-goias-go-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Previsão do tempo hoje para Teresina de Goiás (GO): Sol com algumas nuvens durante o dia; à noite o céu fica com muitas nuvens, mas não chove",
-          "url": "https://www.educativaipora.com.br/news-previsao-do-tempo-hoje-para-teresina-de-goias-go-sol-com-algumas-nuvens-durante-o-dia-a-noite-o-ceu-fica-com-muitas-nuvens-mas-nao-chove",
-          "source": "educativaipora.com.br"
-        }
-      ]
-    },
-    {
-      "query": "tempo rio de janeiro",
-      "traffic": "100+",
-      "published": "Sat, 2 Jan 2027 00:40:00 -0800",
-      "news": [
-        {
-          "title": "Frente fria faz temperatura cair a partir deste sábado, podendo trazer chuva e levar embora onda de calor extremo",
-          "url": "https://oglobo.globo.com/rio/noticia/2027/01/02/frente-fria-faz-temperatura-cair-a-partir-deste-sabado-podendo-trazer-chuva-e-levar-embora-onda-de-calor-extremo.ghtml",
-          "source": "O GLOBO"
-        },
-        {
-          "title": "Primeiro fim de semana de 2027 no Rio deve ter chuvas fracas",
-          "url": "https://odia.ig.com.br/rio-de-janeiro/2027/01/7336266-primeiro-fim-de-semana-de-2027-no-rio-deve-ter-chuvas-fracas.html",
-          "source": "O Dia"
-        },
-        {
-          "title": "Rio terá fim de semana de calor e possibilidade de chuva; veja a previsão para os primeiros dias de 2027",
-          "url": "https://diariodorio.com/meio-ambiente/2027/01/01/rio-tera-fim-de-semana-de-calor-e-possibilidade-de-chuva-veja-a-previsao-para-os-primeiros-dias-de-2027.html",
-          "source": "Diário do Rio"
-        }
-      ]
-    },
-    {
-      "query": "clima tempo",
-      "traffic": "500+",
-      "published": "Sat, 2 Jan 2027 00:30:00 -0800",
-      "news": [
-        {
-          "title": "Primeiro fim de semana do ano terá temporais em várias regiões; onda de calor persiste em parte do país",
-          "url": "https://g1.globo.com/meio-ambiente/noticia/2027/01/02/fim-de-semana-previsao-primeiro-ano.ghtml",
-          "source": "G1"
-        },
-        {
-          "title": "Calor intenso e temporais marcam primeira semana de 2027; veja previsão",
-          "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2027/01/01/calor-intenso-e-temporais-marcam-primeira-semana-de-2027-veja-previsao.ghtm",
-          "source": "UOL Notícias"
-        },
-        {
-          "title": "Janeiro terá chuvas acima da média no Nordeste e em áreas do Sudeste",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2027-01/janeiro-tera-chuvas-acima-da-media-no-nordeste-e-em-areas-do-sudeste",
-          "source": "Agência Brasil"
         }
       ]
     }
