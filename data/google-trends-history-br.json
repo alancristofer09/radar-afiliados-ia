@@ -1037,6 +1037,51 @@
           "traffic": "200+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T06:58:24Z",
+      "trends": [
+        {
+          "query": "wellington phoenix x newcastle jets",
+          "traffic": "200+"
+        },
+        {
+          "query": "tom brady",
+          "traffic": "200+"
+        },
+        {
+          "query": "a noite estrelada",
+          "traffic": "2000+"
+        },
+        {
+          "query": "joel embiid",
+          "traffic": "100+"
+        },
+        {
+          "query": "santi aldama",
+          "traffic": "1000+"
+        },
+        {
+          "query": "zaccharie risacher",
+          "traffic": "200+"
+        },
+        {
+          "query": "marcus sasser",
+          "traffic": "500+"
+        },
+        {
+          "query": "tyler herro",
+          "traffic": "500+"
+        },
+        {
+          "query": "dean wade",
+          "traffic": "500+"
+        },
+        {
+          "query": "eurogamer",
+          "traffic": "200+"
+        }
+      ]
     }
   ]
 }

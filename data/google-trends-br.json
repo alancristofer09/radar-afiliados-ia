@@ -1,50 +1,72 @@
 {
   "country": "BR",
   "source": "https://trends.google.com/trending/rss?geo=BR",
-  "captured_at": "2027-01-02T03:51:52Z",
+  "captured_at": "2027-01-02T06:58:24Z",
   "count": 10,
   "trends": [
     {
-      "query": "lebron james",
+      "query": "wellington phoenix x newcastle jets",
       "traffic": "200+",
-      "published": "Fri, 1 Jan 2027 19:30:00 -0800",
+      "published": "Fri, 1 Jan 2027 20:50:00 -0800",
       "news": [
         {
-          "title": "Stephen Curry Addresses LeBron James Roster Input Question",
-          "url": "https://dallassportsjournal.com/stephen-curry-lebron-james-warriors-roster-decisions/",
-          "source": "Dallas Hoops Journal"
+          "title": "Wellington Phoenix Men enter New Year confident after gritty A-League win",
+          "url": "https://www.thepost.co.nz/sport/361141719/why-wellington-phoenix-men-can-approach-new-year-unprecedented-confidence-after-winning-league-game",
+          "source": "The Post NZ"
         },
         {
-          "title": "76ers vs. Bucks Predictions, Player Props & Best Bets",
-          "url": "https://news.bet365.com/en-us/article/nba-76ers-vs-bucks-predictions-player-props-best-bets/2027010112341223104",
-          "source": "bet365"
+          "title": "Jale celebrates milestone with match-winning brace",
+          "url": "https://www.themercury.com.au/sport/football/jale-celebrates-milestone-with-matchwinning-brace/video/cf1803806acac3d9c30c09a3b5abff4f",
+          "source": "The Mercury"
         },
         {
-          "title": "Another big game for Brown as Sixers hang on to beat Bucks, complete 4-1 Disney On Ice trip",
-          "url": "https://www.libertyballers.com/76ers-scores-results/104883/sixers-bucks-recap-lebron-james-joel-embiid-jaylen-brown-tyrese-maxey",
-          "source": "Liberty Ballers"
+          "title": "Alex Rufer | Post-Match Interview | Wellington Phoenix v Newcastle Jets | A-League Men | 3 Jan 2027",
+          "url": "https://aleagues.com.au/videos/id/alex-rufer-post-match-interview-wellington-phoenix-v-newcastle-jets/6410398092112/",
+          "source": "A-Leagues"
         }
       ]
     },
     {
-      "query": "boston celtics",
+      "query": "tom brady",
       "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 20:10:00 -0800",
+      "news": [
+        {
+          "title": "Tom Brady Makes Bold Statement About Rare Fernando Mendoza Rookie Card",
+          "url": "https://sports.yahoo.com/collectibles/articles/tom-brady-makes-bold-statement-030419747.html",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "Tom Brady pledges to make ultra rare Fernando Mendoza card the most valuable of all-time",
+          "url": "https://www.foxnews.com/outkick-sports/tom-brady-pledges-make-ultra-rare-fernando-mendoza-card-most-valuable-all-time",
+          "source": "Fox News"
+        },
+        {
+          "title": "Tom Brady makes bold Fernando Mendoza pledge with $3.1M benchmark looming",
+          "url": "https://nypost.com/2027/01/01/sports/tom-brady-shares-lofty-wish-for-rare-fernando-mendoza-rookie-card/",
+          "source": "New York Post"
+        }
+      ]
+    },
+    {
+      "query": "a noite estrelada",
+      "traffic": "2000+",
       "published": "Fri, 1 Jan 2027 19:30:00 -0800",
       "news": [
         {
-          "title": "Celtics vs. Jazz Predictions, Player Props & Best Bets",
-          "url": "https://news.bet365.com/en-us/article/nba-celtics-vs-jazz-predictions-player-props-best-bets/2027010111422442171",
-          "source": "bet365"
+          "title": "Manifestante joga tinta sobre 'A Noite Estrelada', de Van Gogh, no MoMA; veja",
+          "url": "https://www1.folha.uol.com.br/ilustrada/2027/01/manifestante-joga-tinta-vermelha-sobre-a-noite-estrelada-de-van-gogh-no-moma-veja.shtml",
+          "source": "Folha de S.Paulo"
         },
         {
-          "title": "Boston Celtics (25-8) at Utah Jazz (9-25) Game #34 1/1/27",
-          "url": "https://www.celticsblog.com/boston-celtics-game-previews/153626/boston-celtics-25-8-at-utah-jazz-9-25-game-34-1-1-27",
-          "source": "CelticsBlog"
+          "title": "Homem joga tinta vermelha sobre quadro ‘A Noite Estrelada’, de Van Gogh, em Nova York",
+          "url": "https://www.estadao.com.br/cultura/artes/homem-joga-tinta-vermelha-sobre-quadro-a-noite-estrelada-de-van-gogh-em-nova-york/",
+          "source": "Estadão"
         },
         {
-          "title": "Celtics vs Jazz LIVE, Score Updates, Stats and NBA Play-by-Play (74-64)",
-          "url": "https://www.vavel.com/en-us/nba/2027/01/01/1285754-celtics-vs-jazz-live-score-updates-stats-and-nba-play-by-play.html",
-          "source": "VAVEL.com"
+          "title": "Ativista atira tinta sobre quadro de Van Gogh em protesto contra apoio dos EUA a Israel",
+          "url": "https://cnnportugal.iol.pt/van-gogh/a-noite-estrelada/ativista-atira-tinta-sobre-quadro-de-van-gogh-em-protesto-contra-apoio-dos-eua-a-israel/20270102/6b385e5e0cf26fcef58ba709",
+          "source": "CNN Portugal"
         }
       ]
     },
@@ -72,95 +94,51 @@
     },
     {
       "query": "santi aldama",
-      "traffic": "200+",
+      "traffic": "1000+",
       "published": "Fri, 1 Jan 2027 19:20:00 -0800",
       "news": [
         {
-          "title": "Mavericks HC Dusty May shines spotlight on unheralded player amid Cooper Flagg’s rise",
-          "url": "https://clutchpoints.com/nba/dallas-mavericks/mavericks-news-dusty-may-shines-spotlight-unheralded-player-cooper-flaggs-rise",
-          "source": "ClutchPoints"
+          "title": "Mavericks Without Cooper Flagg, Seven Others Against Rockets",
+          "url": "https://dallassportsjournal.com/mavericks-rockets-final-injury-report-cooper-flagg-marcus-smart/",
+          "source": "Dallas Hoops Journal"
         },
         {
-          "title": "Aldama's rise has 'been brewing' and bubbled over in past two games",
-          "url": "https://www.nba.com/mavs/news/aldamas-rise-has-been-brewing-and-bubbled-over-in-past-two-games",
-          "source": "NBA.com"
-        },
-        {
-          "title": "Santi Aldama has found his place in Dallas. “We want to be the best second unit in the league”",
-          "url": "https://sports.yahoo.com/nba/articles/santi-aldama-found-place-dallas-162720378.html",
-          "source": "Yahoo Sports"
-        }
-      ]
-    },
-    {
-      "query": "philadelphia 76ers",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 19:20:00 -0800",
-      "news": [
-        {
-          "title": "76ers vs. Bucks Predictions, Player Props & Best Bets",
-          "url": "https://news.bet365.com/en-us/article/nba-76ers-vs-bucks-predictions-player-props-best-bets/2027010112341223104",
-          "source": "bet365"
-        },
-        {
-          "title": "Another big game for Brown as Sixers hang on to beat Bucks, complete 4-1 Disney On Ice trip",
-          "url": "https://www.libertyballers.com/76ers-scores-results/104883/sixers-bucks-recap-lebron-james-joel-embiid-jaylen-brown-tyrese-maxey",
-          "source": "Liberty Ballers"
-        },
-        {
-          "title": "Milwaukee Bucks vs. Philadelphia 76ers - 3rd Quarter Highlights",
-          "url": "https://www.nba.com/watch/video/milwaukee-bucks-vs-philadelphia-76ers-3rd-quarter-highlights-4?plsrc=nba&collection=lebron-james",
-          "source": "NBA.com"
-        }
-      ]
-    },
-    {
-      "query": "jaylen brown",
-      "traffic": "100+",
-      "published": "Fri, 1 Jan 2027 19:10:00 -0800",
-      "news": [
-        {
-          "title": "Bill Simmons’ Kevin Durant trade idea is so, so bad",
-          "url": "https://www.thedreamshake.com/rockets-rumors/43356/bill-simmons-kevin-durant-houston-rockets-trade-idea-is-so-so-bad",
-          "source": "The Dream Shake"
-        },
-        {
-          "title": "Bill Simmons wants 76ers to recreate 2024 Olympic team with Jaylen Brown-Kevin Durant trade",
-          "url": "https://sports.yahoo.com/nba/articles/bill-simmons-wants-76ers-recreate-182055387.html",
-          "source": "Yahoo Sports"
-        },
-        {
-          "title": "Proposal Sends Kevin Durant To Join LeBron James With Sixers",
-          "url": "https://www.bballrumors.com/2026/12/nba-trade-rumor-proposal-sends-kevin.html",
-          "source": "NBA Trade Rumors"
-        }
-      ]
-    },
-    {
-      "query": "houston rockets",
-      "traffic": "500+",
-      "published": "Fri, 1 Jan 2027 18:50:00 -0800",
-      "news": [
-        {
-          "title": "Mavericks vs. Rockets | Play Free, Win Rewards",
-          "url": "https://www.okx.com/en-us/predict/sports/mavericks-vs-rockets-18609962055667456",
-          "source": "OKX"
-        },
-        {
-          "title": "Mavs have Flagg on Injury Report as they visit Durant, Rockets: Preview, Starters, How to Watch",
-          "url": "https://www.si.com/nba/rockets/onsi/mavs-have-flagg-on-injury-report-as-they-visit-durant-rockets-preview-starters-how-to-watch-01mb9t1yfgnt",
-          "source": "Sports Illustrated"
+          "title": "Santi Aldama News: Leads team in scoring off bench",
+          "url": "https://www.rotowire.com/basketball/headlines/santi-aldama-news-leads-team-in-scoring-off-bench-546751",
+          "source": "RotoWire"
         },
         {
           "title": "NBA: Dallas Mavericks at Houston Rockets",
-          "url": "https://www.reutersconnect.com/item/nba-dallas-mavericks-at-houston-rockets/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX01UMVVTQVRPREFZMzA2OTkyMDE",
+          "url": "https://www.reutersconnect.com/item/nba-dallas-mavericks-at-houston-rockets/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX01UMVVTQVRPREFZMzA2OTk1MjE",
           "source": "Reuters Connect"
         }
       ]
     },
     {
-      "query": "marcus sasser",
+      "query": "zaccharie risacher",
       "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 19:00:00 -0800",
+      "news": [
+        {
+          "title": "Is more Myron Gardner needed in the Heat’s rotation? ‘He can be the heart and soul of a unit’",
+          "url": "https://www.miamiherald.com/sports/nba/miami-heat/article318807960.html",
+          "source": "Miami Herald"
+        },
+        {
+          "title": "Nikola Vucevic Scores 15 Points In Loss To Pistons",
+          "url": "https://www.fanduel.com/research/nba/player-news/game-recaps/nikola-vucevic-scores-15-points-in-loss-to-pistons-jan-1-2027",
+          "source": "FanDuel"
+        },
+        {
+          "title": "Myron Gardner buries trey against vs. Dallas Mavericks",
+          "url": "https://www.espn.com/video/clip/_/id/50916253/myron-gardner-buries-trey-vs-dallas-mavericks",
+          "source": "ESPN"
+        }
+      ]
+    },
+    {
+      "query": "marcus sasser",
+      "traffic": "500+",
       "published": "Fri, 1 Jan 2027 18:50:00 -0800",
       "news": [
         {
@@ -174,37 +152,37 @@
           "source": "Limapagi"
         },
         {
-          "title": "May Gives Sasser Bigger Role in Mavericks Rotation",
-          "url": "https://beritajejaring.co.id/en/may-gives-sasser-bigger-role-in-mavericks-rotation",
-          "source": "BeritaJejaring.co.id"
+          "title": "Dusty May Gives Marcus Sasser Bigger Role Against Rockets",
+          "url": "https://cwibc.co.id/en/sasser-bigger-role-rockets",
+          "source": "cwibc.co.id"
         }
       ]
     },
     {
       "query": "tyler herro",
-      "traffic": "200+",
+      "traffic": "500+",
       "published": "Fri, 1 Jan 2027 18:50:00 -0800",
       "news": [
         {
-          "title": "Tyler Herro (back) returns to Bucks' starting lineup in loss to Magic",
-          "url": "https://www.espn.com/nba/story/_/id/50895606/tyler-herro-back-returns-bucks-starting-lineup-magic",
-          "source": "ESPN"
+          "title": "76ers vs. Bucks Predictions, Player Props & Best Bets",
+          "url": "https://news.bet365.com/en-us/article/nba-76ers-vs-bucks-predictions-player-props-best-bets/2027010112341223104",
+          "source": "bet365"
         },
         {
-          "title": "Tyler Herro gets the 3 to fall",
-          "url": "https://www.nba.com/watch/video/tyler-herro-gets-the-3-to-fall-9",
-          "source": "NBA.com"
+          "title": "76ers vs Bucks LIVE, Score Updates, Stats and NBA Play-by-Play (100-98)",
+          "url": "https://www.vavel.com/en-us/nba/2027/01/01/1285753-76ers-vs-bucks-live-score-updates-stats-and-nba-play-by-play.html",
+          "source": "VAVEL.com"
         },
         {
-          "title": "Magic limit Tyler Herro to 13 points on Sunday",
-          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/magic-limit-tyler-herro-to-13-points-on-sunday",
-          "source": "NBC Sports"
+          "title": "Licensable video: LeBron reflects on historic triple-double, says he always aimed to be an all-around player",
+          "url": "https://www.reutersconnect.com/item/lebron-reflects-on-historic-triple-double-says-he-always-aimed-to-be-an-all-around-player/dGFnOnJldXRlcnMuY29tLDIwMjc6bmV3c21sX09XRUZWQzU1MDIyMzk0MjgwMDAx",
+          "source": "Reuters Connect"
         }
       ]
     },
     {
       "query": "dean wade",
-      "traffic": "200+",
+      "traffic": "500+",
       "published": "Fri, 1 Jan 2027 18:20:00 -0800",
       "news": [
         {
@@ -213,14 +191,36 @@
           "source": "NBC Sports"
         },
         {
-          "title": "76ers' Dean Wade: Starting sans Edgecombe",
-          "url": "https://www.cbssports.com/fantasy/basketball/news/76ers-dean-wade-starting-sans-edgecombe/",
-          "source": "CBS Sports"
+          "title": "Dean Wade News: Starting sans Edgecombe",
+          "url": "https://www.rotowire.com/basketball/headlines/dean-wade-news-starting-sans-edgecombe-546724",
+          "source": "RotoWire"
         },
         {
-          "title": "Sixers start Maxey, VJ, Brown, Wade, Bona vs. HOU",
-          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-23/sixers-start-maxey-vj-brown-wade-bona-vs-hou",
-          "source": "NBC Sports"
+          "title": "76ers' Dean Wade: Starting Wednesday",
+          "url": "https://www.cbssports.com/fantasy/basketball/news/76ers-dean-wade-starting-wednesday/",
+          "source": "CBS Sports"
+        }
+      ]
+    },
+    {
+      "query": "eurogamer",
+      "traffic": "200+",
+      "published": "Fri, 1 Jan 2027 18:10:00 -0800",
+      "news": [
+        {
+          "title": "Thick as Thieves, das eingestellte Spiel von Warren Spector, wird als Open-Source-Projekt veröffentlicht",
+          "url": "https://news.instant-gaming.com/de/artikel/23810-thick-as-thieves-das-eingestellte-spiel-von-warren-spector-wird-als-open-source-projekt-veroffentlicht",
+          "source": "Instant Gaming News"
+        },
+        {
+          "title": "Deus-Ex-Schöpfer gibt Thick aus Thieves auf – jetzt können Fans es selbst retten",
+          "url": "https://www.pcgames.de/Deus-Ex-Spiel-21328/News/Schoepfer-gibt-spiel-auf-1563619/",
+          "source": "PC Games.de"
+        },
+        {
+          "title": "Thick as Thieves wird Open Source – das letzte Lebenszeichen der Entwickler um Deus-Ex-Schöpfer Warren Spector?",
+          "url": "https://www.eurogamer.de/thick-as-thieves-open-source-quellcode-github-warren-spector",
+          "source": "Eurogamer.de"
         }
       ]
     }
