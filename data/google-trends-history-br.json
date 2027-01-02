@@ -947,6 +947,51 @@
           "traffic": "200+"
         }
       ]
+    },
+    {
+      "captured_at": "2027-01-02T01:00:26Z",
+      "trends": [
+        {
+          "query": "marco aurélio",
+          "traffic": "500+"
+        },
+        {
+          "query": "rockets x mavericks",
+          "traffic": "200+"
+        },
+        {
+          "query": "eclipse solar",
+          "traffic": "200+"
+        },
+        {
+          "query": "aj dybantsa",
+          "traffic": "200+"
+        },
+        {
+          "query": "centro-oeste paulista",
+          "traffic": "1000+"
+        },
+        {
+          "query": "bucks x 76ers",
+          "traffic": "1000+"
+        },
+        {
+          "query": "pistons x magic",
+          "traffic": "500+"
+        },
+        {
+          "query": "reino unido",
+          "traffic": "100+"
+        },
+        {
+          "query": "tempestade",
+          "traffic": "2000+"
+        },
+        {
+          "query": "raptors x clippers",
+          "traffic": "500+"
+        }
+      ]
     }
   ]
 }
